@@ -72,6 +72,7 @@
         "docs:preview": "vitepress preview docs",
         "docs": "npm run lint:docs -- --no-fix && npm run docs:build",
         "who": "node ./scripts/who/who.js",
+        "who:force": "node ./scripts/who/who.js --force",
         "og": "node scripts/og-image/make-og-image.js",
         "version": "npm run build",
         "publish": "node ./scripts/publish.js"

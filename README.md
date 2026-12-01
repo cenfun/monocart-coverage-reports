@@ -5,6 +5,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/cenfun/monocart-coverage-reports?style=flat&logo=github)](https://github.com/cenfun/monocart-coverage-reports)
 [![npm](https://img.shields.io/npm/v/monocart-coverage-reports)](https://www.npmjs.com/package/monocart-coverage-reports)
 ![license](https://img.shields.io/github/license/cenfun/monocart-coverage-reports)
+[![socket](https://badge.socket.dev/npm/package/monocart-coverage-reports)](https://socket.dev/npm/package/monocart-coverage-reports)
 ![build](https://img.shields.io/github/actions/workflow/status/cenfun/monocart-coverage-reports/ci.yml)
 [![npm graph](https://img.shields.io/badge/npm-graph-blue)](https://npmgraph.js.org/?q=monocart-coverage-reports)
 ![dependencies](https://img.shields.io/librariesio/github/cenfun/monocart-coverage-reports)

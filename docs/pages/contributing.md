@@ -50,7 +50,7 @@ npm run docs:preview
 
 ## Homepage adopters {#homepage-adopters}
 
-Run `npm run who` to preview the **Who uses MCR** list in `.temp/who/results.json`. Run `npm run who -- --write` to save the candidate pool to `scripts/who/who.pool.json` and the verified list to `scripts/who/who.filterred.json`, which the homepage reads. Add `--refresh` to bypass cached responses. For candidates without manually reviewed evidence, the script looks for `monocart-coverage-reports` in the `dependencies`, `devDependencies`, or `optionalDependencies` of any `package.json` on the default branch. The manifest can be at the root or in a subdirectory; no `mcr` npm script is required.
+Run `npm run who` to update the **Who uses MCR** list, reusing responses cached in the last 24 hours. Run `npm run who:force` to skip the cache. Both commands overwrite `scripts/who/who.pool.json` with the candidate pool and `scripts/who/who.filterred.json` with the verified list used by the homepage. They log changes from the previous lists, including why entries were removed, and save the run report to `.temp/who/results.json`. For candidates without manually reviewed evidence, the script looks for `monocart-coverage-reports` in the `dependencies`, `devDependencies`, or `optionalDependencies` of any `package.json` on the default branch. The manifest can be at the root or in a subdirectory; no `mcr` npm script is required.
 
 The command follows both GitHub Dependents tabs to the end of their public pagination, deduplicates repositories, and ranks them by the stars shown in those rows. The report records both the published totals and the visible row counts: the totals in the GitHub header can be larger than what GitHub exposes through pagination.
 

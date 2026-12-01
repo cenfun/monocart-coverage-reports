@@ -50,7 +50,7 @@ npm run docs:preview
 
 ## 首页使用者名单 {#homepage-adopters}
 
-运行 `npm run who`，在 `.temp/who/results.json` 中预览 **谁在使用 MCR** 的名单。运行 `npm run who -- --write` 将候选池保存到 `scripts/who/who.pool.json`，将核实后的名单保存到首页读取的 `scripts/who/who.filterred.json`。加上 `--refresh` 可跳过缓存。对于没有人工审核证据的候选项目，脚本会检查默认分支上任意 `package.json` 的 `dependencies`、`devDependencies` 或 `optionalDependencies` 中是否声明了 `monocart-coverage-reports`。文件可以位于根目录或子目录，无需提供调用 `mcr` 的 npm 脚本。
+运行 `npm run who` 更新 **谁在使用 MCR** 的名单，复用 24 小时内的请求缓存。运行 `npm run who:force` 可跳过缓存。两条命令都会直接覆盖候选池 `scripts/who/who.pool.json` 和首页读取的已核实名单 `scripts/who/who.filterred.json`，在终端列出相比旧名单的变更及移除原因，并将运行报告保存到 `.temp/who/results.json`。对于没有人工审核证据的候选项目，脚本会检查默认分支上任意 `package.json` 的 `dependencies`、`devDependencies` 或 `optionalDependencies` 中是否声明了 `monocart-coverage-reports`。文件可以位于根目录或子目录，无需提供调用 `mcr` 的 npm 脚本。
 
 命令遍历 GitHub Dependents 的两个公开分页列表，对仓库去重，再按每条记录中的 Star 数从高到低排序。报告同时记录页面标称总数和实际可见的条数，因为 GitHub 页头的总数可能大于公开分页能查询到的条数。
 

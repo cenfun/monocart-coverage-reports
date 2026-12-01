@@ -2,7 +2,7 @@
     {
         "repo": "n8n-io/n8n",
         "name": "n8n",
-        "stars": 212209,
+        "stars": 212632,
         "link": "https://github.com/n8n-io/n8n",
         "evidenceLink": "https://github.com/n8n-io/n8n/blob/HEAD/packages/quality/testing/playwright/fixtures/v8-coverage.ts",
         "avatar": "https://avatars.githubusercontent.com/u/45487711?s=96&v=4"
@@ -10,7 +10,7 @@
     {
         "repo": "Significant-Gravitas/AutoGPT",
         "name": "AutoGPT",
-        "stars": 188200,
+        "stars": 188233,
         "link": "https://github.com/Significant-Gravitas/AutoGPT",
         "evidenceLink": "https://github.com/Significant-Gravitas/AutoGPT/blob/HEAD/autogpt_platform/frontend/playwright.config.ts",
         "avatar": "https://avatars.githubusercontent.com/u/130738209?s=96&v=4"
@@ -18,7 +18,7 @@
     {
         "repo": "louislam/uptime-kuma",
         "name": "Uptime Kuma",
-        "stars": 94916,
+        "stars": 95063,
         "link": "https://github.com/louislam/uptime-kuma",
         "evidenceLink": "https://github.com/louislam/uptime-kuma/blob/HEAD/extra/coverage-report.mjs",
         "avatar": "https://avatars.githubusercontent.com/u/1336778?s=96&v=4"
@@ -26,7 +26,7 @@
     {
         "repo": "mermaid-js/mermaid",
         "name": "Mermaid",
-        "stars": 91264,
+        "stars": 91312,
         "link": "https://github.com/mermaid-js/mermaid",
         "evidenceLink": "https://github.com/mermaid-js/mermaid/blob/HEAD/e2e/global-teardown.ts",
         "avatar": "https://avatars.githubusercontent.com/u/57169982?s=96&v=4"
@@ -34,23 +34,15 @@
     {
         "repo": "grafana/grafana",
         "name": "Grafana",
-        "stars": 78199,
+        "stars": 78358,
         "link": "https://github.com/grafana/grafana",
         "evidenceLink": "https://github.com/grafana/grafana/blob/HEAD/jest.config.codeowner.js",
         "avatar": "https://avatars.githubusercontent.com/u/7195757?s=96&v=4"
     },
     {
-        "repo": "Kong/insomnia",
-        "name": "Insomnia",
-        "stars": 40193,
-        "link": "https://github.com/Kong/insomnia",
-        "evidenceLink": "https://github.com/Kong/insomnia/blob/HEAD/packages/insomnia-test/misc/coverage.ts",
-        "avatar": "https://avatars.githubusercontent.com/u/962416?s=96&v=4"
-    },
-    {
         "repo": "jhipster/generator-jhipster",
         "name": "JHipster",
-        "stars": 22466,
+        "stars": 22468,
         "link": "https://github.com/jhipster/generator-jhipster",
         "evidenceLink": "https://github.com/jhipster/generator-jhipster/blob/HEAD/generators/cypress/templates/src/test/javascript/cypress/plugins/coverage.ts.ejs",
         "avatar": "https://avatars.githubusercontent.com/u/6059488?s=96&v=4"
@@ -58,7 +50,7 @@
     {
         "repo": "maplibre/maplibre-gl-js",
         "name": "MapLibre GL JS",
-        "stars": 12184,
+        "stars": 12222,
         "link": "https://github.com/maplibre/maplibre-gl-js",
         "evidenceLink": "https://github.com/maplibre/maplibre-gl-js/blob/HEAD/test/integration/lib/puppeteer_config.ts",
         "avatar": "https://avatars.githubusercontent.com/u/75709127?s=96&v=4"
@@ -66,7 +58,7 @@
     {
         "repo": "OpenCTI-Platform/opencti",
         "name": "OpenCTI",
-        "stars": 10447,
+        "stars": 10472,
         "link": "https://github.com/OpenCTI-Platform/opencti",
         "evidenceLink": "https://github.com/OpenCTI-Platform/opencti/blob/HEAD/opencti-platform/opencti-front/playwright.config.ts",
         "avatar": "https://avatars.githubusercontent.com/u/51881218?s=96&v=4"
@@ -74,7 +66,7 @@
     {
         "repo": "jely2002/youtube-dl-gui",
         "name": "youtube-dl-gui",
-        "stars": 9780,
+        "stars": 9795,
         "link": "https://github.com/jely2002/youtube-dl-gui",
         "evidenceLink": "https://github.com/jely2002/youtube-dl-gui/blob/HEAD/tests/e2e/utils/teardown.ts",
         "avatar": "https://avatars.githubusercontent.com/u/20154900?s=96&v=4"
@@ -90,10 +82,18 @@
     {
         "repo": "wikimedia/mediawiki",
         "name": "MediaWiki",
-        "stars": 5235,
+        "stars": 5244,
         "link": "https://github.com/wikimedia/mediawiki",
         "evidenceLink": "https://github.com/wikimedia/mediawiki/blob/HEAD/tests/qunit/coverage-runner.js",
         "avatar": "https://avatars.githubusercontent.com/u/56668?s=96&v=4"
+    },
+    {
+        "repo": "agent-of-empires/agent-of-empires",
+        "name": "agent-of-empires",
+        "stars": 5215,
+        "link": "https://github.com/agent-of-empires/agent-of-empires",
+        "evidenceLink": "https://github.com/agent-of-empires/agent-of-empires/blob/HEAD/web/package.json",
+        "avatar": "https://avatars.githubusercontent.com/u/286672960?s=96&v=4"
     },
     {
         "repo": "bitpay/bitcore",
@@ -104,17 +104,9 @@
         "avatar": "https://avatars.githubusercontent.com/u/2554930?s=96&v=4"
     },
     {
-        "repo": "agent-of-empires/agent-of-empires",
-        "name": "agent-of-empires",
-        "stars": 4925,
-        "link": "https://github.com/agent-of-empires/agent-of-empires",
-        "evidenceLink": "https://github.com/agent-of-empires/agent-of-empires/blob/HEAD/web/package.json",
-        "avatar": "https://avatars.githubusercontent.com/u/286672960?s=96&v=4"
-    },
-    {
         "repo": "pipeshub-ai/pipeshub-ai",
         "name": "PipesHub",
-        "stars": 4160,
+        "stars": 4171,
         "link": "https://github.com/pipeshub-ai/pipeshub-ai",
         "evidenceLink": "https://github.com/pipeshub-ai/pipeshub-ai/blob/HEAD/frontend/playwright.config.ts",
         "avatar": "https://avatars.githubusercontent.com/u/201571456?s=96&v=4"
@@ -122,7 +114,7 @@
     {
         "repo": "Comfy-Org/ComfyUI_frontend",
         "name": "ComfyUI Frontend",
-        "stars": 2140,
+        "stars": 2143,
         "link": "https://github.com/Comfy-Org/ComfyUI_frontend",
         "evidenceLink": "https://github.com/Comfy-Org/ComfyUI_frontend/blob/HEAD/browser_tests/fixtures/ComfyPage.ts",
         "avatar": "https://avatars.githubusercontent.com/u/166579949?s=96&v=4"
@@ -130,7 +122,7 @@
     {
         "repo": "rustrak/rustrak",
         "name": "rustrak",
-        "stars": 1945,
+        "stars": 2015,
         "link": "https://github.com/rustrak/rustrak",
         "evidenceLink": "https://github.com/rustrak/rustrak/blob/HEAD/apps/dashboard/package.json",
         "avatar": "https://avatars.githubusercontent.com/u/287629352?s=96&v=4"
@@ -138,7 +130,7 @@
     {
         "repo": "OpenAEV-Platform/openaev",
         "name": "openaev",
-        "stars": 1864,
+        "stars": 1869,
         "link": "https://github.com/OpenAEV-Platform/openaev",
         "evidenceLink": "https://github.com/OpenAEV-Platform/openaev/blob/HEAD/openaev-front/package.json",
         "avatar": "https://avatars.githubusercontent.com/u/51962216?s=96&v=4"
@@ -146,7 +138,7 @@
     {
         "repo": "thkruz/keeptrack.space",
         "name": "KeepTrack.Space",
-        "stars": 1644,
+        "stars": 1643,
         "link": "https://github.com/thkruz/keeptrack.space",
         "evidenceLink": "https://github.com/thkruz/keeptrack.space/blob/HEAD/test/e2e/coverage.ts",
         "avatar": "https://avatars.githubusercontent.com/u/23319161?s=96&v=4"
@@ -178,7 +170,7 @@
     {
         "repo": "desplega-ai/agent-swarm",
         "name": "agent-swarm",
-        "stars": 1127,
+        "stars": 1145,
         "link": "https://github.com/desplega-ai/agent-swarm",
         "evidenceLink": "https://github.com/desplega-ai/agent-swarm/blob/HEAD/packages/ui-e2e/package.json",
         "avatar": "https://avatars.githubusercontent.com/u/224128078?s=96&v=4"
