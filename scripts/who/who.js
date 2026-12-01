@@ -5,6 +5,7 @@ import {
 import { setTimeout as delay } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import CG from 'console-grid';
+import EC from 'eight-colors';
 import { excludeIntegrationRepos } from '../../docs/.vitepress/theme/home-integration-repos.js';
 import { manual, reviewed } from './who.sources.js';
 
@@ -21,10 +22,10 @@ const cacheHours = 24;
 const maxAge = cacheHours * 60 * 60 * 1000;
 const repoPattern = /^[\w.-]+\/[\w.-]+$/;
 const usage = `Usage:
-  npm run who        Reuse responses cached in the last ${cacheHours} hours
-  npm run who:force  Fetch all responses again
+  npm run who        Reuse the >${minPoolStars}-star candidate pool for up to ${cacheHours} hours
+  npm run who:force  Refresh the pool and fetch all responses again
 
-Both commands update the >${minPoolStars}-star pool and filtered homepage list.`;
+Both commands verify the candidates and update the homepage list.`;
 
 const keyFor = (repo) => repo.toLowerCase();
 const isThirdParty = ({ repo }) => !keyFor(String(repo)).startsWith(`${owner}/`);
@@ -70,16 +71,55 @@ const runPhase = async (label, run) => {
     return result;
 };
 
-const waitForRateLimit = async (url, res) => {
-    const wait = Number(res.headers.get('retry-after')) || 60;
-    console.warn(`[who] Rate limit; retrying in ${wait}s: ${url}`);
-    await delay(wait * 1000);
+class RateLimitError extends Error {}
+
+const rethrowRateLimit = (error) => {
+    if (error instanceof RateLimitError) {
+        throw error;
+    }
 };
 
-const fetchText = async (url, accept) => {
+const waitForRequest = async (ms, signal) => {
+    try {
+        await delay(ms, null, {
+            signal
+        });
+    } catch (error) {
+        signal.throwIfAborted();
+        throw error;
+    }
+};
+
+const retryAfterDelay = (header) => {
+    if (header === null) {
+        return 60000;
+    }
+    const seconds = Number(header);
+    if (Number.isFinite(seconds) && seconds >= 0) {
+        return seconds * 1000;
+    }
+    const date = Date.parse(header);
+    return Number.isFinite(date) ? Math.max(0, date - Date.now()) : 60000;
+};
+
+const waitForRateLimit = async (target, res, controller, attempt) => {
+    const retryAfter = res.headers.get('retry-after');
+    if (attempt === 2) {
+        controller.abort(new RateLimitError(`GitHub rate limit (HTTP 429) after 3 attempts: ${target}`));
+        controller.signal.throwIfAborted();
+    }
+    const wait = retryAfterDelay(retryAfter);
+    console.warn(EC.yellow(`[who] Rate limit; retrying in ${Math.ceil(wait / 1000)}s: ${target}`));
+    await waitForRequest(wait, controller.signal);
+};
+
+const fetchText = async (url, accept, controller, label) => {
+    const { signal } = controller;
+    const target = label ? `${label}: ${url}` : url;
     for (let attempt = 0; ; attempt++) {
+        signal.throwIfAborted();
         const start = performance.now();
-        const request = `[who] GET ${url} (attempt ${attempt + 1}/3)`;
+        const request = `[who] GET ${target} (attempt ${attempt + 1}/3)`;
         const logResponse = (status) => console.log(`${request}: HTTP ${status} (${elapsed(start)})`);
         console.log(request);
         try {
@@ -87,15 +127,15 @@ const fetchText = async (url, accept) => {
                 headers: {
                     accept
                 },
-                signal: AbortSignal.timeout(20000)
+                signal: AbortSignal.any([signal, AbortSignal.timeout(20000)])
             });
             if (res.status === 404) {
                 logResponse(res.status);
                 return null;
             }
-            if (res.status === 429 && attempt < 2) {
+            if (res.status === 429) {
                 logResponse(res.status);
-                await waitForRateLimit(url, res);
+                await waitForRateLimit(target, res, controller, attempt);
                 continue;
             }
             if (!res.ok) {
@@ -105,32 +145,37 @@ const fetchText = async (url, accept) => {
             logResponse(res.status);
             return body;
         } catch (error) {
+            signal.throwIfAborted();
             console.warn(`${request}: ${error.message} (${elapsed(start)})`);
             if (attempt === 2) {
-                throw new Error(`${url}: ${error.message}`, {
+                throw new Error(`${target}: ${error.message}`, {
                     cause: error
                 });
             }
             const wait = 800 * (attempt + 1);
-            console.warn(`[who] Retrying in ${wait}ms: ${url}`);
-            await delay(wait);
+            console.warn(`[who] Retrying in ${wait}ms: ${target}`);
+            await waitForRequest(wait, signal);
         }
     }
 };
 
-const requestText = async (url, refresh, stats, accept = '*/*') => {
+const requestText = async (url, refresh, { stats, controller }, { accept = '*/*', label } = {}) => {
+    const { signal } = controller;
+    signal.throwIfAborted();
     const path = new URL(`${createHash('sha256').update(url).digest('hex')}.html`, cacheDir);
     const cached = refresh ? null : await readCache(path);
+    signal.throwIfAborted();
     if (cached !== null) {
         stats.cacheHits++;
         return cached;
     }
     stats.networkLookups++;
-    const body = await fetchText(url, accept);
+    const body = await fetchText(url, accept, controller, label);
+    signal.throwIfAborted();
     if (body !== null) {
         await writeFile(path, body);
         if (url.startsWith(dependents)) {
-            await delay(300);
+            await waitForRequest(300, signal);
         }
     }
     return body;
@@ -159,6 +204,18 @@ const mapConcurrent = async (label, items, count, run) => {
     return results;
 };
 
+const readNextDependentsPage = (html, url) => {
+    const controls = html.match(/<div\b[^>]*\bdata-test-selector="pagination"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
+    const next = controls.match(/<a\b[^>]*\bhref="([^"]+)"[^>]*>\s*Next\s*<\/a>/);
+    if (next) {
+        return new URL(next[1].replaceAll('&amp;', '&'), dependents).href;
+    }
+    if ((/<button\b[^>]*\sdisabled\b[^>]*>\s*Next\s*<\/button>/).test(controls)) {
+        return '';
+    }
+    throw new Error(`Dependents pagination controls were not recognized: ${url}`);
+};
+
 const parseDependentsPage = (html, url) => {
     const matches = [... (html ?? '').matchAll(/data-hovercard-type="repository"[^>]+href="\/([\w.-]+\/[\w.-]+)"[^>]*>[^<]+<\/a>(?:(?!data-hovercard-type="repository")[\s\S])*?class="octicon octicon-star"[\s\S]*?<\/svg>\s*([\d,]+)\s*<\/span>/g)];
     if (!matches.length) {
@@ -167,9 +224,8 @@ const parseDependentsPage = (html, url) => {
     const rows = matches.map(([, repo, count]) => ({
         repo, stars: Number(count.replaceAll(',', ''))
     }));
-    const next = html.match(/data-test-selector="pagination"[^>]*>[^\r\n]*?href="([^"]+)"[^>]*>Next<\/a>/);
     return {
-        rows, nextUrl: next ? new URL(next[1].replaceAll('&amp;', '&'), dependents).href : ''
+        rows, nextUrl: readNextDependentsPage(html, url)
     };
 };
 
@@ -185,25 +241,40 @@ const logDependentsProgress = (type, pages, rows, advertised, nextUrl) => {
     }
 };
 
+const visitDependentsPage = (url, visited) => {
+    if (visited.has(url) || !(url === dependents || url.startsWith(`${dependents}?`))) {
+        throw new Error(`Unexpected Dependents pagination: ${url}`);
+    }
+    visited.add(url);
+};
+
+const logDependentsEnd = (tab, pages, advertised) => {
+    const reason = advertised === 0 ? 'GitHub reports no dependents for this tab' : 'Next is disabled by GitHub; reached the end of public pagination';
+    console.log(EC.yellow(`[who] ${tab} page ${pages}: ${reason}.`));
+};
+
 const readDependents = async (type, request) => {
+    const tab = type === 'PACKAGE' ? 'Packages' : 'Repositories';
     const visited = new Set();
     const rows = [];
     let advertised = null;
     let url = type === 'PACKAGE' ? `${dependents}?dependent_type=PACKAGE` : dependents;
     while (url) {
-        if (visited.has(url) || !(url === dependents || url.startsWith(`${dependents}?`))) {
-            throw new Error(`Unexpected Dependents pagination: ${url}`);
-        }
-        visited.add(url);
-        const html = await request(url);
-        const page = parseDependentsPage(html, url);
+        visitDependentsPage(url, visited);
+        const label = `${tab} page ${visited.size}`;
+        const html = await request(url, '*/*', label);
         if (visited.size === 1) {
-            advertised = readAdvertisedCount(html, type);
+            advertised = readAdvertisedCount(html ?? '', type);
         }
+        if (advertised === 0) {
+            break;
+        }
+        const page = parseDependentsPage(html, url);
         rows.push(... page.rows);
         url = page.nextUrl;
         logDependentsProgress(type, visited.size, rows.length, advertised, url);
     }
+    logDependentsEnd(tab, visited.size, advertised);
     console.log(`GitHub ${type}: ${visited.size} pages, ${rows.length} visible rows (advertised: ${advertised ?? 'unknown'})`);
     return {
         type, advertised, pages: visited.size, rows
@@ -244,16 +315,8 @@ const logDependentsSummary = (tabs, uniqueCount) => {
 const readPayloads = (html) => [... html.matchAll(/<script type="application\/json" data-target="react-app\.embeddedData">(.*?)<\/script>/gs)]
     .map(([, embedded]) => JSON.parse(embedded).payload);
 
-const repoExclusion = (metadata, repo) => {
-    if (metadata.isFork !== false) {
-        return metadata.isFork === true ? 'Repository is a fork' : 'Repository fork status is unknown';
-    }
-    if (metadata.isArchived !== false) {
-        return metadata.isArchived === true ? 'Repository is archived' : 'Repository archive status is unknown';
-    }
-    const actual = `${metadata.ownerLogin}/${metadata.name}`;
-    return keyFor(actual) === keyFor(repo) ? null : `GitHub returned a different repository (${actual})`;
-};
+const eligibleRepo = (metadata, repo) => metadata.isFork === false && metadata.isArchived === false
+    && keyFor(`${metadata.ownerLogin}/${metadata.name}`) === keyFor(repo);
 
 const checkPoolRepo = async ({ repo }, request) => {
     const url = repoLink(repo);
@@ -262,7 +325,7 @@ const checkPoolRepo = async ({ repo }, request) => {
     if (typeof metadata?.isFork !== 'boolean' || typeof metadata?.isArchived !== 'boolean') {
         throw new Error(`GitHub repository status unavailable: ${url}`);
     }
-    return repoExclusion(metadata, repo);
+    return eligibleRepo(metadata, repo);
 };
 
 const ownerAvatar = (url) => {
@@ -278,7 +341,7 @@ const parseBlob = (payload, repo) => {
     }
     return {
         text: content.join('\n'),
-        eligible: !repoExclusion(metadata, repo),
+        eligible: eligibleRepo(metadata, repo),
         avatar: ownerAvatar(metadata.ownerAvatar)
     };
 };
@@ -346,6 +409,7 @@ const probeManifest = async (project, request) => {
                 return manifestCard(project, evidence, source.avatar);
             }
         } catch (error) {
+            rethrowRateLimit(error);
             failure ??= new Error(`${evidence}: ${error.message}`, {
                 cause: error
             });
@@ -358,11 +422,10 @@ const probeManifest = async (project, request) => {
 };
 
 const toCard = ({
-    repo, name, stars, link, evidenceLink, avatar
+    repo, name, link, evidenceLink, avatar
 }) => ({
     repo,
     name,
-    stars,
     link,
     ... (evidenceLink && {
         evidenceLink
@@ -417,27 +480,22 @@ const mergeInventory = (rows) => {
 const buildPool = async (rows, request) => {
     const ranked = [... rows].filter(({ stars }) => stars > minPoolStars).sort(byStars);
     const failedPoolChecks = [];
-    const poolExclusions = new Map();
     const checked = await mapConcurrent('Pool checks', ranked, 4, async (row) => {
         try {
-            const reason = await checkPoolRepo(row, request);
-            if (!reason) {
-                return row;
-            }
-            poolExclusions.set(keyFor(row.repo), reason);
+            return await checkPoolRepo(row, request) ? row : null;
         } catch (error) {
+            rethrowRateLimit(error);
             failedPoolChecks.push({
                 repo: row.repo, message: error.message
             });
-            poolExclusions.set(keyFor(row.repo), `Repository status check failed: ${error.message}`);
+            return null;
         }
-        return null;
     });
     if (failedPoolChecks.length) {
-        console.warn(`${failedPoolChecks.length} candidates had unknown repository status; see the report`);
+        console.warn(EC.yellow(`[who] Could not verify repository status for ${failedPoolChecks.length} candidates. Run "npm run who:force" to retry; see .temp/who/results.json.`));
     }
     return {
-        pool: checked.filter(Boolean), failedPoolChecks, poolExclusions
+        pool: checked.filter(Boolean), failedPoolChecks
     };
 };
 
@@ -465,18 +523,40 @@ const verifyCandidates = async (known, probes, request) => {
             const probe = project.evidence ? probeReviewed : probeManifest;
             return await probe(project, request);
         } catch (error) {
+            rethrowRateLimit(error);
             failedProbes.push({
-                repo: project.repo, message: error.message
+                repo: project.repo, stars: project.stars, message: error.message
             });
             return null;
         }
     });
     if (failedProbes.length) {
-        console.warn(`${failedProbes.length} candidate files could not be verified; see the report`);
+        console.warn(EC.yellow(`[who] Could not verify MCR usage for ${failedProbes.length} candidates. Run "npm run who" to retry; see .temp/who/results.json.`));
     }
     return {
         candidates: verified.filter(Boolean), failedProbes
     };
+};
+
+const retainAfterProbeErrors = async (failedProbes) => {
+    if (!failedProbes.length) {
+        return [];
+    }
+    let saved;
+    try {
+        saved = JSON.parse(await readFile(filteredFile, 'utf8'));
+    } catch (error) {
+        if (error.code !== 'ENOENT') {
+            throw error;
+        }
+        return [];
+    }
+    const failedByRepo = new Map(failedProbes.map(({ repo, stars }) => [keyFor(repo), stars]));
+    // An error leaves usage unknown. Keep previously verified evidence, but do not add unverified repositories.
+    return saved.filter(({ repo }) => failedByRepo.has(keyFor(repo))).map((card) => ({
+        ... card,
+        stars: failedByRepo.get(keyFor(card.repo))
+    }));
 };
 
 const writeReport = async (data) => {
@@ -488,105 +568,81 @@ const writeReport = async (data) => {
     console.log('Report: .temp/who/results.json');
 };
 
-const readSnapshot = async (file) => {
+const readFreshPool = async () => {
     try {
-        return JSON.parse(await readFile(file, 'utf8'));
+        const saved = JSON.parse(await readFile(poolFile, 'utf8'));
+        const age = Date.now() - Date.parse(saved?.updatedAt);
+        // Legacy array snapshots have no timestamp and must be rebuilt.
+        if (age >= 0 && age < maxAge && Array.isArray(saved.repositories)) {
+            return saved;
+        }
     } catch (error) {
         if (error.code !== 'ENOENT') {
             throw error;
         }
-        return [];
     }
+    return null;
 };
 
-const logSnapshotChanges = async (label, file, current, removalReason) => {
-    const previous = await readSnapshot(file);
-    const previousKeys = new Set(previous.map(({ repo }) => keyFor(repo)));
-    const currentKeys = new Set(current.map(({ repo }) => keyFor(repo)));
-    const added = current.filter(({ repo }) => !previousKeys.has(keyFor(repo)));
-    const removed = previous.filter(({ repo }) => !currentKeys.has(keyFor(repo)));
-    const summary = `${label} vs saved: ${previous.length} → ${current.length} repositories (+${added.length}, -${removed.length})`;
-    console.log(`[who] ${summary}`);
-    const changes = [
-        ... added.map(({ repo, stars }) => ({
-            change: 'added (current)', repo, stars, reason: ''
+const loadPool = async (force, request) => {
+    const saved = force ? null : await readFreshPool();
+    if (saved) {
+        console.log(`[who] Reusing candidate pool: ${saved.repositories.length} repositories (updated ${saved.updatedAt})`);
+        return {
+            pool: saved.repositories,
+            poolUpdatedAt: saved.updatedAt,
+            poolReused: true,
+            sources: [],
+            candidates: null,
+            failedPoolChecks: []
+        };
+    }
+    console.log(`[who] Refreshing candidate pool (${force ? 'forced' : 'missing or expired'})`);
+    const tabs = await runPhase('Read GitHub Dependents', () => Promise.all(['REPOSITORY', 'PACKAGE'].map((type) => readDependents(type, request))));
+    const inventory = mergeInventory(tabs.flatMap(({ rows }) => rows));
+    logDependentsSummary(tabs, inventory.size);
+    const { pool, failedPoolChecks } = await runPhase('Build candidate pool', () => buildPool(inventory.values(), request));
+    const updatedAt = new Date().toISOString();
+    await writeFile(poolFile, `${JSON.stringify({
+        updatedAt, repositories: pool
+    }, null, 4)}\n`);
+    console.log(EC.green(`[who] Saved ${pool.length.toLocaleString('en-US')} of ${inventory.size.toLocaleString('en-US')} repositories to scripts/who/who.pool.json (non-fork, non-archived, Stars > ${minPoolStars.toLocaleString('en-US')}; updated ${updatedAt})`));
+    return {
+        pool,
+        poolUpdatedAt: updatedAt,
+        poolReused: false,
+        sources: tabs.map(({ rows, ... summary }) => ({
+            ... summary,
+            visibleRows: rows.length
         })),
-        ... removed.map((project) => ({
-            change: 'removed (saved)', repo: project.repo, stars: project.stars, reason: removalReason(project)
-        }))
-    ];
-    if (changes.length) {
-        console.table(changes);
-    }
-    return summary;
+        candidates: inventory.size,
+        failedPoolChecks
+    };
 };
 
-const logListChanges = async ({
-    report, inventory, poolExclusions, known
-}) => {
-    const poolKeys = new Set(report.pool.map(({ repo }) => keyFor(repo)));
-    const reviewedEvidence = new Map(known.map(({ repo, evidence }) => [keyFor(repo), evidence]));
-    const probeErrors = new Map(report.failedProbes.map(({ repo, message }) => [keyFor(repo), message]));
-    const poolRemovalReason = ({ repo }) => {
-        const key = keyFor(repo);
-        const row = inventory.get(key);
-        if (!row) {
-            return 'Not found in the GitHub Dependents pages read this run';
-        }
-        if (row.stars <= minPoolStars) {
-            return `Current Star count (${row.stars}) does not exceed ${minPoolStars}`;
-        }
-        return poolExclusions.get(key) ?? 'Not included in the current candidate pool';
-    };
-    const homepageRemovalReason = (project) => {
-        const key = keyFor(project.repo);
-        if (!poolKeys.has(key)) {
-            return poolRemovalReason(project);
-        }
-        if (!isThirdParty(project)) {
-            return `Repository is owned by ${owner}`;
-        }
-        if (!excludeIntegrationRepos([project]).length) {
-            return 'Already shown under Integrate with MCR';
-        }
-        if (probeErrors.has(key)) {
-            return `Usage verification failed: ${probeErrors.get(key)}`;
-        }
-        if (reviewedEvidence.has(key)) {
-            return `Reviewed evidence no longer verifies MCR use (${reviewedEvidence.get(key)})`;
-        }
-        return 'No package.json on the default branch verified a direct MCR dependency';
-    };
-    return [
-        await logSnapshotChanges('Candidate pool', poolFile, report.pool, poolRemovalReason),
-        await logSnapshotChanges('Homepage list', filteredFile, report.selected, homepageRemovalReason)
-    ];
-};
-
-const writeSnapshots = async (pool, selected) => {
+const writeFilteredList = async (selected) => {
     const cards = selected.map(toCard);
     const missingAvatar = cards.find(({ avatar }) => !avatar);
     if (missingAvatar) {
         throw new Error(`GitHub owner avatar unavailable: ${missingAvatar.repo}`);
     }
-    await writeFile(poolFile, `${JSON.stringify(pool, null, 4)}\n`);
     await writeFile(filteredFile, `${JSON.stringify(cards, null, 4)}\n`);
-    console.log('Updated scripts/who/who.pool.json and scripts/who/who.filterred.json');
+    console.log('Updated scripts/who/who.filterred.json');
 };
 
 const logOverview = ({
-    start, report, listChanges, stats
+    start, report, stats
 }) => {
     const pages = report.sources.reduce((total, source) => total + source.pages, 0);
     console.log([
         '',
         '[who] Overview',
         `  Total time: ${elapsed(start)}`,
-        `  Dependents: ${pages} pages read, ${report.candidates} unique repositories found`,
-        ... listChanges.map((summary) => `  ${summary}`),
+        report.poolReused ? '  Dependents: skipped (using saved pool)' : `  Dependents: ${pages} pages read, ${report.candidates} unique repositories found`,
+        `  Candidate pool: ${report.pool.length} repositories (${report.poolReused ? 'reused' : 'refreshed'})`,
+        `  Homepage list: ${report.selected.length} repositories (${report.retainedAfterErrors.length} retained after verification errors)`,
         `  Check errors: ${report.failedPoolChecks.length} repository status, ${report.failedProbes.length} usage verification`,
-        `  Requests: ${stats.cacheHits} cache hits, ${stats.networkLookups} network lookups (before retries)`,
-        '  Saved lists: updated'
+        `  Requests: ${stats.cacheHits} cache hits, ${stats.networkLookups} network lookups (before retries)`
     ].join('\n'));
 };
 
@@ -604,36 +660,30 @@ const main = async () => {
         cacheHits: 0,
         networkLookups: 0
     };
+    const requestContext = {
+        stats, controller: new AbortController()
+    };
     const refresh = values.force || values.refresh;
-    console.log(`[who] ${refresh ? 'Bypassing all cached responses for this run' : `Reusing responses cached in the last ${cacheHours} hours`}`);
-    const request = (url, accept) => requestText(url, refresh, stats, accept);
-    const tabs = await runPhase('Read GitHub Dependents', () => Promise.all(['REPOSITORY', 'PACKAGE'].map((type) => readDependents(type, request))));
-    const inventory = mergeInventory(tabs.flatMap(({ rows }) => rows));
-    logDependentsSummary(tabs, inventory.size);
-    const {
-        pool, failedPoolChecks, poolExclusions
-    } = await runPhase('Build candidate pool', () => buildPool(inventory.values(), request));
-    const { known, probes } = planVerification(pool);
+    const poolData = await loadPool(refresh, (url, accept, label) => requestText(url, true, requestContext, {
+        accept, label
+    }));
+    const request = (url, accept) => requestText(url, refresh, requestContext, {
+        accept
+    });
+    const { known, probes } = planVerification(poolData.pool);
     const { candidates, failedProbes } = await runPhase('Verify usage evidence', () => verifyCandidates(known, probes, request));
-    const selected = candidates.sort(byStars);
+    const retained = await retainAfterProbeErrors(failedProbes);
+    const selected = [... candidates, ... retained].sort(byStars);
     const report = {
-        sources: tabs.map(({ rows, ... summary }) => ({
-            ... summary,
-            visibleRows: rows.length
-        })),
-        candidates: inventory.size,
-        pool,
+        ... poolData,
         selected,
-        failedPoolChecks,
-        failedProbes
+        failedProbes,
+        retainedAfterErrors: retained.map(({ repo }) => repo)
     };
     await writeReport(report);
-    const listChanges = await logListChanges({
-        report, inventory, poolExclusions, known
-    });
-    await writeSnapshots(pool, selected);
+    await writeFilteredList(selected);
     logOverview({
-        start, report, listChanges, stats
+        start, report, stats
     });
 };
 

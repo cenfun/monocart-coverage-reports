@@ -27,6 +27,9 @@ export const reviewed = [
     project('pipeshub-ai/pipeshub-ai', 'PipesHub', 'frontend/playwright.config.ts', {
         match: ['monocart-reporter', 'coverage: {']
     }),
+    project('Zoo-Code-Org/Zoo-Code', 'Zoo Code', 'webview-ui/playwright/coverage-fixture.ts', {
+        match: ['monocart-reporter', 'addCoverageReport(']
+    }),
     project('Comfy-Org/ComfyUI_frontend', 'ComfyUI Frontend', 'browser_tests/fixtures/ComfyPage.ts'),
     project('bcoe/c8', 'c8', 'lib/report.js'),
     project('thkruz/keeptrack.space', 'KeepTrack.Space', 'test/e2e/coverage.ts'),
