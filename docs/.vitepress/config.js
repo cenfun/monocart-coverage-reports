@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitepress';
+import { counterHead } from './counter.js';
 import { mermaidMarkdown } from './mermaid.js';
 import { pages } from './pages.js';
 import { reportServer } from './report-server.js';
@@ -152,6 +153,7 @@ export default defineConfig({
         }
     },
     head: [
+        counterHead,
         ['link', {
             rel: 'icon', type: 'image/svg+xml', href: favicon
         }],
