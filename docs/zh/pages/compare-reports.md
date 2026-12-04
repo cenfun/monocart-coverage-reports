@@ -48,3 +48,10 @@
 V8 早在 [2017 年](https://v8.dev/blog/javascript-code-coverage)就已支持原生 JavaScript 覆盖率，背景介绍参见[这篇文章](https://gist.github.com/cenfun/0754c23f03d1aa541b4467920ab4d09f)。
 
 Node.js 测试参见 [`mcr test`](/zh/pages/node-test-runner#quick-start)，浏览器测试参见 [Playwright 采集](/zh/pages/v8#playwright)。
+
+## 建议与展望 {#recommendation}
+
+- **优先使用 V8。** 在 Node.js 或基于 Chromium 的浏览器中采集覆盖率时，建议新项目使用 [V8 采集](/zh/pages/v8)，现有 Istanbul 采集流程也可在条件允许时迁移，省去插桩。
+- **按需保留 Istanbul 报告。** 如果下游工具仍依赖 Istanbul 报告，MCR 可以将 V8 覆盖率数据转换并生成 [Istanbul 报告](/zh/pages/reports#istanbul-reports)，无需插桩。
+- **跨引擎采集。** 如果需要在 Firefox 或 WebKit 中采集覆盖率，继续使用 Istanbul 插桩。
+- **长期展望。** V8 是 MCR 的长期发展方向。未来版本可能逐步淘汰对 Istanbul 的支持；目前仍然支持 Istanbul，尚未公布移除时间。

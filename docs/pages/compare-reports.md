@@ -48,3 +48,10 @@ Like [c8](https://github.com/bcoe/c8), MCR can use native V8 data without instru
 V8 has supported native JavaScript coverage since [2017](https://v8.dev/blog/javascript-code-coverage). See [this article](https://gist.github.com/cenfun/0754c23f03d1aa541b4467920ab4d09f) for background.
 
 For Node.js tests, see [`mcr test`](/pages/node-test-runner#quick-start); for browsers, see [Playwright collection](/pages/v8#playwright).
+
+## Recommendation and outlook {#recommendation}
+
+- **Prefer V8.** Use [V8 collection](/pages/v8) for new projects on Node.js or Chromium, and migrate existing Istanbul collection workflows where possible to avoid instrumentation.
+- **Keep Istanbul reports if needed.** If downstream tools require them, MCR can convert V8 coverage data and generate [Istanbul reports](/pages/reports#istanbul-reports) without instrumentation.
+- **Cross-engine coverage.** Keep Istanbul instrumentation if you need to collect coverage from Firefox or WebKit.
+- **Long-term outlook.** V8 is MCR's long-term direction. MCR may gradually phase out Istanbul support in future releases, but it remains supported today and there is no announced removal date.
