@@ -64,6 +64,8 @@ export default {
 `reportPath` 只更改结果中返回的入口路径，不改变实际输出文件。相对路径以 `outputDir` 为基准；V8 HTML 的文件名由 `outputFile` 设置。
 :::
 
+VS Code 扩展会自动查找 `coverage-report.json`，无需设置 `reportPath`。参见 [VS Code：在源码中查看 V8 覆盖率](/zh/pages/vscode)。
+
 ### `lcov` {#lcov}
 
 - **类型:** `boolean`

@@ -65,11 +65,9 @@ export default {
 
 #### `v8-json` {#v8-json}
 
-- 保存 [`CoverageResults`](/zh/pages/types#coverageresults) 到一个json文件 (默认是 [`coverage-report.json`](/reports/v8-and-istanbul/coverage-report.json))
+- 保存 [`CoverageResults`](/zh/pages/types#coverageresults) 到一个json文件 (默认是 <a :href="withBase('/reports/v8-and-istanbul/coverage-report.json')" target="_blank" rel="noopener noreferrer"><code>coverage-report.json</code></a>)
 - `data.extras` 的标记和示例参见[行分类](/zh/pages/coverage-data#line-classifications)。
-- 用于VSCode扩展来显示原生V8代码覆盖率: [Monocart Coverage for VSCode](https://github.com/cenfun/monocart-coverage-vscode)
-
-![](/images/mcv.gif)
+- 使用此 JSON 报告可[在 VS Code 中直接查看 V8 覆盖率](/zh/pages/vscode)。
 
 ### Istanbul {#istanbul-reports}
 

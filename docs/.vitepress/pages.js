@@ -152,6 +152,12 @@ export const pages = [
         'integrations'
     ],
     [
+        'vscode',
+        'Inline V8 coverage in VS Code',
+        'VS Code：在源码中查看 V8 覆盖率',
+        'integrations'
+    ],
+    [
         'coverage-services',
         'Coverage services',
         '覆盖率服务',

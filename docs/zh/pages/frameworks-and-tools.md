@@ -1,6 +1,6 @@
 # 框架与工具 {#frameworks-and-tools}
 
-按用途查找集成：[Node.js test runner](#node-test-runner)、[浏览器测试](#playwright)、[Vitest 与 Jest](#vitest)、[TypeScript](#typescript)或 [VS Code](#vscode)。没有现成方案时，参见[通用接入方式](/zh/pages/integrate-with-your-framework)。
+按用途查找集成：[Node.js test runner](#node-test-runner)、[浏览器测试](#playwright)、[Vitest 与 Jest](#vitest)、[TypeScript](#typescript)或 [VS Code](/zh/pages/vscode)。没有现成方案时，参见[通用接入方式](/zh/pages/integrate-with-your-framework)。
 
 ## [Node.js test runner](https://nodejs.org/docs/latest/api/test.html) {#node-test-runner}
 
@@ -69,8 +69,9 @@ npx mcr test "./test/**/*.test.ts"
 
 配置和覆盖率行为参见 [TypeScript 支持](/zh/pages/typescript#typescript-support)。`tsx` 和 `ts-node` 示例参见[外部加载器](/zh/pages/typescript#external-loaders)。
 
-## [VSCode](https://github.com/microsoft/vscode) {#vscode}
-- [Monocart Coverage for VSCode](https://github.com/cenfun/monocart-coverage-vscode)：在 VS Code 中查看原生 V8 覆盖率
+## [VS Code](https://code.visualstudio.com/) {#vscode}
+
+参见 [VS Code：在源码中查看 V8 覆盖率](/zh/pages/vscode)。
 
 ## [Cypress](https://github.com/cypress-io/cypress) {#cypress}
 - [cypress-monocart-coverage](https://github.com/cenfun/cypress-monocart-coverage)：Cypress 覆盖率插件

@@ -1,6 +1,6 @@
 # Frameworks and tools {#frameworks-and-tools}
 
-Find integrations for the [Node.js test runner](#node-test-runner), [browser tests](#playwright), [Vitest and Jest](#vitest), [TypeScript](#typescript), or [VS Code](#vscode). If your framework is not listed, see [generic CLI and API integration](/pages/integrate-with-your-framework).
+Find integrations for the [Node.js test runner](#node-test-runner), [browser tests](#playwright), [Vitest and Jest](#vitest), [TypeScript](#typescript), or [VS Code](/pages/vscode). If your framework is not listed, see [generic CLI and API integration](/pages/integrate-with-your-framework).
 
 ## [Node.js test runner](https://nodejs.org/docs/latest/api/test.html) {#node-test-runner}
 
@@ -69,8 +69,9 @@ npx mcr test "./test/**/*.test.ts"
 
 For setup and coverage behavior, see [TypeScript support](/pages/typescript#typescript-support). For `tsx` and `ts-node` examples, see [External loaders](/pages/typescript#external-loaders).
 
-## [VSCode](https://github.com/microsoft/vscode) {#vscode}
-- [Monocart Coverage for VSCode](https://github.com/cenfun/monocart-coverage-vscode) - Shows native V8 code coverage in VSCode
+## [VS Code](https://code.visualstudio.com/) {#vscode}
+
+See [Inline V8 coverage in VS Code](/pages/vscode).
 
 ## [Cypress](https://github.com/cypress-io/cypress) {#cypress}
 - [cypress-monocart-coverage](https://github.com/cenfun/cypress-monocart-coverage) - Cypress plugin for coverage reports

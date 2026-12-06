@@ -1,8 +1,10 @@
 # 采集 Istanbul 覆盖率 {#istanbul-collection}
 
+与[原生 V8 采集](/zh/pages/v8)不同，Istanbul 需要先对代码插桩再运行测试，增加了配置和运行开销。Node.js 或 Chromium 优先用 V8；在 Firefox 或 WebKit 中采集 JavaScript 覆盖率时，可用 Istanbul。如果只需要 Istanbul 格式的报告，MCR 可以直接从 V8 数据生成，无需插桩。
+
 ## 第一步：构建准备 {#build}
 
-收集 Istanbul 覆盖率之前，需要对源码进行插桩，添加 Istanbul 计数器。根据构建工具选择对应的接入方式：
+根据构建工具选择插桩方式，为代码加入 Istanbul 计数器：
 
 - webpack babel-loader：[babel-plugin-istanbul](https://github.com/istanbuljs/babel-plugin-istanbul)，参见 [webpack.config-istanbul.js](https://github.com/cenfun/monocart-coverage-reports/blob/main/test/build/webpack.config-istanbul.js)。
 - 官方 CLI：[nyc instrument](https://github.com/istanbuljs/nyc/blob/master/docs/instrument.md)，或 API：[istanbul-lib-instrument](https://github.com/istanbuljs/istanbuljs/blob/main/packages/istanbul-lib-instrument/api.md)。

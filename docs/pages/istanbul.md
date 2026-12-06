@@ -1,8 +1,10 @@
 # Istanbul collection {#istanbul-collection}
 
+Unlike [V8 collection](/pages/v8), Istanbul requires instrumenting your code before tests run, which adds setup and runtime overhead. Prefer V8 on Node.js or Chromium; use Istanbul to collect JavaScript coverage in Firefox or WebKit. If you only need an Istanbul report, MCR can generate it from V8 data without instrumentation.
+
 ## Step 1: Prepare the build {#build}
 
-Before collecting Istanbul coverage, instrument your source code with Istanbul counters. Choose an integration for your build tool:
+Choose an integration for your build tool to add Istanbul counters:
 
 - webpack with babel loader: [babel-plugin-istanbul](https://github.com/istanbuljs/babel-plugin-istanbul); see [webpack.config-istanbul.js](https://github.com/cenfun/monocart-coverage-reports/blob/main/test/build/webpack.config-istanbul.js).
 - CLI: [nyc instrument](https://github.com/istanbuljs/nyc/blob/master/docs/instrument.md), or API: [istanbul-lib-instrument](https://github.com/istanbuljs/istanbuljs/blob/main/packages/istanbul-lib-instrument/api.md).

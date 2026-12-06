@@ -121,6 +121,8 @@ const openFirstNavItem = (event) => {
             <component
               :is="badge.href ? 'a' : 'span'"
               :href="badge.href"
+              :target="badge.href ? '_blank' : undefined"
+              :rel="badge.href ? 'noopener noreferrer' : undefined"
             >
               <img
                 :src="badge.src"
@@ -194,6 +196,8 @@ const openFirstNavItem = (event) => {
           <ReportPreview
             :examples="webReports"
             :examples-href="localLink('/pages/examples')"
+            :reports-href="localLink('/pages/reports')"
+            :vscode-href="localLink('/pages/vscode')"
             :labels="copy.report"
           />
         </section>

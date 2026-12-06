@@ -64,6 +64,8 @@ export default {
 `reportPath` changes the entry path returned in the results, not the files written to disk. A relative path is resolved from `outputDir`; use `outputFile` to name the V8 HTML file.
 :::
 
+The VS Code extension discovers `coverage-report.json` without a `reportPath` override. See [Inline V8 coverage in VS Code](/pages/vscode).
+
 ### `lcov` {#lcov}
 
 - **Type:** `boolean`

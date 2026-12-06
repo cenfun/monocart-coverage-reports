@@ -8,7 +8,9 @@ import { typeDeclarations, typeDeclarationsReload } from './type-declarations.js
 
 const repository = 'https://github.com/cenfun/monocart-coverage-reports';
 const siteOrigin = 'https://cenfun.github.io';
-const socialImage = `${siteOrigin}/monocart-coverage-reports/og-image.png`;
+const siteBase = '/monocart-coverage-reports/';
+const siteUrl = `${siteOrigin}${siteBase}`;
+const socialImage = `${siteUrl}og-image.png`;
 const socialImageAlt = 'Monocart Coverage Reports v3.x — rich native V8 coverage reports for JavaScript, TypeScript, and CSS, 15+ built-in reports, and mcr test with the built-in Node.js test runner';
 // Reuse the report UI icon; embedding it also works for nested routes and SSR.
 const favicon = `data:image/svg+xml;base64,${readFileSync(new URL('../../src/app/images/icons/monocart.svg', import.meta.url)).toString('base64')}`;
@@ -90,16 +92,34 @@ export default defineConfig({
     title: 'Monocart Coverage Reports',
     description: 'Native V8 coverage for JavaScript, TypeScript & CSS. 15+ built-in reports, Istanbul & custom reports. MCR 3.x: AI Agent Skills, mcr test with the Node.js test runner, source maps, coverage merging & CI integration.',
     markdown: {
+        externalLinks: {
+            target: '_blank', rel: 'noopener noreferrer'
+        },
         config(md) {
             md.use(mermaidMarkdown);
             md.use(typeDeclarations);
+
+            // Keep published URLs usable in the migration guide shipped with npm,
+            // but render links to docs pages as internal navigation on the site.
+            const renderLink = md.renderer.rules.link_open;
+            md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+                const token = tokens[idx];
+                const href = token.attrGet('href');
+                if (href?.startsWith(siteUrl)) {
+                    const path = href.slice(siteUrl.length);
+                    if ((/^(?:zh\/)?(?:pages\/|[?#]|$)/).test(path)) {
+                        token.attrSet('href', `/${path}`);
+                    }
+                }
+                return renderLink(tokens, idx, options, env, self);
+            };
         }
     },
     // The full sidebar is visible on most pages; do not fetch every linked page.
     router: {
         prefetchLinks: false
     },
-    base: '/monocart-coverage-reports/',
+    base: siteBase,
     outDir: '../.temp/site',
     cacheDir: '../.temp/vitepress-cache',
     // These pages and data files come from integration tests, not Markdown.

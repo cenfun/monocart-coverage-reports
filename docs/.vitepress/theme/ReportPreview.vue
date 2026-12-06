@@ -13,6 +13,12 @@ const props = defineProps({
     examplesHref: {
         type: String, required: true
     },
+    reportsHref: {
+        type: String, required: true
+    },
+    vscodeHref: {
+        type: String, required: true
+    },
     labels: {
         type: Object, required: true
     }
@@ -24,7 +30,8 @@ const markdownFormats = ['markdown-summary', 'markdown-details'];
 const pickerGroups = computed(() => [
     [props.labels.web, props.examples.map((key) => [key, props.labels.examples[key]])],
     [props.labels.terminal, terminalFormats.map((key) => [key, key])],
-    [props.labels.markdown, markdownFormats.map((key) => [key, key])]
+    [props.labels.markdown, markdownFormats.map((key) => [key, key])],
+    ['VS Code', [['vscode', props.labels.vscodePreview]]]
 ]);
 
 const selected = ref(props.examples[0]);
@@ -33,8 +40,41 @@ const frameLoaded = ref(false);
 const isMarkdownReport = computed(() => markdownFormats.includes(selected.value));
 const isWebReport = computed(() => props.examples.includes(selected.value));
 const reportHref = computed(() => (isWebReport.value ? withBase(`/reports/${selected.value}/index.html`) : null));
-const previewTitle = computed(() => props.labels.examples[selected.value] ?? selected.value);
+const isVSCode = computed(() => selected.value === 'vscode');
+const previewTitle = computed(() => (isVSCode.value ? props.labels.vscodePreview : props.labels.examples[selected.value] ?? selected.value));
 const showPoster = computed(() => selected.value === 'v8' && status.value !== 'missing' && !frameLoaded.value);
+const ciRunsHref = 'https://github.com/cenfun/monocart-coverage-reports/actions/workflows/ci.yml?query=branch%3Amain';
+const previewInfo = computed(() => {
+    const { labels } = props;
+    if (isWebReport.value) {
+        if (status.value === 'missing') {
+            return {
+                href: props.examplesHref, link: labels.browseExamples
+            };
+        }
+        return {
+            note: labels.webNote, href: reportHref.value, link: labels.openReport, external: true
+        };
+    }
+    if (isMarkdownReport.value) {
+        return {
+            note: selected.value === 'markdown-details' ? labels.markdownDetailsNote : labels.markdownSummaryNote,
+            href: ciRunsHref,
+            link: labels.ciRuns,
+            external: true
+        };
+    }
+    if (isVSCode.value) {
+        return {
+            note: labels.vscodeNote, href: props.vscodeHref, link: labels.vscodeGuide
+        };
+    }
+    return {
+        note: selected.value === 'console-details' ? labels.terminalDetailsNote : labels.terminalNote,
+        href: `${props.reportsHref}#${selected.value}`,
+        link: labels.terminalGuide
+    };
+});
 
 // iframe load events do not distinguish a successful response from an HTTP 404.
 onMounted(() => {
@@ -100,20 +140,9 @@ onMounted(() => {
 
     <section
       :id="`${id}-result`"
-      :aria-labelledby="`${id}-title`"
+      :aria-label="previewTitle"
       class="report-viewer"
     >
-      <div class="report-toolbar">
-        <h3 :id="`${id}-title`">
-          {{ previewTitle }}
-        </h3>
-        <a
-          v-if="isWebReport && status !== 'missing'"
-          :href="reportHref"
-          target="_blank"
-          rel="noopener noreferrer"
-        >{{ labels.openReport }} <span aria-hidden="true">↗</span></a>
-      </div>
       <div
         v-if="isWebReport"
         class="report-frame"
@@ -134,10 +163,6 @@ onMounted(() => {
           <p role="status">
             {{ status === 'missing' ? labels.missingReport : labels.loadingReport }}
           </p>
-          <a
-            v-if="status === 'missing'"
-            :href="examplesHref"
-          >{{ labels.browseExamples }}</a>
         </div>
         <img
           v-if="showPoster"
@@ -149,15 +174,21 @@ onMounted(() => {
       <MarkdownReportPreview
         v-else-if="isMarkdownReport"
         :format="selected"
-        :labels="labels"
       />
+      <img
+        v-else-if="isVSCode"
+        class="vscode-preview"
+        :src="withBase('/images/mcv.gif')"
+        :alt="labels.vscodeAlt"
+        width="830"
+        height="560"
+      >
       <div
         v-else
         class="terminal-panel"
       >
-        <p>{{ labels.terminalNote }}</p>
         <pre
-          :aria-labelledby="`${id}-title`"
+          :aria-label="previewTitle"
           tabindex="0"
         ><code><span
           v-for="({ text, color }, index) in terminalSamples[selected]"
@@ -165,6 +196,16 @@ onMounted(() => {
           :class="color"
         >{{ text }}</span></code></pre>
       </div>
+      <footer class="report-caption">
+        <p v-if="previewInfo.note">
+          {{ previewInfo.note }}
+        </p>
+        <a
+          :href="previewInfo.href"
+          :target="previewInfo.external ? '_blank' : undefined"
+          :rel="previewInfo.external ? 'noopener noreferrer' : undefined"
+        >{{ previewInfo.link }} <span aria-hidden="true">{{ previewInfo.external ? '↗' : '→' }}</span></a>
+      </footer>
     </section>
   </div>
 </template>
@@ -236,24 +277,17 @@ onMounted(() => {
     background: var(--vp-c-bg);
 }
 
-.report-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 12px;
-    padding: 7px 12px;
+.report-caption {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+    padding: 8px 12px;
+    color: var(--vp-c-text-2);
     font-size: 13px;
-    font-weight: 600;
-    border-bottom: 1px solid var(--vp-c-divider);
+    border-top: 1px solid var(--vp-c-divider);
 }
 
-.report-toolbar h3 {
-    font: inherit;
-}
-
-.report-toolbar a,
-.report-placeholder a {
+.report-caption a {
     color: var(--vp-c-brand-1);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -279,7 +313,7 @@ onMounted(() => {
     width: 100%;
     height: 100%;
     border: 0;
-    border-radius: 0 0 calc(var(--mcr-radius-control) - 1px) calc(var(--mcr-radius-control) - 1px);
+    border-radius: calc(var(--mcr-radius-control) - 1px) calc(var(--mcr-radius-control) - 1px) 0 0;
 }
 
 .report-frame-loading {
@@ -300,19 +334,21 @@ onMounted(() => {
     text-align: center;
 }
 
-.terminal-panel > p {
-    padding: 8px 12px;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
+.vscode-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--mcr-radius-control) - 1px) calc(var(--mcr-radius-control) - 1px) 0 0;
 }
 
 .terminal-panel pre {
+    margin: 0;
     padding: 12px;
     overflow: auto;
     color: #e6edf3;
     font: 13px/1.55 var(--vp-font-family-mono);
     tab-size: 4;
-    border-radius: 0 0 calc(var(--mcr-radius-control) - 1px) calc(var(--mcr-radius-control) - 1px);
+    border-radius: calc(var(--mcr-radius-control) - 1px) calc(var(--mcr-radius-control) - 1px) 0 0;
     background: #101316;
 }
 

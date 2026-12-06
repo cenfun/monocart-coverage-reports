@@ -13,6 +13,8 @@ npx mcr test "./test/**/*.test.js" -r v8,console-summary -o ./coverage-reports
 
 此命令会运行匹配的测试，在终端打印覆盖率摘要，并将 V8 HTML 报告写入 `./coverage-reports/index.html`。请为 glob 加引号，让 Node.js 而不是 shell 处理匹配。
 
+如果想直接在源码中查看覆盖率，可用 `mcr test` 生成 `v8-json`，参见 [VS Code：在源码中查看 V8 覆盖率](/zh/pages/vscode)。
+
 ## 命令行用法 {#command-line-usage}
 
 ```sh

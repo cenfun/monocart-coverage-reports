@@ -45,6 +45,8 @@
 
 和 [c8](https://github.com/bcoe/c8) 一样，MCR 可以直接使用原生 V8 数据，无需插桩。如果想看**哪些字节范围执行过**，或 **Chromium 实际使用了哪些 CSS 范围**，可选择 MCR 的[原生 `v8` 报告](/zh/pages/reports#v8-reports)。MCR 也可以先[合并](/zh/pages/merging)浏览器测试、Node.js 进程和 CI 分片的原始覆盖率数据，再生成报告。
 
+如果想在编辑器里查看而不是打开 HTML 报告，可以生成 `v8-json`，参见 [VS Code：在源码中查看 V8 覆盖率](/zh/pages/vscode)。
+
 V8 早在 [2017 年](https://v8.dev/blog/javascript-code-coverage)就已支持原生 JavaScript 覆盖率，背景介绍参见[这篇文章](https://gist.github.com/cenfun/0754c23f03d1aa541b4467920ab4d09f)。
 
 Node.js 测试参见 [`mcr test`](/zh/pages/node-test-runner#quick-start)，浏览器测试参见 [Playwright 采集](/zh/pages/v8#playwright)。

@@ -21,6 +21,8 @@ import { withBase } from 'vitepress';
 | <a :href="withBase('/reports/v8-and-istanbul/v8/index.html')" target="_blank" rel="noopener noreferrer">V8 + Istanbul：V8 报告</a> | 同一份覆盖率数据的原生 V8 视图。 |
 | <a :href="withBase('/reports/v8-and-istanbul/istanbul/index.html')" target="_blank" rel="noopener noreferrer">V8 + Istanbul：Istanbul 报告</a> | 将同一份 V8 数据转换为 Istanbul HTML 报告。 |
 
+想直接在自己的源码中查看覆盖率？参见 [VS Code：在源码中查看 V8 覆盖率](/zh/pages/vscode)，了解如何配置 `v8-json`。
+
 <span id="浏览器与-css"></span>
 
 ## 浏览器与 CSS {#browser-and-css}

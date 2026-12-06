@@ -16,6 +16,8 @@ defineProps({
       <a
         class="profile"
         :href="member.profile"
+        target="_blank"
+        rel="noopener noreferrer"
       >
         <img
           :src="member.avatar"

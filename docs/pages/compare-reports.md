@@ -45,6 +45,8 @@ See [Istanbul collection](/pages/istanbul#build) for build integrations.
 
 Like [c8](https://github.com/bcoe/c8), MCR can use native V8 data without instrumentation. Choose MCR's [native `v8` report](/pages/reports#v8-reports) when you need to see **which byte ranges ran** or **which CSS ranges Chromium used**. MCR can also [merge raw coverage](/pages/merging) from browser tests, Node.js processes, and CI shards before generating a report.
 
+For an editor view instead of an HTML report, generate `v8-json` and follow [Inline V8 coverage in VS Code](/pages/vscode).
+
 V8 has supported native JavaScript coverage since [2017](https://v8.dev/blog/javascript-code-coverage). See [this article](https://gist.github.com/cenfun/0754c23f03d1aa541b4467920ab4d09f) for background.
 
 For Node.js tests, see [`mcr test`](/pages/node-test-runner#quick-start); for browsers, see [Playwright collection](/pages/v8#playwright).

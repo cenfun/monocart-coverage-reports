@@ -13,6 +13,8 @@ npx mcr test "./test/**/*.test.js" -r v8,console-summary -o ./coverage-reports
 
 This runs the matching tests, prints a coverage summary in the terminal, and writes the V8 HTML report to `./coverage-reports/index.html`. Quote glob patterns so Node.js, rather than your shell, handles matching.
 
+To review coverage alongside your source code instead, generate `v8-json` with `mcr test` and follow [Inline V8 coverage in VS Code](/pages/vscode).
+
 ## Command-line usage {#command-line-usage}
 
 ```sh

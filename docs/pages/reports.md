@@ -65,11 +65,9 @@ Use the button in the report header to switch between light and dark mode. The r
 
 #### `v8-json` {#v8-json}
 
-- Save [`CoverageResults`](/pages/types#coverageresults) to a json file (defaults to [`coverage-report.json`](/reports/v8-and-istanbul/coverage-report.json)).
+- Save [`CoverageResults`](/pages/types#coverageresults) to a json file (defaults to <a :href="withBase('/reports/v8-and-istanbul/coverage-report.json')" target="_blank" rel="noopener noreferrer"><code>coverage-report.json</code></a>).
 - For `data.extras` codes and examples, see [Line classifications](/pages/coverage-data#line-classifications).
-- Shows native V8 code coverage with VSCode extension: [Monocart Coverage for VSCode](https://github.com/cenfun/monocart-coverage-vscode)
-
-![](/images/mcv.gif)
+- Use this JSON report to [view V8 coverage directly in VS Code](/pages/vscode).
 
 ### Istanbul {#istanbul-reports}
 

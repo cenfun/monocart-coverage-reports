@@ -30,7 +30,7 @@ MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a com
 ## From collection to CI
 
 - **Native coverage:** See which JavaScript and TypeScript ranges ran in Node.js or Chromium, and which CSS ranges Chromium used.
-- **Reports for different workflows:** Explore interactive V8 reports with light and dark modes, terminal output, and Markdown job summaries in the [live demo](https://cenfun.github.io/monocart-coverage-reports/#live-demo). Other formats include Istanbul and LCOV, and you can write a custom reporter.
+- **Reports for different workflows:** Explore interactive V8 reports with light and dark modes, terminal output, and Markdown job summaries in the [live demo](https://cenfun.github.io/monocart-coverage-reports/#live-demo). You can also [view V8 coverage alongside your source code in VS Code](https://cenfun.github.io/monocart-coverage-reports/pages/vscode.html). Other formats include Istanbul and LCOV, and you can write a custom reporter.
 - **Source maps and merging:** Map bundled code back to the original files and combine coverage across test runs, processes, and CI shards.
 - **Filtering and thresholds:** Focus on the source files you maintain and use hooks to fail CI when coverage falls below your thresholds.
 
@@ -67,6 +67,7 @@ MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a com
 - Integrations
     - [Integrate with your framework](https://cenfun.github.io/monocart-coverage-reports/pages/integrate-with-your-framework.html)
     - [Frameworks and tools](https://cenfun.github.io/monocart-coverage-reports/pages/frameworks-and-tools.html)
+    - [Inline V8 coverage in VS Code](https://cenfun.github.io/monocart-coverage-reports/pages/vscode.html)
     - [Coverage services](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-services.html)
 - Troubleshooting
     - [Common issues](https://cenfun.github.io/monocart-coverage-reports/pages/common-issues.html)
