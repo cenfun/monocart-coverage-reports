@@ -10,6 +10,10 @@ const repository = 'https://github.com/cenfun/monocart-coverage-reports';
 const siteOrigin = 'https://cenfun.github.io';
 const siteBase = '/monocart-coverage-reports/';
 const siteUrl = `${siteOrigin}${siteBase}`;
+const pageUrl = (page, cleanUrls) => new URL(
+    page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, cleanUrls ? '' : '.html'),
+    siteUrl
+).href;
 const socialImage = `${siteUrl}og-image.png`;
 const socialImageAlt = 'Monocart Coverage Reports v3.x — rich native V8 coverage reports for JavaScript, TypeScript, and CSS, 15+ built-in reports, and mcr test with the built-in Node.js test runner';
 // Reuse the report UI icon; embedding it also works for nested routes and SSR.
@@ -88,6 +92,27 @@ const addLegacyDocsRedirect = (page, base, head) => {
 })();`]);
 };
 
+const searchLinks = (page, url, { pages: sourcePages, cleanUrls }, locales) => {
+    if (!sourcePages.includes(page)) {
+        return [];
+    }
+    const links = [['link', {
+        rel: 'canonical', href: url
+    }]];
+    const enPage = page.replace(/^zh\//, '');
+    const zhPage = `zh/${enPage}`;
+    if (sourcePages.includes(enPage) && sourcePages.includes(zhPage)) {
+        for (const [locale, alternate] of [['root', enPage], ['zh', zhPage]]) {
+            links.push(['link', {
+                rel: 'alternate',
+                hreflang: locales[locale].lang,
+                href: pageUrl(alternate, cleanUrls)
+            }]);
+        }
+    }
+    return links;
+};
+
 export default defineConfig({
     title: 'Monocart Coverage Reports',
     description: 'Native V8 coverage for JavaScript, TypeScript & CSS. 15+ built-in reports, Istanbul & custom reports. MCR 3.x: AI Agent Skills, mcr test with the Node.js test runner, source maps, coverage merging & CI integration.',
@@ -122,6 +147,10 @@ export default defineConfig({
     base: siteBase,
     outDir: '../.temp/site',
     cacheDir: '../.temp/vitepress-cache',
+    // VitePress lists source pages only; generated reports are outside this set.
+    sitemap: {
+        hostname: siteUrl
+    },
     // These pages and data files come from integration tests, not Markdown.
     ignoreDeadLinks: [/^\/(?:monocart-coverage-reports\/)?reports(?:\/|$)/],
     locales: {
@@ -214,9 +243,9 @@ export default defineConfig({
             name: 'twitter:image:alt', content: socialImageAlt
         }]
     ],
-    // Emit page-specific metadata into static HTML: social crawlers need no JavaScript.
+    // Emit page-specific metadata into static HTML so crawlers need no JavaScript.
     transformHead({
-        page, title, description, siteData, head
+        page, title, description, siteConfig, siteData, head
     }) {
         // VitePress 1.x also preloads direct dynamic imports from the app chunk.
         // Keep the diagram engine genuinely on demand, not merely code-split.
@@ -227,9 +256,9 @@ export default defineConfig({
             }
         }
         addLegacyDocsRedirect(page, siteData.base, head);
-        const route = page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html');
-        const url = new URL(`${siteData.base}${route}`, siteOrigin).href;
+        const url = pageUrl(page, siteConfig.cleanUrls);
         return [
+            ... searchLinks(page, url, siteConfig, siteData.locales),
             ['meta', {
                 property: 'og:title', content: title
             }],
