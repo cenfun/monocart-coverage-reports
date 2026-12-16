@@ -1,5 +1,7 @@
 <script setup>
-import { computed, defineAsyncComponent } from 'vue';
+import {
+    computed, defineAsyncComponent, nextTick, onMounted, watch
+} from 'vue';
 import DefaultTheme from 'vitepress/theme';
 import {
     useData, useRouter, withBase
@@ -49,7 +51,7 @@ const badges = [{
 }];
 
 const {
-    frontmatter, lang, localeIndex, site, theme
+    frontmatter, lang, localeIndex, page, site, theme
 } = useData();
 const router = useRouter();
 const landing = computed(() => frontmatter.value.mcrHome);
@@ -68,6 +70,37 @@ const integrationCards = (cards) => cards.map((card) => ({
         label: `${copy.value.integrationExternalLabel}: ${card.name}`
     }
 }));
+const revealActiveSidebarItem = async () => {
+    // VitePress sets the active class after mounting its sidebar items.
+    await nextTick();
+    const sidebar = document.querySelector('.VPSidebar');
+    const activeLink = sidebar?.querySelector('.VPSidebarItem.is-active > .item > .link');
+    if (!activeLink?.getClientRects().length) {
+        return;
+    }
+    const scrollportTop = sidebar.getBoundingClientRect().top + sidebar.clientTop;
+    const bottom = scrollportTop + sidebar.clientHeight;
+    // Reserve the space covered by the fixed navbar on desktop.
+    const top = scrollportTop + parseFloat(getComputedStyle(sidebar).paddingTop);
+    const link = activeLink.getBoundingClientRect();
+    if (link.top >= top + 8 && link.bottom <= bottom - 8) {
+        return;
+    }
+    // Center an out-of-view link instead of leaving it against a clipped edge.
+    sidebar.scrollTop += (link.top + link.bottom - top - bottom) / 2;
+};
+onMounted(async () => {
+    await revealActiveSidebarItem();
+    if (document.fonts.status === 'loading') {
+        // Font swaps can rewrap sidebar labels and move the active link.
+        await document.fonts.ready;
+        await revealActiveSidebarItem();
+    }
+});
+watch(() => page.value.relativePath, revealActiveSidebarItem, {
+    flush: 'post'
+});
+
 // Pointer clicks on desktop group buttons open the first page. Keep keyboard
 // activation and mobile disclosure buttons unchanged so every page is reachable.
 const openFirstNavItem = (event) => {
