@@ -54,9 +54,9 @@ npm run docs:preview
 
 命令遍历 GitHub Dependents 的两个公开分页列表，对仓库去重，再按每条记录中的 Star 数从高到低排序。报告同时记录页面标称总数和实际可见的条数，因为 GitHub 页头的总数可能大于公开分页能查询到的条数。
 
-候选池仅收录 GitHub Star 数严格超过 1,000 的仓库。命令会核实这些仓库的状态，跳过 fork、已归档或状态无法确认的仓库。
+重建候选池时，命令也会直接核查未出现在公开 Dependents 列表中的人工审核仓库。这些仓库遵循相同的条件：GitHub Star 数严格超过 1,000，不是 fork，未归档，且状态可核实。
 
-第二步仅核实候选池中的项目，排除 `cenfun` 名下的仓库、已在首页 **集成 MCR** 中展示的仓库，以及默认分支没有 MCR 使用证据的候选。对于新候选，命令会检查根 `package.json` 是否声明了 MCR 依赖且实际调用 `mcr` 命令。在 [`scripts/who/who.sources.js`](https://github.com/cenfun/monocart-coverage-reports/blob/main/scripts/who/who.sources.js) 中维护已核实的证据文件和手动覆盖项。手动覆盖不会绕过候选池或核实规则，也不会改变 Star 排序。首页卡片链接到仓库，每项另存使用文件的位置供后续复核。与感谢页一样，卡片使用仓库所属组织或个人的 GitHub 头像；命令会自动记录头像地址。
+第二步仅核实候选池中的项目，排除 `cenfun` 名下的仓库、已在首页 **集成 MCR** 中展示的仓库，以及默认分支没有 MCR 使用证据的候选。在 [`scripts/who/who.sources.js`](https://github.com/cenfun/monocart-coverage-reports/blob/main/scripts/who/who.sources.js) 中维护已核实的证据文件和手动覆盖项。手动覆盖不会绕过候选池或核实规则，也不会改变 Star 排序。首页卡片链接到仓库，每项另存使用文件的位置供后续复核。与感谢页一样，卡片使用仓库所属组织或个人的 GitHub 头像；命令会自动记录头像地址。
 
 ## 文档代码检查 {#documentation-linting}
 

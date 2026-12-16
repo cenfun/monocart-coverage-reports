@@ -1,57 +1,61 @@
 {
-    "updatedAt": "2026-12-01T07:01:09.708Z",
+    "updatedAt": "2026-12-16T07:26:18.057Z",
     "repositories": [
         {
             "repo": "n8n-io/n8n",
-            "stars": 212661
+            "stars": 214287
         },
         {
             "repo": "Significant-Gravitas/AutoGPT",
-            "stars": 188240
+            "stars": 188536
         },
         {
             "repo": "microsoft/TypeScript",
-            "stars": 111952
+            "stars": 112061
         },
         {
             "repo": "louislam/uptime-kuma",
-            "stars": 95075
+            "stars": 95618
         },
         {
             "repo": "mermaid-js/mermaid",
-            "stars": 91315
+            "stars": 91486
         },
         {
             "repo": "grafana/grafana",
-            "stars": 78363
+            "stars": 78566
+        },
+        {
+            "repo": "Kong/insomnia",
+            "stars": 40227
         },
         {
             "repo": "jhipster/generator-jhipster",
-            "stars": 22468
+            "stars": 22472
         },
         {
             "repo": "maplibre/maplibre-gl-js",
-            "stars": 12223
+            "stars": 12332
         },
         {
             "repo": "OpenCTI-Platform/opencti",
-            "stars": 10474
+            "stars": 10636
         },
         {
             "repo": "jely2002/youtube-dl-gui",
-            "stars": 9797
+            "stars": 9874
         },
         {
             "repo": "phoenixframework/phoenix_live_view",
-            "stars": 6840
-        },
-        {
-            "repo": "wikimedia/mediawiki",
-            "stars": 5244
+            "stars": 6844
         },
         {
             "repo": "agent-of-empires/agent-of-empires",
-            "stars": 5226
+            "stars": 5502
+        },
+        {
+            "repo": "wikimedia/mediawiki",
+            "stars": 5261
         },
         {
             "repo": "bitpay/bitcore",
@@ -59,7 +63,11 @@
         },
         {
             "repo": "json-editor/json-editor",
-            "stars": 4903
+            "stars": 4905
+        },
+        {
+            "repo": "microsoft/fluentui-blazor",
+            "stars": 4870
         },
         {
             "repo": "codeceptjs/CodeceptJS",
@@ -67,35 +75,35 @@
         },
         {
             "repo": "pipeshub-ai/pipeshub-ai",
-            "stars": 4173
-        },
-        {
-            "repo": "Zoo-Code-Org/Zoo-Code",
-            "stars": 2170
-        },
-        {
-            "repo": "Comfy-Org/ComfyUI_frontend",
-            "stars": 2143
-        },
-        {
-            "repo": "bcoe/c8",
-            "stars": 2127
+            "stars": 4209
         },
         {
             "repo": "rustrak/rustrak",
-            "stars": 2018
+            "stars": 2201
+        },
+        {
+            "repo": "Zoo-Code-Org/Zoo-Code",
+            "stars": 2192
+        },
+        {
+            "repo": "Comfy-Org/ComfyUI_frontend",
+            "stars": 2160
+        },
+        {
+            "repo": "bcoe/c8",
+            "stars": 2131
         },
         {
             "repo": "OpenAEV-Platform/openaev",
-            "stars": 1870
+            "stars": 1892
         },
         {
             "repo": "woutdp/live_svelte",
-            "stars": 1660
+            "stars": 1658
         },
         {
             "repo": "thkruz/keeptrack.space",
-            "stars": 1643
+            "stars": 1648
         },
         {
             "repo": "guardian/grid",
@@ -103,19 +111,19 @@
         },
         {
             "repo": "mantoni/eslint_d.js",
-            "stars": 1225
-        },
-        {
-            "repo": "wellwelwel/poku",
-            "stars": 1182
+            "stars": 1226
         },
         {
             "repo": "desplega-ai/agent-swarm",
-            "stars": 1146
+            "stars": 1222
+        },
+        {
+            "repo": "wellwelwel/poku",
+            "stars": 1181
         },
         {
             "repo": "mutoe/vue3-realworld-example-app",
-            "stars": 1083
+            "stars": 1085
         }
     ]
 }

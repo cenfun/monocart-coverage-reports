@@ -1,5 +1,9 @@
 ## Changelog
 
+- 3.3.2
+    - fix MCR loading on Bun without `stripTypeScriptTypes` ([#145](https://github.com/cenfun/monocart-coverage-reports/pull/145), [@darbymanning](https://github.com/darbymanning))
+    - update docs and dependencies
+
 - 3.3.1
     - add light and dark modes to the V8 HTML report
     - fix an unexpected page scroll when closing the source view in an embedded V8 HTML report

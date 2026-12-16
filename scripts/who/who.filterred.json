@@ -70,18 +70,18 @@
         "avatar": "https://avatars.githubusercontent.com/u/6510388?s=96&v=4"
     },
     {
-        "repo": "wikimedia/mediawiki",
-        "name": "MediaWiki",
-        "link": "https://github.com/wikimedia/mediawiki",
-        "evidenceLink": "https://github.com/wikimedia/mediawiki/blob/HEAD/tests/qunit/coverage-runner.js",
-        "avatar": "https://avatars.githubusercontent.com/u/56668?s=96&v=4"
-    },
-    {
         "repo": "agent-of-empires/agent-of-empires",
         "name": "agent-of-empires",
         "link": "https://github.com/agent-of-empires/agent-of-empires",
         "evidenceLink": "https://github.com/agent-of-empires/agent-of-empires/blob/HEAD/web/package.json",
         "avatar": "https://avatars.githubusercontent.com/u/286672960?s=96&v=4"
+    },
+    {
+        "repo": "wikimedia/mediawiki",
+        "name": "MediaWiki",
+        "link": "https://github.com/wikimedia/mediawiki",
+        "evidenceLink": "https://github.com/wikimedia/mediawiki/blob/HEAD/tests/qunit/coverage-runner.js",
+        "avatar": "https://avatars.githubusercontent.com/u/56668?s=96&v=4"
     },
     {
         "repo": "bitpay/bitcore",
@@ -91,11 +91,25 @@
         "avatar": "https://avatars.githubusercontent.com/u/2554930?s=96&v=4"
     },
     {
+        "repo": "microsoft/fluentui-blazor",
+        "name": "fluentui-blazor",
+        "link": "https://github.com/microsoft/fluentui-blazor",
+        "evidenceLink": "https://github.com/microsoft/fluentui-blazor/blob/HEAD/tests/Integration/TypeScriptCoverage/package.json",
+        "avatar": "https://avatars.githubusercontent.com/u/6154722?s=96&v=4"
+    },
+    {
         "repo": "pipeshub-ai/pipeshub-ai",
         "name": "PipesHub",
         "link": "https://github.com/pipeshub-ai/pipeshub-ai",
         "evidenceLink": "https://github.com/pipeshub-ai/pipeshub-ai/blob/HEAD/frontend/playwright.config.ts",
         "avatar": "https://avatars.githubusercontent.com/u/201571456?s=96&v=4"
+    },
+    {
+        "repo": "rustrak/rustrak",
+        "name": "rustrak",
+        "link": "https://github.com/rustrak/rustrak",
+        "evidenceLink": "https://github.com/rustrak/rustrak/blob/HEAD/apps/dashboard/package.json",
+        "avatar": "https://avatars.githubusercontent.com/u/287629352?s=96&v=4"
     },
     {
         "repo": "Zoo-Code-Org/Zoo-Code",
@@ -110,13 +124,6 @@
         "link": "https://github.com/Comfy-Org/ComfyUI_frontend",
         "evidenceLink": "https://github.com/Comfy-Org/ComfyUI_frontend/blob/HEAD/browser_tests/fixtures/ComfyPage.ts",
         "avatar": "https://avatars.githubusercontent.com/u/166579949?s=96&v=4"
-    },
-    {
-        "repo": "rustrak/rustrak",
-        "name": "rustrak",
-        "link": "https://github.com/rustrak/rustrak",
-        "evidenceLink": "https://github.com/rustrak/rustrak/blob/HEAD/apps/dashboard/package.json",
-        "avatar": "https://avatars.githubusercontent.com/u/287629352?s=96&v=4"
     },
     {
         "repo": "OpenAEV-Platform/openaev",
@@ -147,18 +154,18 @@
         "avatar": "https://avatars.githubusercontent.com/u/332271?s=96&v=4"
     },
     {
-        "repo": "wellwelwel/poku",
-        "name": "Poku",
-        "link": "https://github.com/wellwelwel/poku",
-        "evidenceLink": "https://github.com/wellwelwel/poku/blob/HEAD/src/bin/index.ts",
-        "avatar": "https://avatars.githubusercontent.com/u/46850407?s=96&v=4"
-    },
-    {
         "repo": "desplega-ai/agent-swarm",
         "name": "agent-swarm",
         "link": "https://github.com/desplega-ai/agent-swarm",
         "evidenceLink": "https://github.com/desplega-ai/agent-swarm/blob/HEAD/packages/ui-e2e/package.json",
         "avatar": "https://avatars.githubusercontent.com/u/224128078?s=96&v=4"
+    },
+    {
+        "repo": "wellwelwel/poku",
+        "name": "Poku",
+        "link": "https://github.com/wellwelwel/poku",
+        "evidenceLink": "https://github.com/wellwelwel/poku/blob/HEAD/src/bin/index.ts",
+        "avatar": "https://avatars.githubusercontent.com/u/46850407?s=96&v=4"
     },
     {
         "repo": "mutoe/vue3-realworld-example-app",

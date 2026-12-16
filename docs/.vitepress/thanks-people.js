@@ -10,7 +10,8 @@ export const contributors = [
     ['netconomy-stephan-dum', 'u/61015558'],
     ['mrazauskas', 'u/72159681'],
     ['nphmuller', 'u/3781551'],
-    ['papandreou', 'u/373545']
+    ['papandreou', 'u/373545'],
+    ['darbymanning', 'u/8170676']
 ].map(toMember);
 
 export const specialThanks = [

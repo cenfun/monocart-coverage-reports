@@ -321,11 +321,15 @@ const eligibleRepo = (metadata, repo) => metadata.isFork === false && metadata.i
 const checkPoolRepo = async ({ repo }, request) => {
     const url = repoLink(repo);
     const html = await request(url);
-    const metadata = html && readPayloads(html).find((payload) => payload?.codeViewLayoutRoute?.repo)?.codeViewLayoutRoute.repo;
+    if (html === null) {
+        return null;
+    }
+    const payload = readPayloads(html).find((item) => item?.codeViewLayoutRoute?.repo);
+    const metadata = payload?.codeViewLayoutRoute.repo;
     if (typeof metadata?.isFork !== 'boolean' || typeof metadata?.isArchived !== 'boolean') {
         throw new Error(`GitHub repository status unavailable: ${url}`);
     }
-    return eligibleRepo(metadata, repo);
+    return eligibleRepo(metadata, repo) ? payload : null;
 };
 
 const ownerAvatar = (url) => {
@@ -477,12 +481,27 @@ const mergeInventory = (rows) => {
     return inventory;
 };
 
-const buildPool = async (rows, request) => {
-    const ranked = [... rows].filter(({ stars }) => stars > minPoolStars).sort(byStars);
+const buildPool = async (inventory, request) => {
+    const ranked = [... inventory.values()].filter(({ stars }) => stars > minPoolStars).sort(byStars);
+    // GitHub's public Dependents pagination can omit known users. Check
+    // reviewed repositories directly before dropping them from the pool.
+    const missingReviewed = reviewed.filter(({ repo }) => !inventory.has(keyFor(repo))).map(({ repo }) => ({
+        repo
+    }));
     const failedPoolChecks = [];
-    const checked = await mapConcurrent('Pool checks', ranked, 4, async (row) => {
+    const checked = await mapConcurrent('Pool checks', [... ranked, ... missingReviewed], 4, async (row) => {
         try {
-            return await checkPoolRepo(row, request) ? row : null;
+            const payload = await checkPoolRepo(row, request);
+            if (!payload) {
+                return null;
+            }
+            const stars = row.stars ?? payload.sidebarAbout?.stargazerCount;
+            if (!Number.isInteger(stars)) {
+                throw new Error(`GitHub star count unavailable: ${repoLink(row.repo)}`);
+            }
+            return stars > minPoolStars ? {
+                repo: row.repo, stars
+            } : null;
         } catch (error) {
             rethrowRateLimit(error);
             failedPoolChecks.push({
@@ -495,7 +514,7 @@ const buildPool = async (rows, request) => {
         console.warn(EC.yellow(`[who] Could not verify repository status for ${failedPoolChecks.length} candidates. Run "npm run who:force" to retry; see .temp/who/results.json.`));
     }
     return {
-        pool: checked.filter(Boolean), failedPoolChecks
+        pool: checked.filter(Boolean).sort(byStars), failedPoolChecks
     };
 };
 
@@ -601,12 +620,12 @@ const loadPool = async (force, request) => {
     const tabs = await runPhase('Read GitHub Dependents', () => Promise.all(['REPOSITORY', 'PACKAGE'].map((type) => readDependents(type, request))));
     const inventory = mergeInventory(tabs.flatMap(({ rows }) => rows));
     logDependentsSummary(tabs, inventory.size);
-    const { pool, failedPoolChecks } = await runPhase('Build candidate pool', () => buildPool(inventory.values(), request));
+    const { pool, failedPoolChecks } = await runPhase('Build candidate pool', () => buildPool(inventory, request));
     const updatedAt = new Date().toISOString();
     await writeFile(poolFile, `${JSON.stringify({
         updatedAt, repositories: pool
     }, null, 4)}\n`);
-    console.log(EC.green(`[who] Saved ${pool.length.toLocaleString('en-US')} of ${inventory.size.toLocaleString('en-US')} repositories to scripts/who/who.pool.json (non-fork, non-archived, Stars > ${minPoolStars.toLocaleString('en-US')}; updated ${updatedAt})`));
+    console.log(EC.green(`[who] Saved ${pool.length.toLocaleString('en-US')} repositories to scripts/who/who.pool.json (non-fork, non-archived, Stars > ${minPoolStars.toLocaleString('en-US')}; updated ${updatedAt})`));
     return {
         pool,
         poolUpdatedAt: updatedAt,
