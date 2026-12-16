@@ -202,4 +202,18 @@ describe('native TypeScript normalization cache', () => {
         assert.ok(result);
         assert.deepEqual(result.files.map((file) => file.sourcePath).sort(), ['first.ts', 'second.ts']);
     });
+
+    it('reports a clear error when the runtime has no stripTypeScriptTypes', async (t) => {
+        const { dir } = writeInputs(root, [{
+            source: 'export const value: number = 42;\n'
+        }]);
+        // Other runtimes can load node:module without this export (Bun, at the
+        // time of writing). Loading MCR must not depend on it; using it must say so.
+        const strip = Module.stripTypeScriptTypes;
+        delete Module.stripTypeScriptTypes;
+        t.after(() => {
+            Module.stripTypeScriptTypes = strip;
+        });
+        await assert.rejects(reporter().addFromDir(dir), /stripTypeScriptTypes/);
+    });
 });
