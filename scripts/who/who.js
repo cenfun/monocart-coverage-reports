@@ -510,9 +510,6 @@ const buildPool = async (inventory, request) => {
             return null;
         }
     });
-    if (failedPoolChecks.length) {
-        console.warn(EC.yellow(`[who] Could not verify repository status for ${failedPoolChecks.length} candidates. Run "npm run who:force" to retry; see .temp/who/results.json.`));
-    }
     return {
         pool: checked.filter(Boolean).sort(byStars), failedPoolChecks
     };
@@ -581,9 +578,11 @@ const retainAfterProbeErrors = async (failedProbes) => {
 const writeReport = async (data) => {
     const report = new URL('results.json', workDir);
     await writeFile(report, `${JSON.stringify(data, null, 2)}\n`);
-    console.table(data.selected.map(({ name, stars }) => ({
-        name, stars
-    })));
+    if (data.selected) {
+        console.table(data.selected.map(({ name, stars }) => ({
+            name, stars
+        })));
+    }
     console.log('Report: .temp/who/results.json');
 };
 
@@ -621,14 +620,9 @@ const loadPool = async (force, request) => {
     const inventory = mergeInventory(tabs.flatMap(({ rows }) => rows));
     logDependentsSummary(tabs, inventory.size);
     const { pool, failedPoolChecks } = await runPhase('Build candidate pool', () => buildPool(inventory, request));
-    const updatedAt = new Date().toISOString();
-    await writeFile(poolFile, `${JSON.stringify({
-        updatedAt, repositories: pool
-    }, null, 4)}\n`);
-    console.log(EC.green(`[who] Saved ${pool.length.toLocaleString('en-US')} repositories to scripts/who/who.pool.json (non-fork, non-archived, Stars > ${minPoolStars.toLocaleString('en-US')}; updated ${updatedAt})`));
     return {
         pool,
-        poolUpdatedAt: updatedAt,
+        poolUpdatedAt: failedPoolChecks.length ? null : new Date().toISOString(),
         poolReused: false,
         sources: tabs.map(({ rows, ... summary }) => ({
             ... summary,
@@ -637,6 +631,13 @@ const loadPool = async (force, request) => {
         candidates: inventory.size,
         failedPoolChecks
     };
+};
+
+const writePool = async ({ pool, poolUpdatedAt }) => {
+    await writeFile(poolFile, `${JSON.stringify({
+        updatedAt: poolUpdatedAt, repositories: pool
+    }, null, 4)}\n`);
+    console.log(EC.green(`[who] Saved ${pool.length.toLocaleString('en-US')} repositories to scripts/who/who.pool.json (non-fork, non-archived, Stars > ${minPoolStars.toLocaleString('en-US')}; updated ${poolUpdatedAt})`));
 };
 
 const writeFilteredList = async (selected) => {
@@ -686,6 +687,10 @@ const main = async () => {
     const poolData = await loadPool(refresh, (url, accept, label) => requestText(url, true, requestContext, {
         accept, label
     }));
+    if (poolData.failedPoolChecks.length) {
+        await writeReport(poolData);
+        throw new Error(`[who] Could not verify repository status for ${poolData.failedPoolChecks.length} candidates. Candidate pool and homepage list were not changed. Run "npm run who:force" to retry.`);
+    }
     const request = (url, accept) => requestText(url, refresh, requestContext, {
         accept
     });
@@ -701,6 +706,9 @@ const main = async () => {
     };
     await writeReport(report);
     await writeFilteredList(selected);
+    if (!poolData.poolReused) {
+        await writePool(poolData);
+    }
     logOverview({
         start, report, stats
     });

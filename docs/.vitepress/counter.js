@@ -1,7 +1,7 @@
-export const counterHead = ['script', {}, `
+export const createCounterHead = (siteUrl) => ['script', {}, `
     (function(c, l, a, r, i, t, y) {
-        const hostname = c.location.hostname.replace(/\\.$/, '');
-        if (hostname === 'localhost' || hostname.endsWith('.localhost') || hostname === '127.0.0.1' || hostname === '[::1]') {
+        const { origin, pathname } = c.location;
+        if (!(origin + pathname).startsWith(${JSON.stringify(siteUrl)})) {
             return;
         }
         c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
