@@ -76,6 +76,30 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+  test-bun:
+    name: Test Bun runtime
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Use Node.js for installation and build
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Use Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: npm ci
+      # Build runtime bundles without the postbuild integration fixtures.
+      - run: npm run build --ignore-scripts
+      # PR #145: loading MCR must not require Node's stripTypeScriptTypes API.
+      - name: Verify MCR loads on Bun
+        run: |
+          bun -e "import assert from 'node:assert/strict'; import { CoverageReport, MCR } from './lib/index.js'; assert.ok(MCR() instanceof CoverageReport);"
+          bun lib/cli.js --version
+
   coverage-summary:
     name: Coverage summary
     if: github.ref == 'refs/heads/main'
