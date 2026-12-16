@@ -20,7 +20,7 @@
     - [playwright-ct-react](https://github.com/cenfun/playwright-ct-react)
     - [playwright-ct-svelte](https://github.com/cenfun/playwright-ct-svelte)
 - [Next.js 覆盖率](/zh/pages/nextjs)：将浏览器端和服务端覆盖率合并到同一份 V8 报告
-    - Istanbul 示例：[nextjs-with-playwright-istanbul](https://github.com/cenfun/nextjs-with-playwright-istanbul)
+- [Nuxt 覆盖率](/zh/pages/nuxt)：将 Chromium 和 Nitro 覆盖率合并到同一份 V8 报告
 - 采集 Remix 覆盖率：
     - [remix-with-playwright](https://github.com/cenfun/remix-with-playwright)
 

@@ -4,7 +4,7 @@
 
 ## 运行示例 {#run-the-example}
 
-使用 Node.js 22.18 或更高的 22.x 版本，或者 Node.js 24 及以上版本。在示例仓库目录下运行：
+使用 Node.js 22.18.0 或更高版本。在示例仓库目录下运行：
 
 ```sh
 npm install

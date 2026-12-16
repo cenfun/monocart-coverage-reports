@@ -158,6 +158,12 @@ export const pages = [
         'integrations'
     ],
     [
+        'nuxt',
+        'Nuxt coverage',
+        'Nuxt 覆盖率',
+        'integrations'
+    ],
+    [
         'vscode',
         'Inline V8 coverage in VS Code',
         'VS Code：在源码中查看 V8 覆盖率',

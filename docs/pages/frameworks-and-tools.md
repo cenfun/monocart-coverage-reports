@@ -20,6 +20,7 @@ For collection code, see [Collect V8 coverage with Playwright](/pages/v8#playwri
     - [playwright-ct-react](https://github.com/cenfun/playwright-ct-react)
     - [playwright-ct-svelte](https://github.com/cenfun/playwright-ct-svelte)
 - [Next.js coverage](/pages/nextjs): collect browser and server coverage in a single V8 report
+- [Nuxt coverage](/pages/nuxt): collect Chromium and Nitro coverage in a single V8 report
 - Coverage for Remix:
     - [remix-with-playwright](https://github.com/cenfun/remix-with-playwright)
 

@@ -4,7 +4,7 @@ Use Playwright to collect V8 coverage from Chromium and the Next.js Node.js serv
 
 ## Run the example {#run-the-example}
 
-Use Node.js 22.18+ on the 22.x line, or Node.js 24 or later. From the example repository, run:
+Use Node.js 22.18.0 or later. From the example repository, run:
 
 ```sh
 npm install

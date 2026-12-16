@@ -8,6 +8,7 @@ export const frameworkRepos = [
     ['TypeScript', 'microsoft/TypeScript', 'typescript'],
     ['VS Code', 'microsoft/vscode', 'vscode'],
     ['Next.js', 'vercel/next.js', '/pages/nextjs'],
+    ['Nuxt', 'nuxt/nuxt', '/pages/nuxt'],
     ['Cypress', 'cypress-io/cypress', 'cypress'],
     ['WebdriverIO', 'webdriverio/webdriverio', 'webdriverio'],
     ['Storybook Test Runner', 'storybookjs/test-runner', 'storybook-test-runner'],
