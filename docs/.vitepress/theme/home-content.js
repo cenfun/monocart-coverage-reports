@@ -136,12 +136,12 @@ const localIcons = {
     'microsoft/TypeScript': 'typescript',
     'microsoft/vscode': 'vscode'
 };
-const repositoryCard = (docsPage) => ([name, repo, anchor, link = `https://github.com/${repo}`]) => ({
+const repositoryCard = (docsPage) => ([name, repo, docsTarget, link = `https://github.com/${repo}`]) => ({
     name,
     link,
     icon: localIcons[repo],
     avatar: githubAvatar(repo.split('/')[0]),
-    docsPath: `${docsPage}#${anchor}`
+    docsPath: docsTarget.startsWith('/') ? docsTarget : `${docsPage}#${docsTarget}`
 });
 
 export const frameworks = frameworkRepos.map(repositoryCard('/pages/frameworks-and-tools'));
