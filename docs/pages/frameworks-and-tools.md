@@ -19,9 +19,7 @@ For collection code, see [Collect V8 coverage with Playwright](/pages/v8#playwri
     - [playwright-ct-vue](https://github.com/cenfun/playwright-ct-vue)
     - [playwright-ct-react](https://github.com/cenfun/playwright-ct-react)
     - [playwright-ct-svelte](https://github.com/cenfun/playwright-ct-svelte)
-- Coverage for Next.js, both server side and client side:
-    - [nextjs-with-playwright](https://github.com/cenfun/nextjs-with-playwright)
-    - [nextjs-with-playwright-istanbul](https://github.com/cenfun/nextjs-with-playwright-istanbul)
+- [Next.js coverage](/pages/nextjs): collect browser and server coverage in a single V8 report
 - Coverage for Remix:
     - [remix-with-playwright](https://github.com/cenfun/remix-with-playwright)
 

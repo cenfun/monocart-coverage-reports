@@ -19,9 +19,8 @@
     - [playwright-ct-vue](https://github.com/cenfun/playwright-ct-vue)
     - [playwright-ct-react](https://github.com/cenfun/playwright-ct-react)
     - [playwright-ct-svelte](https://github.com/cenfun/playwright-ct-svelte)
-- 采集 Next.js 服务端和客户端覆盖率：
-    - [nextjs-with-playwright](https://github.com/cenfun/nextjs-with-playwright)
-    - [nextjs-with-playwright-istanbul](https://github.com/cenfun/nextjs-with-playwright-istanbul)
+- [Next.js 覆盖率](/zh/pages/nextjs)：将浏览器端和服务端覆盖率合并到同一份 V8 报告
+    - Istanbul 示例：[nextjs-with-playwright-istanbul](https://github.com/cenfun/nextjs-with-playwright-istanbul)
 - 采集 Remix 覆盖率：
     - [remix-with-playwright](https://github.com/cenfun/remix-with-playwright)
 

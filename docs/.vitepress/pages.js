@@ -152,6 +152,12 @@ export const pages = [
         'integrations'
     ],
     [
+        'nextjs',
+        'Next.js coverage',
+        'Next.js 覆盖率',
+        'integrations'
+    ],
+    [
         'vscode',
         'Inline V8 coverage in VS Code',
         'VS Code：在源码中查看 V8 覆盖率',
