@@ -21,8 +21,8 @@
 }
 
 .VPNavBarTitle .title {
-    font-size: 19px;
     font-weight: 700;
+    font-size: 19px;
     letter-spacing: 0.04em;
 }
 
@@ -46,25 +46,124 @@
 .VPNavBarMenuLink.active > span::after,
 .VPNavBarMenuGroup.active > .button > .text::after {
     position: absolute;
-    right: 0;
-    bottom: 12px;
     left: 0;
+    bottom: 12px;
+    right: 0;
+    content: "";
     height: 2px;
     border-radius: 2px;
     background: var(--vp-c-brand-1);
-    content: '';
 }
 
-/* Reserve the same inset for every row so changing pages does not move text. */
+/* Give page links a hanging indent, with one marker aligned to the first line. */
 .VPSidebarItem.level-1 > .item > .link {
-    padding-right: 10px;
-    padding-left: 10px;
+    position: relative;
+    padding-right: 8px;
+    padding-left: 20px;
     border-radius: 5px;
+}
+
+.VPSidebarItem.level-1 > .item > .link::before {
+    position: absolute;
+
+    /* Center the 4px dot in the first 24px line, below the label's 4px padding. */
+    top: 14px;
+    left: 8px;
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--vp-c-text-2);
+}
+
+.VPSidebarItem.level-1 > .item > .link:hover::before,
+.VPSidebarItem.level-1.is-active > .item > .link::before {
+    background: var(--vp-c-brand-1);
 }
 
 .VPSidebarItem.level-1.is-active > .item > .link {
     background: var(--vp-c-brand-soft);
-    box-shadow: inset 2px 0 var(--vp-c-brand-1);
+}
+
+/* Highlight the link itself so the indicator moves with rows when a group collapses. */
+.VPDocAsideOutline:has(.mcr-doc-outline) .outline-marker {
+    display: none;
+}
+
+.mcr-outline-row {
+    display: flex;
+    align-items: flex-start;
+}
+
+.mcr-doc-outline .outline-link {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    color: var(--vp-c-text-2);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    border-radius: 4px;
+}
+
+.mcr-outline-nested {
+    padding-inline-start: 12px;
+}
+
+.mcr-outline-nested .outline-link {
+    padding-inline-start: 16px;
+}
+
+.mcr-doc-outline .outline-link:hover {
+    color: var(--vp-c-brand-1);
+}
+
+.mcr-doc-outline > li > .mcr-outline-row > .outline-link {
+    font-weight: 500;
+}
+
+/* Only the URL fragment controls selection in the desktop outline. */
+.mcr-doc-outline .outline-link[aria-current="location"],
+.mcr-doc-outline li:has(> [hidden] [aria-current="location"]) > .mcr-outline-row > .outline-link {
+    color: var(--vp-c-brand-1);
+    background: var(--vp-c-brand-soft);
+}
+
+.mcr-outline-nested .outline-link::before {
+    position: absolute;
+    inset-inline-start: 6px;
+    top: 14px;
+    content: "";
+    width: 4px;
+    height: 4px;
+    border: 1px solid currentcolor;
+    border-radius: 50%;
+    background: currentcolor;
+}
+
+.mcr-outline-nested .mcr-outline-nested .outline-link::before {
+    background: transparent;
+}
+
+.mcr-outline-toggle {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 28px;
+    height: 32px;
+    color: var(--vp-c-text-2);
+    border-radius: 4px;
+}
+
+.mcr-outline-toggle:hover {
+    color: var(--vp-c-brand-1);
+    background: var(--vp-c-brand-soft);
+}
+
+.mcr-outline-toggle[aria-expanded="false"] > * {
+    transform: rotate(-90deg);
 }
 
 .Layout :is(a, button, [tabindex="0"]):focus-visible {
@@ -96,12 +195,12 @@
 
 .ai-agent-skill-page .vp-doc .language-md code {
     width: 100%;
-    overflow-wrap: anywhere;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* Keep the prominent Skill link and search usable on tablets. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (width >= 768px) and (width <= 1023px) {
     .VPNavBarMenuLink {
         padding-right: 8px;
         padding-left: 8px;

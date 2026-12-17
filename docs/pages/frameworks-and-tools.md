@@ -8,7 +8,7 @@ Find integrations for the [Node.js test runner](#node-test-runner), [browser tes
 
 If you need to configure a custom coverage reporter for an existing `node --test` workflow, use [node-monocart-coverage](https://github.com/cenfun/node-monocart-coverage).
 
-## Playwright {#playwright}
+## [Playwright](https://playwright.dev/) {#playwright}
 
 See [E2E code coverage with Playwright](/pages/playwright) for browser collection, automatic fixtures, CI shard merging, and framework examples.
 

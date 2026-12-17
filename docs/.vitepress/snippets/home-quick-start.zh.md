@@ -10,14 +10,22 @@ npx --package=monocart-coverage-reports mcr test "./test/**/*.test.js"
 npx --package=monocart-coverage-reports mcr test "./test/**/*.test.ts"
 ```
 
-```sh [Playwright]
-# 在新目录中运行完整的 Chromium 覆盖率示例。
-git clone https://github.com/cenfun/playwright-coverage.git
-cd playwright-coverage
-npm install
-npx playwright install chromium
-npm test
-# 打开 coverage-reports/index.html。
+```js [Playwright]
+// 在现有 Playwright Test 项目中安装：npm i -D monocart-reporter
+// 合并到 playwright.config.mjs，并在 fixture 中通过 addCoverageReport() 提交 Chromium 覆盖率。
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+    reporter: [
+        ['list'],
+        ['monocart-reporter', {
+            outputFile: './monocart-report/index.html',
+            coverage: {
+                reports: ['v8', 'console-summary']
+            }
+        }]
+    ]
+});
 ```
 
 ```js [Vitest]

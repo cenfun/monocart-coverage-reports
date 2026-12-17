@@ -10,14 +10,22 @@ npx --package=monocart-coverage-reports mcr test "./test/**/*.test.js"
 npx --package=monocart-coverage-reports mcr test "./test/**/*.test.ts"
 ```
 
-```sh [Playwright]
-# Run the complete Chromium coverage example in a new directory.
-git clone https://github.com/cenfun/playwright-coverage.git
-cd playwright-coverage
-npm install
-npx playwright install chromium
-npm test
-# Open coverage-reports/index.html.
+```js [Playwright]
+// Install in your Playwright Test project: npm i -D monocart-reporter
+// Merge this into playwright.config.mjs. Submit Chromium coverage from a fixture with addCoverageReport().
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+    reporter: [
+        ['list'],
+        ['monocart-reporter', {
+            outputFile: './monocart-report/index.html',
+            coverage: {
+                reports: ['v8', 'console-summary']
+            }
+        }]
+    ]
+});
 ```
 
 ```js [Vitest]

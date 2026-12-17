@@ -8,7 +8,7 @@
 
 如果需要为现有的 `node --test` 流程配置自定义覆盖率 Reporter，可以使用 [node-monocart-coverage](https://github.com/cenfun/node-monocart-coverage)。
 
-## Playwright {#playwright}
+## [Playwright](https://playwright.dev/) {#playwright}
 
 参见 [Playwright 端到端测试的代码覆盖率报告](/zh/pages/playwright)，了解浏览器采集、自动 fixture、CI 分片合并和框架示例。
 

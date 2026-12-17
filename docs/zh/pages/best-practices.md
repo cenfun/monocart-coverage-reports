@@ -16,7 +16,7 @@
 
 Playwright 执行测试断言；自动 fixture 采集 Chromium JS/CSS 覆盖率；MCR 合并并生成报告。
 
-采集方式参见 [Playwright 覆盖率采集](/zh/pages/playwright#playwright-test)，自动采集示例参见 [fixtures.js](https://github.com/cenfun/playwright-coverage/blob/main/fixtures.js)。
+参见 [Playwright 端到端测试的代码覆盖率报告](/zh/pages/playwright)。
 
 ## 统一测试报告 {#integrated-reporting}
 
@@ -24,7 +24,7 @@ Playwright 执行测试断言；自动 fixture 采集 Chromium JS/CSS 覆盖率�
 
 reporter 已集成 MCR；配置其 coverage 选项，并由 fixture 提交覆盖率数据即可。
 
-配置方法参见 [monocart-reporter 覆盖率报告指南](https://github.com/cenfun/monocart-reporter#code-coverage-report)。
+配置方法参见 [Playwright 端到端测试的代码覆盖率报告](/zh/pages/playwright#monocart-reporter)中的 reporter 配置，以及 [monocart-reporter 覆盖率报告指南](https://github.com/cenfun/monocart-reporter#code-coverage-report)。
 
 ## 延伸阅读 {#further-reading}
 

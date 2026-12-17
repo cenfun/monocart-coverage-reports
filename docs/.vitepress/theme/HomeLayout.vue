@@ -10,6 +10,7 @@ import heroArt from '../../../assets/hero-art.svg';
 import QuickStartEn from '../snippets/home-quick-start.en.md';
 import QuickStartZh from '../snippets/home-quick-start.zh.md';
 import RepositoryList from './RepositoryList.vue';
+import { useEntryAnchor } from './entry-anchor.js';
 import adopterCards from '../../../scripts/who/who.filterred.json';
 import {
     coverageServices, frameworks, homeContent
@@ -54,6 +55,8 @@ const {
     frontmatter, lang, localeIndex, page, site, theme
 } = useData();
 const router = useRouter();
+useEntryAnchor(page);
+
 const landing = computed(() => frontmatter.value.mcrHome);
 const copy = computed(() => homeContent[lang.value] ?? homeContent.en);
 const quickStart = computed(() => (lang.value === 'zh-CN' ? QuickStartZh : QuickStartEn));

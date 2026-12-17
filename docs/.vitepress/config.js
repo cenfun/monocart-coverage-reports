@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 import { createCounterHead } from './counter.js';
 import { mermaidMarkdown } from './mermaid.js';
@@ -280,7 +281,16 @@ export default defineConfig({
         ];
     },
     vite: {
-        plugins: [reportServer(), typeDeclarationsReload()],
+        plugins: [reportServer(), typeDeclarationsReload(), {
+            name: 'mcr-desktop-outline',
+            enforce: 'pre',
+            resolveId(source, importer) {
+                // Leave the mobile outline dropdown on the stock VitePress component.
+                if (source === './VPDocOutlineItem.vue' && importer?.split('?')[0].endsWith('/vitepress/dist/client/theme-default/components/VPDocAsideOutline.vue')) {
+                    return fileURLToPath(new URL('./theme/DocOutlineItems.vue', import.meta.url));
+                }
+            }
+        }],
         build: {
             // build-docs.js cleans obsolete docs first, preserving the reports directory.
             emptyOutDir: false
