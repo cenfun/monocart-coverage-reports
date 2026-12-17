@@ -54,7 +54,9 @@ See [CLI details](cli.md) for target overrides, configuration discovery, and arg
 
 Run tests with **`playwright test`**, not `mcr test`. Wrapping Playwright's Node runner with the MCR CLI does **not** collect JavaScript executing inside browser pages.
 
-Use an automatic test-scoped fixture: start coverage before navigation, run real assertions, then stop and persist coverage before Playwright closes the page. This includes normal assertion failures. Generate once in the coordinator after every worker has finished writing.
+Collect coverage in the same run as the existing browser E2E tests. Use an automatic test-scoped fixture: start coverage before navigation, exercise a user flow and assert the result, then stop and persist coverage before Playwright closes the page. This includes normal assertion failures. Generate once in the coordinator after every worker has finished writing.
+
+This path measures code executed in Chromium, not the test runner or any backend. If the suite also needs coverage from a Node.js server, [collect it separately and combine both inputs](collection.md#nodejs-server-coverage-during-e2e-tests). For the hosted guide, see [E2E code coverage with Playwright](https://cenfun.github.io/monocart-coverage-reports/pages/playwright.html).
 
 ### Complete project example
 
@@ -190,7 +192,7 @@ All covered specs must import the extended `test` from the fixture, not directly
 
 ## 4. Browser alternative: Playwright Test + monocart-reporter
 
-Choose this when you also want Monocart's Playwright test report, rather than maintaining a separate MCR reporting lifecycle. **monocart-reporter already integrates MCR**; do not add another MCR generator for the same data.
+Playwright exposes Chromium coverage APIs, but Playwright Test does not generate code coverage reports. Choose **monocart-reporter** when you want one integration for test results and coverage. It already integrates MCR; do not add another generator for the same data.
 
 1. Check the installed reporter's version, runtime requirements, bundled MCR version, and [official code coverage integration](https://github.com/cenfun/monocart-reporter#code-coverage-report). Do not assume its bundled MCR major matches a separate top-level installation or pass unsupported MCR 3.x options.
 2. Add `monocart-reporter` to the host's Playwright `reporter` configuration and configure its `coverage` options according to that release's documentation.
@@ -198,7 +200,29 @@ Choose this when you also want Monocart's Playwright test report, rather than ma
 4. Let the reporter own aggregation, cleanup, and final report generation. Do **not** also install the direct-MCR global setup/teardown above. Follow the reporter's own merge workflow for parallel jobs/shards.
 5. Run `npx playwright test` and verify both the test report and its coverage report contain current, intended data. Enabling a reporter alone does not start browser coverage collection.
 
-Use the version-matched official fixture rather than guessing reporter API signatures. Direct MCR is preferable when you need independent coverage lifecycle/options; the reporter is preferable when you want unified test and coverage reporting. Both use the same browser coverage limitations.
+For a compatible reporter release, merge this setting into the existing Playwright config; keep any unrelated reporters and hooks:
+
+```js
+// Install in the existing Playwright Test project: npm i -D monocart-reporter
+// playwright.config.mjs
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+    reporter: [
+        ['list'],
+        ['monocart-reporter', {
+            outputFile: './monocart-report/index.html',
+            coverage: {
+                reports: ['v8', 'console-summary']
+            }
+        }]
+    ]
+});
+```
+
+In the [automatic fixture above](#minimal-parallel-safe-integration), keep the Chromium guard and start/stop calls. Replace the MCR/options imports with `import { addCoverageReport } from 'monocart-reporter'`. Declare `testInfo` as the fixture's third argument (`async ({ page, browserName }, use, testInfo)`), then replace `MCR(options).add()` with `await addCoverageReport([...js, ...css], testInfo)` in `finally`.
+
+Direct MCR remains a good choice when you need independent report generation. Both paths use the same browser coverage APIs and limitations.
 
 ## 5. Make coverage trustworthy
 

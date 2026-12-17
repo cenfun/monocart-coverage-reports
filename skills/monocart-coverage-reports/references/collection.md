@@ -13,7 +13,7 @@ Examples use ESM (`.mjs`, or `.js` under `"type": "module"`) and the MCR 3.x run
 | Chromium/Node inspector | `CDPClient` | `stopCoverage()` / `stopJSCoverage()` result |
 | Already Istanbul-instrumented program | `window.__coverage__` / `globalThis.__coverage__` | Istanbul map object |
 
-Do not assume Chromium V8 coverage works in Firefox/WebKit or that it automatically covers every browser context, page, worker, or remote backend. Explicitly collect the runtimes/targets the task requires.
+Native Chromium coverage does not work in Firefox/WebKit and does not automatically cover every browser context, page, worker, or backend. Puppeteer and CDP are alternatives to Playwright for browser collection; use the collector that fits the existing runner.
 
 For test suites, prefer the [Playwright Test fixture and lifecycle in MCR best practices](best-practices.md#3-browser-playwright-test--mcr), or its `monocart-reporter` alternative. The standalone script below is for custom collection outside a runner.
 
@@ -136,6 +136,16 @@ if (!results) throw new Error('No Node coverage generated');
 Wait for the target/children to finish flushing. Long-lived servers can use `node:v8`'s `takeCoverage()` with `NODE_V8_COVERAGE`, or MCR's `client.writeCoverage()` through a debugger connection. Flushing still requires coordinated shutdown; do not kill the process before writing inputs.
 
 A Node coverage JSON file contains a `result` array and may have sourcemap metadata. Prefer `addFromDir()` over manually discarding that metadata. Inspector collection requires fetching/attaching the actual script source. Do not create fake source strings for real application scripts.
+
+## Node.js server coverage during E2E tests
+
+This branch is optional. For Chromium-only E2E coverage, keep the browser fixture and skip server collection. The workflow below targets **Node.js servers**. If the app runs on Bun or another runtime, skip this Node.js workflow; Chromium coverage is still available.
+
+1. Before starting the server, set `NODE_V8_COVERAGE` to an isolated directory and enable the Node inspector (for example, `NODE_OPTIONS=--inspect=9229`). Apply both to the **process that handles requests**, not just the Playwright runner or its launcher. Keep the inspector local, use the actual process's inspector port, and avoid reusing a server started without these settings.
+2. Run the E2E suite. Collect Chromium coverage in the browser fixture. After the workers finish, but **before the server stops**, connect in a teardown hook with `CDPClient({ port })`, await `client.writeCoverage()` to flush a Node V8 snapshot, then close the connection.
+3. For direct MCR, pass readable Node coverage files to `addFromDir()` (or use `dataDir`) and generate once after both inputs are available. For `monocart-reporter`, load the Node snapshot entries with their exact executed sources and submit them through the reporter's coverage integration before it generates the final report. Do not pass Node's `{ result: [...] }` envelope directly to `add()` or `addCoverageReport()`.
+
+Keep client and server sourcemaps from the tested build and normalize paths for shared sources before merging. For CI, export MCR `raw` once per shard; Node's snapshot directory alone is not the combined raw export. See [shard merging](reports-and-ci.md#merge-separate-jobsshards-with-raw-exports) and the hosted [Next.js](https://cenfun.github.io/monocart-coverage-reports/pages/nextjs.html) and [Nuxt](https://cenfun.github.io/monocart-coverage-reports/pages/nuxt.html) guides for framework-specific startup and teardown.
 
 ## Istanbul input
 
