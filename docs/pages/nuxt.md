@@ -24,21 +24,14 @@ Don't start a separate server. The app (`PORT`, default `3000`) and inspector (`
 
 ## Collect coverage {#collect-coverage}
 
-- **Browser:** The automatic fixture in [`e2e/fixtures.js`](https://github.com/cenfun/nuxt-coverage/blob/main/e2e/fixtures.js) starts [Chromium JavaScript coverage](/pages/v8#playwright) before each test with `resetOnNavigation: false` so navigation doesn't discard earlier coverage. It stops collection after the test and submits the results to `monocart-reporter` via `addCoverageReport()`. The example does not collect CSS coverage.
-- **Server:** While Nitro is still running, [`global-teardown.js`](https://github.com/cenfun/nuxt-coverage/blob/main/global-teardown.js) connects to the inspector and calls [`CDPClient.writeCoverage()`](/pages/cdp-client) to flush the server's V8 data. It reads the raw snapshots, keeps Nitro's server bundles, attaches their generated source from the tested build, and submits the entries through the same `addCoverageReport()` API.
+- **Browser:** The automatic fixture in [`e2e/fixtures.js`](https://github.com/cenfun/nuxt-coverage/blob/main/e2e/fixtures.js) starts [Chromium JavaScript coverage](/pages/playwright#automatic-fixture) before each test with `resetOnNavigation: false` so navigation doesn't discard earlier coverage. It stops collection after the test and submits the results to `monocart-reporter` via `addCoverageReport()`. The example does not collect CSS coverage.
+- **Node.js server:** While Nitro is still running, [`global-teardown.js`](https://github.com/cenfun/nuxt-coverage/blob/main/global-teardown.js) connects to the inspector and calls [`CDPClient.writeCoverage()`](/pages/cdp-client) to flush the server's V8 data. It reads the raw snapshots, keeps Nitro's server bundles, attaches their generated source from the tested build, and submits the entries through the same `addCoverageReport()` API.
 
 `monocart-reporter` already depends on MCR for report generation. The example declares `monocart-coverage-reports` directly because the teardown imports `CDPClient` from it.
 
 ## Merge and filter {#merge-and-filter}
 
-```mermaid
-flowchart TD
-    A["npm test builds Nuxt"] --> B["Playwright starts Nitro and runs tests"]
-    B --> C["Fixture submits Chromium coverage after each test"]
-    C --> D["Global teardown flushes and submits Nitro coverage"]
-    D --> E["Playwright stops Nitro"]
-    E --> F["MCR maps and merges both datasets into one report"]
-```
+See the [Playwright workflow overview](/pages/playwright#workflow-overview) for the shared client and server collection flow. This example enables optional [Node.js server coverage](/pages/v8#nodejs).
 
 Both runtimes submit data before the report is generated. Vite and Nitro may refer to the same file with different relative paths in their source maps. The example normalizes those paths so a shared component such as `app/components/Counter.vue` appears only once.
 

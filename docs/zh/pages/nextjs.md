@@ -20,20 +20,14 @@ npm test
 
 ## 采集覆盖率 {#collect-coverage}
 
-- **浏览器端：** 测试从 [`e2e/fixtures.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/e2e/fixtures.js) 导入自定义的 `test`。自动 fixture 在每条测试开始前启动 [Playwright 的 Chromium 覆盖率采集](/zh/pages/v8#playwright)，并设置 `resetOnNavigation: false`，避免页面导航丢弃之前的覆盖率。测试结束后，fixture 停止采集，通过 `addCoverageReport()` 将数据提交给 `monocart-reporter`。
-- **服务端：** 所有测试结束后，趁 Next.js 仍在运行，[`global-teardown.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/global-teardown.js) 连接端口 `9230`，调用 [`CDPClient.writeCoverage()`](/zh/pages/cdp-client) 将服务端 V8 数据写入磁盘。随后读取原始文件，保留相关的 Next.js 服务端包，附上本次测试生成的代码，再通过同一个 `addCoverageReport()` API 提交数据。
+- **浏览器端：** 测试从 [`e2e/fixtures.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/e2e/fixtures.js) 导入自定义的 `test`。自动 fixture 在每条测试开始前启动 [Playwright 的 Chromium 覆盖率采集](/zh/pages/playwright#automatic-fixture)，并设置 `resetOnNavigation: false`，避免页面导航丢弃之前的覆盖率。测试结束后，fixture 停止采集，通过 `addCoverageReport()` 将数据提交给 `monocart-reporter`。
+- **Node.js 服务端：** 所有测试结束后，趁 Next.js 仍在运行，[`global-teardown.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/global-teardown.js) 连接端口 `9230`，调用 [`CDPClient.writeCoverage()`](/zh/pages/cdp-client) 将服务端 V8 数据写入磁盘。随后读取原始文件，保留相关的 Next.js 服务端包，附上本次测试生成的代码，再通过同一个 `addCoverageReport()` API 提交数据。
 
 `monocart-reporter` 已依赖 MCR 来生成覆盖率报告。示例仍直接声明了 `monocart-coverage-reports` 依赖，因为 teardown 需要从中导入 `CDPClient`。
 
 ## 合并与过滤 {#merge-and-filter}
 
-```mermaid
-flowchart TD
-    A["Playwright 启动 Next.js 并运行测试"] --> B["每条测试结束后，fixture 提交 Chromium 覆盖率"]
-    B --> C["全局 teardown 写出并提交 Node.js 覆盖率"]
-    C --> D["Playwright 停止 Next.js"]
-    D --> E["MCR 将两端数据映射回源码并合并生成一份报告"]
-```
+客户端与服务端共用的采集顺序见 [Playwright 工作流概览](/zh/pages/playwright#workflow-overview)；本示例启用了可选的 [Node.js 服务端覆盖率采集](/zh/pages/v8#nodejs)。
 
 两端都在报告生成前提交数据，不需要先生成浏览器报告再追加服务端数据。MCR 使用 Turbopack 提供的 sourcemap 把两端覆盖率映射回原始文件。像 `counter.tsx` 这样在两端都执行的组件，只要映射到相同的源码路径，就会在报告里显示为一个文件。
 

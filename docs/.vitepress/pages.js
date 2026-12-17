@@ -152,6 +152,12 @@ export const pages = [
         'integrations'
     ],
     [
+        'playwright',
+        'E2E code coverage with Playwright',
+        'Playwright 端到端测试的代码覆盖率报告',
+        'integrations'
+    ],
+    [
         'nextjs',
         'Next.js coverage',
         'Next.js 覆盖率',

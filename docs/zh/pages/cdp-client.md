@@ -28,23 +28,7 @@ const coverageData = await client.stopJSCoverage();
 
 ## Playwright {#playwright}
 
-结合使用 [Playwright CDPSession](https://playwright.dev/docs/api/class-cdpsession)。
-
-```js
-import { chromium } from 'playwright';
-import { MCR } from 'monocart-coverage-reports';
-const browser = await chromium.launch();
-const page = await browser.newPage();
-const session = await page.context().newCDPSession(page);
-const client = await MCR.CDPClient({
-    session
-});
-// both js and css coverage
-await client.startCoverage();
-// run your test page here
-await page.goto('your page url');
-const coverageData = await client.stopCoverage();
-```
+参见 Playwright 端到端覆盖率指南中的 [CDP 会话示例](/zh/pages/playwright#cdp-session)。
 
 ## Puppeteer {#puppeteer}
 

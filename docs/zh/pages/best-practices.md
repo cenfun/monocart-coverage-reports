@@ -16,7 +16,7 @@
 
 Playwright 执行测试断言；自动 fixture 采集 Chromium JS/CSS 覆盖率；MCR 合并并生成报告。
 
-采集方式参见 [Playwright 覆盖率采集](/zh/pages/v8#playwright)，自动采集示例参见 [fixtures.js](https://github.com/cenfun/playwright-coverage/blob/main/fixtures.js)。
+采集方式参见 [Playwright 覆盖率采集](/zh/pages/playwright#playwright-test)，自动采集示例参见 [fixtures.js](https://github.com/cenfun/playwright-coverage/blob/main/fixtures.js)。
 
 ## 统一测试报告 {#integrated-reporting}
 

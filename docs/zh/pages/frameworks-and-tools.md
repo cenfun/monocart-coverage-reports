@@ -1,6 +1,6 @@
 # 框架与工具 {#frameworks-and-tools}
 
-按用途查找集成：[Node.js test runner](#node-test-runner)、[浏览器测试](#playwright)、[Vitest 与 Jest](#vitest)、[TypeScript](#typescript)或 [VS Code](/zh/pages/vscode)。没有现成方案时，参见[通用接入方式](/zh/pages/integrate-with-your-framework)。
+按用途查找集成：[Node.js test runner](#node-test-runner)、[浏览器测试](/zh/pages/playwright)、[Vitest 与 Jest](#vitest)、[TypeScript](#typescript)或 [VS Code](/zh/pages/vscode)。没有现成方案时，参见[通用接入方式](/zh/pages/integrate-with-your-framework)。
 
 ## [Node.js test runner](https://nodejs.org/docs/latest/api/test.html) {#node-test-runner}
 
@@ -8,27 +8,9 @@
 
 如果需要为现有的 `node --test` 流程配置自定义覆盖率 Reporter，可以使用 [node-monocart-coverage](https://github.com/cenfun/node-monocart-coverage)。
 
-## [Playwright](https://playwright.dev/) {#playwright}
+## Playwright {#playwright}
 
-覆盖率采集代码参见 [使用 Playwright 采集 V8 覆盖率](/zh/pages/v8#playwright)。
-
-- [playwright-coverage](https://github.com/cenfun/playwright-coverage)：Playwright 覆盖率完整示例
-- [playwright-bdd-coverage](https://github.com/cenfun/playwright-bdd-coverage)：Playwright BDD 覆盖率示例
-- [monocart-reporter](https://github.com/cenfun/monocart-reporter)：支持[覆盖率报告](https://github.com/cenfun/monocart-reporter#code-coverage-report)的 Playwright Reporter
-- 使用 `monocart-reporter` 采集组件测试覆盖率：
-    - [playwright-ct-vue](https://github.com/cenfun/playwright-ct-vue)
-    - [playwright-ct-react](https://github.com/cenfun/playwright-ct-react)
-    - [playwright-ct-svelte](https://github.com/cenfun/playwright-ct-svelte)
-- [Next.js 覆盖率](/zh/pages/nextjs)：将浏览器端和服务端覆盖率合并到同一份 V8 报告
-- [Nuxt 覆盖率](/zh/pages/nuxt)：将 Chromium 和 Nitro 覆盖率合并到同一份 V8 报告
-- 采集 Remix 覆盖率：
-    - [remix-with-playwright](https://github.com/cenfun/remix-with-playwright)
-
-::: info 下一步
-在 CI 中分片运行 Playwright，或另有一套单元测试？从各次运行分别导出原始覆盖率数据，再合并为一份报告。
-
-[合并 Playwright 覆盖率](/zh/pages/merging#manual-merging)
-:::
+参见 [Playwright 端到端测试的代码覆盖率报告](/zh/pages/playwright)，了解浏览器采集、自动 fixture、CI 分片合并和框架示例。
 
 ## [Puppeteer](https://pptr.dev/) {#puppeteer}
 

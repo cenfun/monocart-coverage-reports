@@ -196,7 +196,7 @@ const openFirstNavItem = (event) => {
             >{{ copy.typescriptGuide }}</a>
             <a
               class="mcr-inline-link"
-              :href="localLink('/pages/frameworks-and-tools#playwright')"
+              :href="localLink('/pages/playwright')"
             >{{ copy.playwrightGuide }}</a>
             <a
               class="mcr-inline-link"

@@ -30,7 +30,7 @@
 
 ## 第三步：生成报告 {#generate}
 
-这里的 `page` 是已经加载插桩后应用并完成测试操作的页面。创建方式参见 [Playwright](/zh/pages/cdp-client#playwright) 或 [Puppeteer](/zh/pages/cdp-client#puppeteer) 示例中的浏览器与页面初始化部分；Istanbul 采集无需调用这些示例中的原生 V8 / CSS 覆盖率接口。通过下面的代码将页面内的覆盖率对象读取到 Node.js 中：
+这里的 `page` 是已经加载插桩后应用并完成测试操作的页面。创建方式参见 [Playwright](/zh/pages/playwright#standalone) 或 [Puppeteer](/zh/pages/cdp-client#puppeteer) 示例中的浏览器与页面初始化部分；Istanbul 采集无需调用这些示例中的原生 V8 / CSS 覆盖率接口。通过下面的代码将页面内的覆盖率对象读取到 Node.js 中：
 
 ```js
 const coverageData = await page.evaluate(() => window.__coverage__);

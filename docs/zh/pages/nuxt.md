@@ -24,21 +24,14 @@ npm test
 
 ## 采集覆盖率 {#collect-coverage}
 
-- **浏览器端：** [`e2e/fixtures.js`](https://github.com/cenfun/nuxt-coverage/blob/main/e2e/fixtures.js) 中的自动 fixture 在每条测试开始前启动 [Chromium JavaScript 覆盖率采集](/zh/pages/v8#playwright)，并设置 `resetOnNavigation: false`，避免页面导航丢弃之前的覆盖率。测试结束后，fixture 停止采集，通过 `addCoverageReport()` 将数据提交给 `monocart-reporter`。此示例不采集 CSS 覆盖率。
-- **服务端：** 趁 Nitro 仍在运行，[`global-teardown.js`](https://github.com/cenfun/nuxt-coverage/blob/main/global-teardown.js) 连接 inspector，并调用 [`CDPClient.writeCoverage()`](/zh/pages/cdp-client) 将服务端 V8 数据写入磁盘。随后读取原始快照，保留 Nitro 服务端包，附上本次测试构建生成的代码，再通过同一个 `addCoverageReport()` API 提交数据。
+- **浏览器端：** [`e2e/fixtures.js`](https://github.com/cenfun/nuxt-coverage/blob/main/e2e/fixtures.js) 中的自动 fixture 在每条测试开始前启动 [Chromium JavaScript 覆盖率采集](/zh/pages/playwright#automatic-fixture)，并设置 `resetOnNavigation: false`，避免页面导航丢弃之前的覆盖率。测试结束后，fixture 停止采集，通过 `addCoverageReport()` 将数据提交给 `monocart-reporter`。此示例不采集 CSS 覆盖率。
+- **Node.js 服务端：** 趁 Nitro 仍在运行，[`global-teardown.js`](https://github.com/cenfun/nuxt-coverage/blob/main/global-teardown.js) 连接 inspector，并调用 [`CDPClient.writeCoverage()`](/zh/pages/cdp-client) 将服务端 V8 数据写入磁盘。随后读取原始快照，保留 Nitro 服务端包，附上本次测试构建生成的代码，再通过同一个 `addCoverageReport()` API 提交数据。
 
 `monocart-reporter` 已依赖 MCR 来生成覆盖率报告。示例仍直接声明了 `monocart-coverage-reports` 依赖，因为 teardown 需要从中导入 `CDPClient`。
 
 ## 合并与过滤 {#merge-and-filter}
 
-```mermaid
-flowchart TD
-    A["npm test 构建 Nuxt"] --> B["Playwright 启动 Nitro 并运行测试"]
-    B --> C["每条测试结束后，fixture 提交 Chromium 覆盖率"]
-    C --> D["全局 teardown 写出并提交 Nitro 覆盖率"]
-    D --> E["Playwright 停止 Nitro"]
-    E --> F["MCR 将两端数据映射回源码并合并生成一份报告"]
-```
+客户端与服务端共用的采集顺序见 [Playwright 工作流概览](/zh/pages/playwright#workflow-overview)；本示例启用了可选的 [Node.js 服务端覆盖率采集](/zh/pages/v8#nodejs)。
 
 两端都在报告生成前提交数据。Vite 和 Nitro 的 sourcemap 可能用不同的相对路径指向同一个文件。示例将这些路径统一，让 `app/components/Counter.vue` 这样在两端都执行的组件只在报告中出现一次。
 

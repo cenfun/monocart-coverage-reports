@@ -28,23 +28,7 @@ const coverageData = await client.stopJSCoverage();
 
 ## Playwright {#playwright}
 
-Use a [Playwright CDPSession](https://playwright.dev/docs/api/class-cdpsession).
-
-```js
-import { chromium } from 'playwright';
-import { MCR } from 'monocart-coverage-reports';
-const browser = await chromium.launch();
-const page = await browser.newPage();
-const session = await page.context().newCDPSession(page);
-const client = await MCR.CDPClient({
-    session
-});
-// both js and css coverage
-await client.startCoverage();
-// run your test page here
-await page.goto('your page url');
-const coverageData = await client.stopCoverage();
-```
+See the [CDP session example](/pages/playwright#cdp-session) in the Playwright workflow guide.
 
 ## Puppeteer {#puppeteer}
 

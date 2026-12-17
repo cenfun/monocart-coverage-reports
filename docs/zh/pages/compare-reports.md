@@ -49,7 +49,7 @@
 
 V8 早在 [2017 年](https://v8.dev/blog/javascript-code-coverage)就已支持原生 JavaScript 覆盖率，背景介绍参见[这篇文章](https://gist.github.com/cenfun/0754c23f03d1aa541b4467920ab4d09f)。
 
-Node.js 测试参见 [`mcr test`](/zh/pages/node-test-runner#quick-start)，浏览器测试参见 [Playwright 采集](/zh/pages/v8#playwright)。
+Node.js 测试参见 [`mcr test`](/zh/pages/node-test-runner#quick-start)，浏览器测试参见 [Playwright 采集](/zh/pages/playwright)。
 
 ## 建议与展望 {#recommendation}
 

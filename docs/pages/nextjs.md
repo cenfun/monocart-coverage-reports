@@ -20,20 +20,14 @@ In [`playwright.config.ts`](https://github.com/cenfun/nextjs-with-playwright/blo
 
 ## Collect coverage {#collect-coverage}
 
-- **Browser:** Tests import the custom `test` from [`e2e/fixtures.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/e2e/fixtures.js). The automatic fixture starts [Playwright's Chromium coverage](/pages/v8#playwright) before each test with `resetOnNavigation: false`, so navigation doesn't discard earlier coverage. It stops collection after the test and submits the results to `monocart-reporter` via `addCoverageReport()`.
-- **Server:** After the tests finish, while Next.js is still running, [`global-teardown.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/global-teardown.js) connects to port `9230` and calls [`CDPClient.writeCoverage()`](/pages/cdp-client) to flush the server's V8 data. It reads the raw files, keeps the relevant Next.js server bundles, attaches their generated source from the tested build, and submits the entries through the same `addCoverageReport()` API.
+- **Browser:** Tests import the custom `test` from [`e2e/fixtures.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/e2e/fixtures.js). The automatic fixture starts [Playwright's Chromium coverage](/pages/playwright#automatic-fixture) before each test with `resetOnNavigation: false`, so navigation doesn't discard earlier coverage. It stops collection after the test and submits the results to `monocart-reporter` via `addCoverageReport()`.
+- **Node.js server:** After the tests finish, while Next.js is still running, [`global-teardown.js`](https://github.com/cenfun/nextjs-with-playwright/blob/main/global-teardown.js) connects to port `9230` and calls [`CDPClient.writeCoverage()`](/pages/cdp-client) to flush the server's V8 data. It reads the raw files, keeps the relevant Next.js server bundles, attaches their generated source from the tested build, and submits the entries through the same `addCoverageReport()` API.
 
 `monocart-reporter` already depends on MCR for report generation. The example declares `monocart-coverage-reports` directly because the teardown imports `CDPClient` from it.
 
 ## Merge and filter {#merge-and-filter}
 
-```mermaid
-flowchart TD
-    A["Playwright starts Next.js and runs tests"] --> B["Fixture submits Chromium coverage after each test"]
-    B --> C["Global teardown flushes and submits Node.js coverage"]
-    C --> D["Playwright stops Next.js"]
-    D --> E["MCR maps and merges both datasets into one report"]
-```
+See the [Playwright workflow overview](/pages/playwright#workflow-overview) for the shared client and server collection flow. This example enables optional [Node.js server coverage](/pages/v8#nodejs).
 
 Both runtimes submit data before the report is generated, so there is no browser report to merge afterwards. MCR uses Turbopack's source maps to map both datasets back to the original files. A component that runs in both runtimes, such as `counter.tsx`, appears once when both map to the same source path.
 

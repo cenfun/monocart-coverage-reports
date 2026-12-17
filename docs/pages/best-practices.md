@@ -16,7 +16,7 @@ Recommended setup: **Playwright Test + MCR**.
 
 Playwright runs assertions; automatic fixtures collect Chromium JS/CSS coverage; MCR merges it and generates reports.
 
-See [Playwright coverage collection](/pages/v8#playwright) and the [automatic fixture example](https://github.com/cenfun/playwright-coverage/blob/main/fixtures.js) for setup details.
+See [Playwright coverage collection](/pages/playwright#playwright-test) and the [automatic fixture example](https://github.com/cenfun/playwright-coverage/blob/main/fixtures.js) for setup details.
 
 ## Integrated test reporting {#integrated-reporting}
 

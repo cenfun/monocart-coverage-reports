@@ -30,7 +30,7 @@ Use `getIstanbulCoverage()` to retrieve Istanbul coverage through CDP; see [CDPC
 
 ## Step 3: Generate a report {#generate}
 
-Here, `page` is an existing page that has loaded your instrumented application and completed the test actions. For browser and page initialization, see the [Playwright](/pages/cdp-client#playwright) or [Puppeteer](/pages/cdp-client#puppeteer) examples; Istanbul collection does not require the native V8 / CSS coverage calls in those examples. Retrieve the page's coverage object into Node.js:
+Here, `page` is an existing page that has loaded your instrumented application and completed the test actions. For browser and page initialization, see the [Playwright](/pages/playwright#standalone) or [Puppeteer](/pages/cdp-client#puppeteer) examples; Istanbul collection does not require the native V8 / CSS coverage calls in those examples. Retrieve the page's coverage object into Node.js:
 
 ```js
 const coverageData = await page.evaluate(() => window.__coverage__);

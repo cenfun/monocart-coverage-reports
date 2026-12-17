@@ -1,7 +1,7 @@
 // Keep these in the order of docs/pages/frameworks-and-tools.md.
 export const frameworkRepos = [
     ['Node.js test runner', 'nodejs/node', '/pages/node-test-runner', 'https://nodejs.org/docs/latest/api/test.html'],
-    ['Playwright', 'microsoft/playwright', 'playwright'],
+    ['Playwright', 'microsoft/playwright', '/pages/playwright'],
     ['Puppeteer', 'puppeteer/puppeteer', 'puppeteer'],
     ['Vitest', 'vitest-dev/vitest', 'vitest'],
     ['Jest', 'jestjs/jest', 'jest'],

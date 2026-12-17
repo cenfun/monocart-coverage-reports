@@ -1,6 +1,6 @@
 # Frameworks and tools {#frameworks-and-tools}
 
-Find integrations for the [Node.js test runner](#node-test-runner), [browser tests](#playwright), [Vitest and Jest](#vitest), [TypeScript](#typescript), or [VS Code](/pages/vscode). If your framework is not listed, see [generic CLI and API integration](/pages/integrate-with-your-framework).
+Find integrations for the [Node.js test runner](#node-test-runner), [browser tests](/pages/playwright), [Vitest and Jest](#vitest), [TypeScript](#typescript), or [VS Code](/pages/vscode). If your framework is not listed, see [generic CLI and API integration](/pages/integrate-with-your-framework).
 
 ## [Node.js test runner](https://nodejs.org/docs/latest/api/test.html) {#node-test-runner}
 
@@ -8,27 +8,9 @@ Find integrations for the [Node.js test runner](#node-test-runner), [browser tes
 
 If you need to configure a custom coverage reporter for an existing `node --test` workflow, use [node-monocart-coverage](https://github.com/cenfun/node-monocart-coverage).
 
-## [Playwright](https://playwright.dev/) {#playwright}
+## Playwright {#playwright}
 
-For collection code, see [Collect V8 coverage with Playwright](/pages/v8#playwright).
-
-- [playwright-coverage](https://github.com/cenfun/playwright-coverage) - Example for Playwright coverage reports
-- [playwright-bdd-coverage](https://github.com/cenfun/playwright-bdd-coverage) - Example for Playwright BDD coverage reports
-- [monocart-reporter](https://github.com/cenfun/monocart-reporter) - Playwright custom reporter, supports generating [Code coverage report](https://github.com/cenfun/monocart-reporter#code-coverage-report)
-- Coverage for component testing with `monocart-reporter`:
-    - [playwright-ct-vue](https://github.com/cenfun/playwright-ct-vue)
-    - [playwright-ct-react](https://github.com/cenfun/playwright-ct-react)
-    - [playwright-ct-svelte](https://github.com/cenfun/playwright-ct-svelte)
-- [Next.js coverage](/pages/nextjs): collect browser and server coverage in a single V8 report
-- [Nuxt coverage](/pages/nuxt): collect Chromium and Nitro coverage in a single V8 report
-- Coverage for Remix:
-    - [remix-with-playwright](https://github.com/cenfun/remix-with-playwright)
-
-::: info Next step
-Running Playwright in CI shards or alongside unit tests? Export raw coverage from each run and combine it into one report.
-
-[Merge Playwright coverage](/pages/merging#manual-merging)
-:::
+See [E2E code coverage with Playwright](/pages/playwright) for browser collection, automatic fixtures, CI shard merging, and framework examples.
 
 ## [Puppeteer](https://pptr.dev/) {#puppeteer}
 

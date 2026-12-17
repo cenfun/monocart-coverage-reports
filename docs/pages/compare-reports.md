@@ -49,7 +49,7 @@ For an editor view instead of an HTML report, generate `v8-json` and follow [Inl
 
 V8 has supported native JavaScript coverage since [2017](https://v8.dev/blog/javascript-code-coverage). See [this article](https://gist.github.com/cenfun/0754c23f03d1aa541b4467920ab4d09f) for background.
 
-For Node.js tests, see [`mcr test`](/pages/node-test-runner#quick-start); for browsers, see [Playwright collection](/pages/v8#playwright).
+For Node.js tests, see [`mcr test`](/pages/node-test-runner#quick-start); for browsers, see [Playwright collection](/pages/playwright).
 
 ## Recommendation and outlook {#recommendation}
 
