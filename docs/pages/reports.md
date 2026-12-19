@@ -147,6 +147,22 @@ Shows coverage summary in the console.
 
 Show coverage details in the console. Like `text`, but for V8. For Github actions, we can enforce color with env: `FORCE_COLOR: true`.
 
+Pass Git patch text as `patch` to list only uncovered or partially covered additions and replacements in the last column (Uncovered Additions). File percentages and the summary still describe the full coverage data.
+
+Run `git -c core.quotePath=false diff --default-prefix --output=changes.patch HEAD` from the project root against the same checkout used for coverage. Each new path after removing `b/` must match a report `sourcePath`. An empty patch or an unmatched path leaves the corresponding list blank.
+
+```js
+import { readFileSync } from 'node:fs';
+
+export default {
+    reports: [
+        ['console-details', {
+            patch: readFileSync('changes.patch', 'utf8')
+        }]
+    ]
+};
+```
+
 ![](/images/console-details.png)
 
 #### `markdown-summary` {#markdown-summary}

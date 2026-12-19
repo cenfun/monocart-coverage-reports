@@ -129,6 +129,8 @@ declare namespace MCR {
             metrics?: Array<"bytes" | "statements" | "branches" | "functions" | "lines">;
         }] |
         ['console-details'] | ['console-details', {
+            /** Plain Git patch text. Limit the uncovered line list to added lines. */
+            patch?: string;
             maxCols?: number;
             skipPercent?: number;
             metrics?: Array<"bytes" | "statements" | "branches" | "functions" | "lines">;

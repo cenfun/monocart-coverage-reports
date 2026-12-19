@@ -147,6 +147,22 @@ export default {
 
 在控制台显示每个文件的覆盖率概要。如果是Github actions，可以使用环境变量`FORCE_COLOR: true`来强制开启颜色支持
 
+将 Git 补丁文本传给 `patch`，即可在最后一列（Uncovered Additions）中只显示新增或修改后未覆盖、部分覆盖的行。文件百分比和汇总仍基于完整的覆盖率数据。
+
+请在项目根目录运行 `git -c core.quotePath=false diff --default-prefix --output=changes.patch HEAD`，并确保补丁和覆盖率来自同一份代码。去掉 `b/` 前缀后，路径必须与报告中的 `sourcePath` 一致。空补丁或路径不匹配时，相应的列表为空。
+
+```js
+import { readFileSync } from 'node:fs';
+
+export default {
+    reports: [
+        ['console-details', {
+            patch: readFileSync('changes.patch', 'utf8')
+        }]
+    ]
+};
+```
+
 ![](/images/console-details.png)
 
 #### `markdown-summary` {#markdown-summary}

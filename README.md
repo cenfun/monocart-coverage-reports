@@ -34,6 +34,8 @@ MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a com
 - **Source maps and merging:** Map bundled code back to the original files and combine coverage across test runs, processes, and CI shards.
 - **Filtering and thresholds:** Focus on the source files you maintain and use hooks to fail CI when coverage falls below your thresholds.
 
+For pull requests, use `['console-details', { patch: gitDiffText }]` to list uncovered additions alongside whole-file metrics. See [console details](https://cenfun.github.io/monocart-coverage-reports/pages/reports.html#console-details) for a Git example.
+
 ## Documentation
 
 - [Full documentation](https://cenfun.github.io/monocart-coverage-reports/) / [中文文档](https://cenfun.github.io/monocart-coverage-reports/zh/)
