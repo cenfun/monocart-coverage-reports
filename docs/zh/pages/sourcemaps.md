@@ -11,6 +11,17 @@
 
 如果文件完全缺失或没有生成报告，先看[常见问题](./common-issues#unexpected-coverage)。样式表问题参见 [CSS 覆盖率问题](./css-coverage-issues#quick-diagnosis)。
 
+## 多个 Sourcemap {#multiple-sourcemaps}
+
+MCR 为每个 V8 覆盖率条目最多解析一份 sourcemap。MCR 支持外部和内联 sourcemap，也可以直接使用通过 `entry.sourceMap` 提供的映射。一份 sourcemap 可以在 `sources` 中列出多个原始文件，也可以采用包含多个 `sections` 的索引式格式。
+
+**推荐：一个覆盖率条目，一份解析后的 sourcemap，可对应多个原始源码文件。**
+
+MCR 不会自动合并同一脚本中多条 `sourceMappingURL` 指令指向的独立映射。要为每个输出脚本生成一份 sourcemap，请根据构建方式调整配置：
+
+- **拼接多个 JS 文件**：不要直接拼接带有各自映射注释的文件。改用打包工具为合并后的脚本生成一份完整的 sourcemap，或生成一份索引式 sourcemap，在每个 `section` 的 `offset` 中指定对应代码片段的起始行和列。
+- **Webpack 或 Rspack**：使用 `eval-source-map` 时，每个模块都通过 `eval()` 作为独立脚本执行，并带有自己的内联 sourcemap。为简化覆盖率采集，建议在测试构建中将 `devtool` 改为 `'source-map'`（外部文件）或 `'inline-source-map'`（内联），重新构建后再收集覆盖率。
+
 ## 启用调试 {#enable-debugging}
 
 通过 `logging: 'debug'` 启用 V8 报告的调试模式。

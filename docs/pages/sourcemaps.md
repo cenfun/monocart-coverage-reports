@@ -11,6 +11,17 @@
 
 If a file is missing entirely or no report was generated, start with [common issues](./common-issues#unexpected-coverage). For stylesheet-specific symptoms, see [CSS coverage issues](./css-coverage-issues#quick-diagnosis).
 
+## Multiple sourcemaps {#multiple-sourcemaps}
+
+MCR resolves at most one sourcemap per V8 coverage entry. It supports external and inline maps as well as maps supplied directly via `entry.sourceMap`. A single map can list multiple original files in `sources` or use the indexed format with multiple `sections`.
+
+**Recommended: One coverage entry, one resolved source map, multiple original sources.**
+
+MCR does not automatically merge independent maps referenced by multiple `sourceMappingURL` directives in the same script. To produce one map per output script:
+
+- **Concatenated JS files:** Instead of joining files that each include a map directive, use a bundler to generate one map for the combined script. Alternatively, generate one indexed map with each section’s `offset` set to the starting line and column of the corresponding code fragment.
+- **Webpack or Rspack:** With `eval-source-map`, each module runs in `eval()` as a separate script with its own inline sourcemap. To simplify coverage collection, set `devtool` to `'source-map'` (external) or `'inline-source-map'` (inline) for your coverage build. Rebuild before collecting coverage.
+
 ## Enable debugging {#enable-debugging}
 
 Start debugging the V8 report with `logging: 'debug'`.
