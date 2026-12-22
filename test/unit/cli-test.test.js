@@ -24,6 +24,20 @@ const runCLI = (args, cwd, env) => {
     return result;
 };
 
+const installLocalRunner = (root) => {
+    const bin = path.join(root, 'node_modules/.bin/mcr-local-runner');
+    fs.mkdirSync(path.dirname(bin), {
+        recursive: true
+    });
+    if (process.platform === 'win32') {
+        fs.writeFileSync(`${bin}.cmd`, '@echo off\r\nnode subject.cjs %*\r\n');
+    } else {
+        fs.writeFileSync(bin, '#!/bin/sh\nexec node subject.cjs "$@"\n', {
+            mode: 0o755
+        });
+    }
+};
+
 describe('mcr test', {
     // node:test applies this deadline to the whole suite, not each test.
     timeout: 120000
@@ -256,6 +270,13 @@ describe('mcr test', {
         assert.equal(fs.existsSync(path.join(outputDir, '.v8-coverage')), false);
     });
 
+    it('runs a project-local command from node_modules/.bin', () => {
+        configure(null);
+        installLocalRunner(root);
+        const result = run(['mcr-local-runner']);
+        assert.equal(result.status, 0, result.stdout + result.stderr);
+        checkReport();
+    });
     it('preserves ordinary command arguments without shell interpretation', () => {
         configure(null);
         write('capture command.cjs', `

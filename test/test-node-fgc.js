@@ -1,6 +1,6 @@
 import EC from 'eight-colors';
 
-import { execa } from 'execa';
+import { x } from 'tinyexec';
 
 import { MCR } from '../lib/index.js';
 const dir = '.temp/v8-coverage-fgc';
@@ -42,9 +42,10 @@ const generate = async () => {
 const test = async () => {
     process.env.NODE_V8_COVERAGE = dir;
 
-    const result = await execa(process.execPath, ['./test/test-node-env.js'], {
-        stdio: 'inherit',
-        reject: false
+    const result = await x(process.execPath, ['./test/test-node-env.js'], {
+        nodeOptions: {
+            stdio: 'inherit'
+        }
     });
     await generate();
     process.exitCode = result.exitCode ?? 1;

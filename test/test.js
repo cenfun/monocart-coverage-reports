@@ -1,12 +1,13 @@
-import { execa } from 'execa';
+import { x } from 'tinyexec';
 import { Util } from '../lib/utils/util.js';
 import { cleanSite } from '../scripts/clean-site.js';
 
 
 const executeNpmRun = async (item) => {
-    const result = await execa('npm', ['run', item], {
-        stdio: 'inherit',
-        reject: false
+    const result = await x('npm', ['run', item], {
+        nodeOptions: {
+            stdio: 'inherit'
+        }
     });
     return result.exitCode ?? 1;
 };

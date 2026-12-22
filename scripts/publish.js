@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execaSync } from 'execa';
+import { xSync } from 'tinyexec';
 import EC from 'eight-colors';
 
 const projectRoot = process.cwd();
@@ -24,12 +24,14 @@ const run = function(command, args, options = {}) {
     if (!options.silent) {
         console.log(EC.magenta(`> ${command} ${args.join(' ')}`));
     }
-    const result = execaSync(command, args, {
-        cwd: projectRoot,
-        reject: false,
-        stdio: options.capture ? 'pipe' : 'inherit'
+    const result = xSync(command, args, {
+        nodePath: false,
+        nodeOptions: {
+            cwd: projectRoot,
+            stdio: options.capture ? 'pipe' : 'inherit'
+        }
     });
-    if (result.failed) {
+    if (result.exitCode !== 0) {
         const details = options.capture ? `\n${result.stderr || result.stdout}` : '';
         throw new Error(`Command failed (${result.exitCode}): ${command} ${args.join(' ')}${details}`);
     }
@@ -74,10 +76,12 @@ try {
         });
         if (currentHead === startHead) {
             fs.writeFileSync(packagePath, originalPackageContent);
-            execaSync('git', ['reset', '--quiet', '--', 'package.json', 'package-lock.json'], {
-                cwd: projectRoot,
-                reject: false,
-                stdio: 'ignore'
+            xSync('git', ['reset', '--quiet', '--', 'package.json', 'package-lock.json'], {
+                nodePath: false,
+                nodeOptions: {
+                    cwd: projectRoot,
+                    stdio: 'ignore'
+                }
             });
         }
     }

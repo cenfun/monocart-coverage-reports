@@ -1,5 +1,8 @@
 ## Changelog
 
+- Unreleased
+    - replace `execa` with `tinyexec`
+
 - 3.3.2
     - fix MCR loading on Bun without `stripTypeScriptTypes` ([#145](https://github.com/cenfun/monocart-coverage-reports/pull/145), [@darbymanning](https://github.com/darbymanning))
     - update docs and dependencies
