@@ -16,7 +16,7 @@ const pageUrl = (page, cleanUrls) => new URL(
     siteUrl
 ).href;
 const socialImage = `${siteUrl}og-image.png`;
-const socialImageAlt = 'Monocart Coverage Reports v3.x — rich native V8 coverage reports for JavaScript, TypeScript, and CSS, 15+ built-in reports, and mcr test with the built-in Node.js test runner';
+const socialImageAlt = 'Monocart Coverage Reports: See unit & E2E code coverage down to the byte. 15+ report formats for JavaScript, TypeScript, and CSS.';
 // Reuse the report UI icon; embedding it also works for nested routes and SSR.
 const favicon = `data:image/svg+xml;base64,${readFileSync(new URL('../../src/app/images/icons/monocart.svg', import.meta.url)).toString('base64')}`;
 const groups = [

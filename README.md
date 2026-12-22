@@ -11,9 +11,9 @@
 ![dependencies](https://img.shields.io/librariesio/github/cenfun/monocart-coverage-reports)
 [![downloads](https://devimg.vercel.app/npm/downloads/monocart-coverage-reports?label={total}%20downloads/month)](https://www.npmjs.com/package/monocart-coverage-reports)
 
-> **See coverage down to the byte.**
+> **See unit & E2E code coverage down to the byte**
 >
-> Native byte-level coverage for JavaScript, TypeScript, and CSS. No instrumentation in native mode, no need to change test frameworks. Share results in 15+ report formats.
+> Collect native coverage for JavaScript, TypeScript, and CSS without instrumentation or switching test frameworks. Share results in 15+ report formats.
 
 [Get started](https://cenfun.github.io/monocart-coverage-reports/pages/get-started.html) · [AI Agent Skill](https://cenfun.github.io/monocart-coverage-reports/pages/ai-agent-skill.html) · [Live demo](https://cenfun.github.io/monocart-coverage-reports/#live-demo) · [Examples](https://cenfun.github.io/monocart-coverage-reports/pages/examples.html) · [中文文档](https://cenfun.github.io/monocart-coverage-reports/zh/)
 
@@ -79,4 +79,4 @@ MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a com
     - [Contributing](https://cenfun.github.io/monocart-coverage-reports/pages/contributing.html)
     - [Thanks](https://cenfun.github.io/monocart-coverage-reports/pages/thanks.html)
 
-[![Monocart Coverage Reports: native byte-level coverage for JavaScript, TypeScript, and CSS with 15+ report formats](./assets/og-image.png)](https://cenfun.github.io/monocart-coverage-reports/)
+[![Monocart Coverage Reports: See unit & E2E code coverage down to the byte. 15+ report formats for JavaScript, TypeScript, and CSS.](./assets/og-image.png)](https://cenfun.github.io/monocart-coverage-reports/)

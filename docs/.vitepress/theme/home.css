@@ -46,13 +46,15 @@
 }
 
 .VPHome .VPHero .text {
-    font-size: clamp(32px, 5.3vw, 62px);
+    max-width: 100%;
+    font-size: clamp(28px, 5.6vw, 50px);
     line-height: 1.08;
     letter-spacing: -0.035em;
     text-wrap: balance;
 }
 
 .mcr-accent {
+    display: block;
     color: var(--vp-c-brand-1);
 }
 
@@ -326,7 +328,7 @@
     .VPHome .VPHero.has-image .main { flex: 1; width: auto; max-width: none; }
     .VPHome .VPHero .image { flex: 0 0 auto; }
     .VPHome .VPHero .name { max-width: none; }
-    .VPHome .VPHero .text { max-width: 20ch; }
+    .VPHome .VPHero .text { font-size: clamp(35px, 4.7vw - 10px, 50px); }
     .mcr-badges { justify-content: flex-start; }
 }
 

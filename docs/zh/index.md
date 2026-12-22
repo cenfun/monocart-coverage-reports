@@ -1,11 +1,11 @@
 ---
 layout: home
 mcrHome: true
-description: 精确到字节的 JavaScript、TypeScript 和 CSS 覆盖率。无需插桩即可采集原生覆盖率，支持 15+ 种报告格式。
+description: 单元与E2E测试代码覆盖率，精确到字节。无需插桩或更换测试框架，即可采集 JavaScript、TypeScript 和 CSS 的原生覆盖率。支持以 15+ 种报告格式分享结果。
 hero:
   name: Monocart Coverage Reports
-  text: 覆盖率，<span class="mcr-accent">精确到字节。</span>
-  tagline: 为 JavaScript、TypeScript 和 CSS 提供原生字节级覆盖率。原生模式无需插桩，不必更换测试框架，支持 15+ 种报告格式。
+  text: 单元与E2E测试代码覆盖率<span class="mcr-accent">精确到字节</span>
+  tagline: 无需插桩或更换测试框架，即可采集 JavaScript、TypeScript 和 CSS 的原生覆盖率。支持以 15+ 种报告格式分享结果。
   actions:
     - theme: brand
       text: 快速开始
