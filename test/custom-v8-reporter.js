@@ -1,21 +1,28 @@
-import fs from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export default class CustomV8Reporter {
-    constructor(options, globalOptions) {
-        this.outputDir = globalOptions.outputDir;
-        this.outputFile = options.outputFile || 'custom.json';
-        console.log('custom v8 reporter', options);
+    constructor(reportOptions, globalOptions) {
+        const outputFile = reportOptions.outputFile || 'custom.json';
+        this.filePath = path.resolve(globalOptions.outputDir, outputFile);
     }
 
-    generate(reportData) {
+    async generate(reportData) {
+        const {
+            name, summary, files
+        } = reportData;
+        const data = {
+            name,
+            summary,
+            files: files.filter((file) => !file.debug).map((file) => ({
+                sourcePath: file.sourcePath,
+                summary: file.summary
+            }))
+        };
 
-        console.log('generate custom v8 report ...', reportData.name);
-
-        fs.writeFileSync(path.resolve(this.outputDir, this.outputFile), JSON.stringify({
-            name: reportData.name
-        }));
-
+        await mkdir(path.dirname(this.filePath), {
+            recursive: true
+        });
+        await writeFile(this.filePath, JSON.stringify(data, null, 4));
     }
-
 }

@@ -149,6 +149,8 @@ export default {
 
 ![](/images/console-details.png)
 
+要自定义表格，请参阅[控制台汇总报告](#custom-console-summary)和[控制台明细报告](#custom-console-details)。
+
 #### `markdown-summary` {#markdown-summary}
 
 将总体覆盖率保存为 Markdown 文件（默认文件名为 `coverage-summary.md`）。如需在工作流运行中展示报告，参见 [GitHub Actions 作业摘要](/zh/pages/coverage-services#job-summary)。
@@ -167,47 +169,122 @@ export default {
 
 ## 自定义报告 {#custom-reports}
 
-通过报告模块路径或 npm 包名配置自定义报告，使用 `type` 指定报告接口。
+### Hello World {#first-reporter}
+
+对于 `v8` 和 `both`，默认导出一个实现 `generate(reportData)` 的类即可。将以下两个文件保存在项目根目录。如果已有配置文件，只需把 `./hello.mjs` 条目加入 `reports`。
 
 ```js
-import path from 'node:path';
+// hello.mjs
+export default class HelloReporter {
+    generate(reportData) {
+        console.log('Hello World!', reportData.type, reportData.files.length);
+    }
+}
+```
 
-const coverageOptions = {
+```js
+// mcr.config.mjs
+export default {
     reports: [
-        [path.resolve('./test/custom-istanbul-reporter.js'), {
-            type: 'istanbul',
-            file: 'custom-istanbul-coverage.text'
-        }],
-        [path.resolve('./test/custom-v8-reporter.js'), {
-            type: 'v8',
-            outputFile: 'custom-v8-coverage.json'
-        }],
-        [path.resolve('./test/custom-v8-reporter.mjs'), {
+        ['./hello.mjs', {
             type: 'both'
         }]
     ]
 };
 ```
 
-### `istanbul` — Istanbul 自定义报告 {#custom-istanbul}
+在项目根目录运行以下命令，将 `demo.js` 换成你的入口文件。CLI 会自动加载配置，终端会打印 `Hello World!`、覆盖率类型和文件数。
 
-`'istanbul'` — 使用 Istanbul 报告接口：先调用 `new Reporter(reportOptions)`，再调用 `execute(context)`。context 提供 Istanbul 报告树和源码查找能力。V8 输入会先转换为 Istanbul 覆盖率数据。
+```sh
+npx mcr node demo.js
+```
 
-例子: [./test/custom-istanbul-reporter.js](https://github.com/cenfun/monocart-coverage-reports/blob/main/test/custom-istanbul-reporter.js), see [istanbul built-in reporters' implementation](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-reports/lib) for reference.
+使用 API 时，请在添加数据之前调用 [`await mcr.loadConfig()`](/zh/pages/configuration#api) 加载配置文件。
 
-### `v8` — V8 自定义报告 {#custom-v8}
+### 报告类型 {#reporter-interfaces}
 
-`'v8'`（默认值）— 对 V8 输入，先调用 `new Reporter(reportOptions, globalOptions)`，再调用 `await generate(reportData)`。[`reportData`](/zh/pages/types#coverageresults) 是 V8 覆盖率结果，包含 `type`、[`summary`](/zh/pages/types#coveragesummary) 和 [`files`](/zh/pages/types#coveragefile)；每个文件包含 V8 覆盖范围和汇总。
+| `type` | 适用范围 | 报告接口 |
+| --- | --- | --- |
+| <span id="custom-v8"></span>`v8` （默认） | 仅处理 V8 输入，可访问字节覆盖率和范围数据 | `generate(reportData)` |
+| <span id="custom-both"></span>`both` | 处理 V8 或 Istanbul 输入，通过 `reportData.type` 区分 | `generate(reportData)` |
+| <span id="custom-istanbul"></span>`istanbul` | 遍历 Istanbul 报告树 | [Istanbul 官方报告接口](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-lib-report) |
 
-例子: [./test/custom-v8-reporter.js](https://github.com/cenfun/monocart-coverage-reports/blob/main/test/custom-v8-reporter.js)
+### 报告生命周期 {#reporter-lifecycle}
 
-### `both` — 通用自定义报告 {#custom-both}
+对于 `v8` 和 `both`，MCR 按以下顺序调用报告类：
 
-`'both'` — 对 V8 或 Istanbul 输入均使用上述 `generate(reportData)` 接口。请检查 `reportData.type`，按对应的结果结构处理。它**不会**同时提供两份原始格式的数据，结果中不存在 `v8Data` 或 `istanbulData` 属性。
+1. **`constructor(reportOptions, globalOptions)`（可选）**：`reportOptions` 是报告路径后面的配置对象，`globalOptions` 是 MCR 全局配置。需要写文件时，可用 `globalOptions.outputDir` 和自定义选项 `reportOptions.outputFile` 确定输出路径。
+2. **`generate(reportData)`（必需）**：读取 [`reportData.summary`](/zh/pages/types#coveragesummary) 或遍历 [`reportData.files`](/zh/pages/types#coveragefile)，自行打印或写入报告。可以同步执行，也可以返回 Promise。打印到控制台无需返回值。抛出异常或返回被拒绝的 Promise 会使报告生成失败。
+
+如需在所有报告生成后执行操作，请使用[全局 `onEnd` 钩子](/zh/pages/hooks#onend)。
 
 ### 模块加载 {#module-loading}
 
-报告统一使用原生 ESM `import()` 加载。ESM 报告使用 `export default Reporter`；通过 Node 内置互操作，也可加载 `module.exports = Reporter` 的 CommonJS 报告（在 ESM 项目中使用 `.cjs`）。本地路径必须明确指定文件扩展名，不补全扩展名、不解析目录入口，不提供独立的 CommonJS 加载器。报告加载或初始化失败会使报告生成失败，不会静默跳过。
+报告可以使用 npm 包名、绝对路径或相对路径。相对路径以 `./` 或 `../` 开头，基于运行 MCR 的工作目录解析，而不是配置文件所在目录。本地文件路径必须包含扩展名。
+
+MCR 使用原生 `import()` 加载模块。ESM 使用 `export default Reporter`；CommonJS 使用 `module.exports = Reporter`（在 ESM 项目中使用 `.cjs`）。加载或初始化失败会导致报告生成失败。
+
+### 使用示例 {#reporter-examples}
+
+以下配置包含一个 V8 JSON 报告和两个同时支持 V8、Istanbul 的控制台报告。可单独使用任一条目，也可与内置报告组合。
+
+```js
+// mcr.config.mjs
+export default {
+    reports: [
+        ['./custom-v8-reporter.mjs', {
+            type: 'v8',
+            outputFile: 'custom-v8-coverage.json'
+        }],
+        ['./summary.mjs', {
+            type: 'both'
+        }],
+        ['./details.mjs', {
+            type: 'both',
+            minimum: 80
+        }]
+    ]
+};
+```
+
+#### 自定义 JSON 报告 {#custom-json}
+
+将以下代码保存为 `custom-v8-reporter.mjs`。它会将总体和各文件的覆盖率汇总写入 `outputDir` 下的 `custom-v8-coverage.json`，不包含源码或调试文件。
+
+<<< ../../../test/custom-v8-reporter.js
+
+#### 控制台汇总报告 {#custom-console-summary}
+
+使用 Node.js 内置的 `console.table` 打印各项指标，无需安装依赖。遍历 `summary` 可以自动包含 V8 特有的 `bytes` 指标。没有可用百分比时显示 `—`。
+
+```js
+// summary.mjs
+export default class Summary {
+    generate({ summary }) {
+        const rows = Object.entries(summary).map(([metric, item]) => ({
+            metric,
+            coverage: typeof item.pct === 'number' ? `${item.pct}%` : '—',
+            covered: item.covered,
+            missed: item.total - item.covered
+        }));
+        console.table(rows);
+    }
+}
+```
+
+#### 控制台明细报告 {#custom-console-details}
+
+在项目中安装 [console-grid](https://www.npmjs.com/package/console-grid)，自定义列名、对齐方式和百分比格式。下面的报告只列出行覆盖率低于 `minimum` 的文件，按覆盖率从低到高排序。没有符合条件的文件时不打印表格。
+
+```sh
+npm install -D console-grid
+```
+
+将以下代码保存为 `details.mjs`：
+
+<<< ../../../test/custom-console-reporter.js
+
+`minimum` 仅用于筛选展示的文件，不会导致 CI 失败。如需强制执行阈值，请参阅[覆盖率阈值](/zh/pages/hooks#coverage-thresholds)。
 
 ## 多种报告 {#multiple-reports}
 

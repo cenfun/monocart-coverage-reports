@@ -40,8 +40,9 @@ const coverageOptions = {
             type: 'v8',
             outputFile: 'custom-v8-coverage.json'
         }],
-        [path.resolve('./test/custom-v8-reporter.mjs'), {
-            type: 'both'
+        [path.resolve('./test/custom-console-reporter.js'), {
+            type: 'both',
+            minimum: 80
         }]
     ],
 

@@ -149,6 +149,8 @@ Show coverage details in the console. Like `text`, but for V8. For Github action
 
 ![](/images/console-details.png)
 
+To customize the table, see the [summary](#custom-console-summary) and [details](#custom-console-details) examples.
+
 #### `markdown-summary` {#markdown-summary}
 
 Save the overall coverage summary to a Markdown file (defaults to `coverage-summary.md`). To display it in a workflow run, see [GitHub Actions job summaries](/pages/coverage-services#job-summary).
@@ -167,47 +169,122 @@ Keep all original data, which can be used for other reports input with `inputDir
 
 ## Custom reports {#custom-reports}
 
-Configure custom reports using a reporter module path or npm package name. The `type` option selects the reporter interface.
+### Hello World {#first-reporter}
+
+For `v8` and `both`, export a class with a `generate(reportData)` method as the default export. Save these files in your project root. If you already have a configuration file, add just the `./hello.mjs` entry to `reports`.
 
 ```js
-import path from 'node:path';
+// hello.mjs
+export default class HelloReporter {
+    generate(reportData) {
+        console.log('Hello World!', reportData.type, reportData.files.length);
+    }
+}
+```
 
-const coverageOptions = {
+```js
+// mcr.config.mjs
+export default {
     reports: [
-        [path.resolve('./test/custom-istanbul-reporter.js'), {
-            type: 'istanbul',
-            file: 'custom-istanbul-coverage.text'
-        }],
-        [path.resolve('./test/custom-v8-reporter.js'), {
-            type: 'v8',
-            outputFile: 'custom-v8-coverage.json'
-        }],
-        [path.resolve('./test/custom-v8-reporter.mjs'), {
+        ['./hello.mjs', {
             type: 'both'
         }]
     ]
 };
 ```
 
-### `istanbul` — Istanbul custom reports {#custom-istanbul}
+Run this command from the project root, replacing `demo.js` with your entry point. The CLI loads the configuration automatically and prints `Hello World!`, the coverage type and the file count.
 
-`'istanbul'` — uses the Istanbul reporter interface: `new Reporter(reportOptions)` followed by `execute(context)`. The context provides Istanbul report trees and source lookup. V8 input is converted to Istanbul coverage first.
+```sh
+npx mcr node demo.js
+```
 
-example: [./test/custom-istanbul-reporter.js](https://github.com/cenfun/monocart-coverage-reports/blob/main/test/custom-istanbul-reporter.js), see [istanbul built-in reporters' implementation](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-reports/lib) for reference.
+When using the API, call [`await mcr.loadConfig()`](/pages/configuration#api) before adding coverage data to load the configuration file.
 
-### `v8` — V8 custom reports {#custom-v8}
+### Reporter types {#reporter-interfaces}
 
-`'v8'` (default) — uses `new Reporter(reportOptions, globalOptions)` followed by `await generate(reportData)` for V8 input. [`reportData`](/pages/types#coverageresults) is the V8 coverage result, with `type`, [`summary`](/pages/types#coveragesummary) and [`files`](/pages/types#coveragefile); each file contains V8 ranges and summaries.
+| `type` | Use case | Reporter interface |
+| --- | --- | --- |
+| <span id="custom-v8"></span>`v8` (default) | V8 input only, including byte coverage and ranges | `generate(reportData)` |
+| <span id="custom-both"></span>`both` | V8 or Istanbul input, identified by `reportData.type` | `generate(reportData)` |
+| <span id="custom-istanbul"></span>`istanbul` | Traverse the Istanbul report tree | [Istanbul reporting API](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-lib-report) |
 
-example: [./test/custom-v8-reporter.js](https://github.com/cenfun/monocart-coverage-reports/blob/main/test/custom-v8-reporter.js)
+### Reporter lifecycle {#reporter-lifecycle}
 
-### `both` — Custom reports for both formats {#custom-both}
+For `v8` and `both`, MCR calls the reporter in this order:
 
-`'both'` — uses the same `generate(reportData)` interface for either V8 or Istanbul input. Check `reportData.type` to handle the corresponding result structure. This does **not** supply both raw formats together; there are no `v8Data` or `istanbulData` properties.
+1. **`constructor(reportOptions, globalOptions)` (optional)**: `reportOptions` is the object after the reporter path. `globalOptions` contains the MCR configuration. To write a file, you can combine `globalOptions.outputDir` with a custom `reportOptions.outputFile` option.
+2. **`generate(reportData)` (required)**: Read [`reportData.summary`](/pages/types#coveragesummary) or iterate over [`reportData.files`](/pages/types#coveragefile) to print or write the report. The method can run synchronously or return a Promise. Console output needs no return value. Throwing an error or rejecting the Promise fails report generation.
+
+To run code after all reports finish, use the [global `onEnd` hook](/pages/hooks#onend).
 
 ### Module loading {#module-loading}
 
-Reporters are loaded with native ESM `import()`. Use `export default Reporter` for ESM; Node's built-in interoperability also accepts CommonJS `module.exports = Reporter` (use `.cjs` inside an ESM project). Local paths must include the file extension; extensionless paths and directory entries are not resolved. No separate CommonJS loader is provided. Reporter loading and initialization errors reject report generation instead of silently skipping the reporter.
+Specify an npm package name, an absolute path or a relative path. Start relative paths with `./` or `../`. They resolve from the working directory where you run MCR, not the configuration file’s directory. Include the extension for local files.
+
+MCR loads modules with native `import()`. Use `export default Reporter` for ESM or `module.exports = Reporter` for CommonJS (`.cjs` in an ESM project). Loading or initialization errors fail report generation.
+
+### Reporter examples {#reporter-examples}
+
+This configuration combines a V8 JSON reporter with two console reporters that support both V8 and Istanbul. Use any entry on its own or alongside built-in reports.
+
+```js
+// mcr.config.mjs
+export default {
+    reports: [
+        ['./custom-v8-reporter.mjs', {
+            type: 'v8',
+            outputFile: 'custom-v8-coverage.json'
+        }],
+        ['./summary.mjs', {
+            type: 'both'
+        }],
+        ['./details.mjs', {
+            type: 'both',
+            minimum: 80
+        }]
+    ]
+};
+```
+
+#### Custom JSON report {#custom-json}
+
+Save this as `custom-v8-reporter.mjs`. It writes overall and per-file summaries to `custom-v8-coverage.json` under `outputDir`, excluding source text and debug files.
+
+<<< ../../test/custom-v8-reporter.js
+
+#### Console summary report {#custom-console-summary}
+
+Use Node.js's built-in `console.table` to print each metric without installing dependencies. Iterating over `summary` automatically includes `bytes` for V8. A dash (`—`) indicates an unavailable percentage.
+
+```js
+// summary.mjs
+export default class Summary {
+    generate({ summary }) {
+        const rows = Object.entries(summary).map(([metric, item]) => ({
+            metric,
+            coverage: typeof item.pct === 'number' ? `${item.pct}%` : '—',
+            covered: item.covered,
+            missed: item.total - item.covered
+        }));
+        console.table(rows);
+    }
+}
+```
+
+#### Console details report {#custom-console-details}
+
+Install [console-grid](https://www.npmjs.com/package/console-grid) in your project to customize headings, alignment and percentage formatting. This report lists only files with line coverage below `minimum`, lowest coverage first. It prints no table if no files match.
+
+```sh
+npm install -D console-grid
+```
+
+Save this as `details.mjs`:
+
+<<< ../../test/custom-console-reporter.js
+
+`minimum` only filters the displayed files. To fail CI when coverage falls below a threshold, see [Coverage thresholds](/pages/hooks#coverage-thresholds).
 
 ## Multiple Reports {#multiple-reports}
 
