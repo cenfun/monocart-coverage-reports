@@ -176,7 +176,13 @@ describe('lazy runtime dependencies', {
     [true, false].forEach((inline) => {
         it(`loads HTML resources on demand (inline: ${inline})`, () => {
             const outputDir = path.join(root, 'html');
-            run(['/node_modules/ws/', '/node_modules/yazl/', '/node_modules/node-stream-zip/', '/istanbul/istanbul.js'], `
+            run([
+                '/node_modules/ws/',
+                '/node_modules/yazl/',
+                '/node_modules/node-stream-zip/',
+                '/istanbul/istanbul.js',
+                import.meta.resolve('lz-utils')
+            ], `
                 const { MCR } = await import(${JSON.stringify(entry)});
                 const report = await MCR({
                     logging: 'off',
