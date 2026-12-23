@@ -209,6 +209,8 @@ npx mcr node demo.js
 | <span id="custom-both"></span>`both` | 处理 V8 或 Istanbul 输入，通过 `reportData.type` 区分 | `generate(reportData)` |
 | <span id="custom-istanbul"></span>`istanbul` | 遍历 Istanbul 报告树 | [Istanbul 官方报告接口](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-lib-report) |
 
+MCR 已为内置报告打包 Istanbul。如果自定义报告直接导入 `istanbul-lib-report` 等 Istanbul 包，请在自定义报告包中声明相应依赖；如果报告是本地脚本，请在脚本所在项目中安装这些依赖。
+
 ### 报告生命周期 {#reporter-lifecycle}
 
 对于 `v8` 和 `both`，MCR 按以下顺序调用报告类：

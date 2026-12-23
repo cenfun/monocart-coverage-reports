@@ -2,6 +2,7 @@
 
 - Unreleased
     - replace `execa` with `tinyexec`
+    - bundle Istanbul separately and load it only for Istanbul data or reports
 
 - 3.3.2
     - fix MCR loading on Bun without `stripTypeScriptTypes` ([#145](https://github.com/cenfun/monocart-coverage-reports/pull/145), [@darbymanning](https://github.com/darbymanning))

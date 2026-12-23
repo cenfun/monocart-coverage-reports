@@ -63,6 +63,26 @@ const prepareDevData = () => {
 
 };
 
+// Istanbul's HTML reporters enumerate their own assets at runtime. Preserve
+// their separate directories and leave the original copy logic unchanged.
+const istanbulAssets = (packagesDir) => ({
+    name: 'istanbul-assets',
+    setup(build) {
+        build.onLoad({
+            filter: /istanbul-reports[\\/]lib[\\/]html(-spa)?[\\/]index\.js$/
+        }, ({ path: file }) => {
+            const dir = path.dirname(file);
+            const relativeDir = `istanbul-assets/${path.basename(dir)}`;
+            fs.cpSync(path.join(dir, 'assets'), path.join(packagesDir, relativeDir, 'assets'), {
+                recursive: true
+            });
+            return {
+                contents: fs.readFileSync(file, 'utf8').replace(/\b__dirname\b/g, `(istanbulBase + '/${relativeDir}')`)
+            };
+        });
+    }
+});
+
 function buildEndPlugin() {
     return {
         name: 'build-end',
@@ -82,36 +102,45 @@ function buildEndPlugin() {
                 console.log(`built ${path.relative(import.meta.dirname, filePath)} ${EC.yellow(`${size} kB`)}`);
             };
 
-            // Aggregate small dependency graphs into two feature bundles.
-            // Standalone runtime packages are imported directly by lib.
-            const vendorPath = path.resolve(packagesDir, 'monocart-coverage-vendor.js');
-            const vendorBuild = await esbuild({
-                entryPoints: Object.fromEntries(Object.entries({
-                    vendor: 'index',
-                    converter: 'converter'
-                }).map(([name, entry]) => [
-                    `monocart-coverage-${name}`, path.resolve(import.meta.dirname, `src/vendor/${entry}.js`)
-                ])),
-                outdir: packagesDir,
-                splitting: false,
-                bundle: true,
-                platform: 'node',
-                format: 'esm',
-                // Bundled CommonJS dependencies still require Node built-ins.
-                banner: {
-                    js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);"
-                },
-                minify: true,
-                legalComments: 'none',
-                sourcemap: false,
-                metafile: true
+            const buildVendor = async (licenseName, entries, options = {}) => {
+                const { metafile } = await esbuild({
+                    entryPoints: Object.fromEntries(Object.entries(entries).map(([name, entry]) => [
+                        `monocart-coverage-${name}`, path.resolve(import.meta.dirname, `src/vendor/${entry}.js`)
+                    ])),
+                    outdir: packagesDir,
+                    splitting: false,
+                    bundle: true,
+                    platform: 'node',
+                    format: 'esm',
+                    // Bundled CommonJS dependencies still require Node built-ins.
+                    banner: {
+                        js: `import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);${options.banner || ''}`
+                    },
+                    plugins: options.plugins,
+                    minify: true,
+                    legalComments: 'none',
+                    sourcemap: false,
+                    metafile: true
+                });
+                for (const output of Object.keys(metafile.outputs)) {
+                    logBuilt(path.resolve(output));
+                }
+                const licensePath = path.join(packagesDir, `monocart-coverage-${licenseName}.js.LICENSE`);
+                vendorLicense.generateVendorLicense(metafile, import.meta.dirname, licensePath, options.notice);
+                logBuilt(licensePath);
+            };
+
+            await buildVendor('vendor', {
+                vendor: 'index',
+                converter: 'converter'
             });
-            for (const output of Object.keys(vendorBuild.metafile.outputs)) {
-                logBuilt(path.resolve(output));
-            }
-            const vendorLicensePath = `${vendorPath}.LICENSE`;
-            vendorLicense.generateVendorLicense(vendorBuild.metafile, import.meta.dirname, vendorLicensePath);
-            logBuilt(vendorLicensePath);
+            await buildVendor('istanbul', {
+                istanbul: 'istanbul'
+            }, {
+                banner: ' const istanbulBase = import.meta.dirname;',
+                plugins: [istanbulAssets(packagesDir)],
+                notice: 'The files in istanbul-assets/ are copied from istanbul-reports. For licensing information, see the istanbul-reports notice below and the notices in the original assets.'
+            });
 
             // Package the report template and the browser application so the
             // runtime can generate both inline and external HTML reports.

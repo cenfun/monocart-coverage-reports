@@ -10,7 +10,12 @@ import { spawnSync } from 'node:child_process';
 const entry = import.meta.resolve('../../lib/index.js');
 const register = import.meta.resolve('../../lib/register/register.js');
 
-const run = (blocked, code) => {
+const run = (blocked, code, allowIstanbul = false) => {
+    // Reports must never resolve the development-only Istanbul packages.
+    blocked = [... blocked, '/node_modules/istanbul-'];
+    if (!allowIstanbul) {
+        blocked.push('monocart-coverage-istanbul.js');
+    }
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
         import { registerHooks } from 'node:module';
         registerHooks({
@@ -49,7 +54,6 @@ describe('lazy runtime dependencies', {
             'monocart-coverage-converter.js',
             'monocart-coverage-assets.js',
             '/istanbul/istanbul.js',
-            'istanbul-lib-',
             '/node_modules/ws/',
             '/node_modules/yazl/',
             '/node_modules/node-stream-zip/'
@@ -73,7 +77,6 @@ describe('lazy runtime dependencies', {
         run([
             'monocart-coverage-assets.js',
             '/istanbul/istanbul.js',
-            'istanbul-lib-',
             '/node_modules/ws/',
             '/node_modules/yazl/',
             '/node_modules/node-stream-zip/'
@@ -88,6 +91,59 @@ describe('lazy runtime dependencies', {
             }).generate();
             if (report.files.length !== 1) throw new Error('Missing V8 file');
         `);
+    });
+
+    it('generates non-HTML Istanbul reports without reading packaged assets', () => {
+        const outputDir = path.join(root, 'reports');
+        run([], `
+            import fs from 'node:fs';
+            for (const method of ['readdirSync', 'readFileSync']) {
+                const original = fs[method];
+                fs[method] = (file, ...args) => {
+                    if (String(file).includes('istanbul-assets')) throw new Error('Unexpected asset read: ' + file);
+                    return original(file, ...args);
+                };
+            }
+            const { MCR } = await import(${JSON.stringify(entry)});
+            const report = await MCR({
+                logging: 'off',
+                all: ${JSON.stringify(path.join(root, 'src'))},
+                outputDir: ${JSON.stringify(outputDir)},
+                reports: ['json', ['text', { file: 'text.txt' }], 'lcovonly']
+            }).generate();
+            if (!report) throw new Error('Missing report');
+        `, true);
+        for (const file of ['coverage-final.json', 'text.txt', 'lcov.info']) {
+            assert.ok(fs.statSync(path.join(outputDir, file)).size > 0);
+        }
+    });
+
+    ['html', 'html-spa', 'lcov'].forEach((name) => {
+        it(`generates ${name} with packaged Istanbul assets`, () => {
+            const outputDir = path.join(root, 'reports');
+            run([], `
+                const { MCR } = await import(${JSON.stringify(entry)});
+                const report = await MCR({
+                    logging: 'off',
+                    all: ${JSON.stringify(path.join(root, 'src'))},
+                    outputDir: ${JSON.stringify(outputDir)},
+                    reports: ['${name}']
+                }).generate();
+                if (!report) throw new Error('Missing report');
+            `, true);
+            const dir = name === 'lcov' ? path.join(outputDir, 'lcov-report') : outputDir;
+            assert.ok(fs.statSync(path.join(dir, 'index.html')).size > 0);
+            const assets = ['html/base.css', 'html/favicon.png', 'html/vendor/prettify.js'];
+            if (name === 'html-spa') {
+                assets.push('html-spa/bundle.js', 'html-spa/spa.css');
+            }
+            for (const asset of assets) {
+                const source = asset.replace('/', '/assets/');
+                const original = fs.readFileSync(new URL(import.meta.resolve(`istanbul-reports/lib/${source}`)));
+                const expected = asset.endsWith('prettify.js') ? Buffer.concat([Buffer.from('/* eslint-disable */\n'), original]) : original;
+                assert.deepEqual(fs.readFileSync(path.join(dir, path.basename(asset))), expected);
+            }
+        });
     });
 
     it('loads ZIP readers and writers independently', () => {

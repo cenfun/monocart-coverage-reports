@@ -17,7 +17,7 @@ const getBundledInputs = (outputs) => {
     return bundledInputs;
 };
 
-function generateVendorLicense(metafile, rootDir, outputPath) {
+function generateVendorLicense(metafile, rootDir, outputPath, notice) {
     rootDir = path.resolve(rootDir);
     const packages = new Map();
     for (const input of getBundledInputs(metafile.outputs)) {
@@ -69,6 +69,7 @@ function generateVendorLicense(metafile, rootDir, outputPath) {
         '',
         ... list,
         '',
+        ... notice ? [notice, ''] : [],
         ... notices,
         ''
     ].join('\n'));

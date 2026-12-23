@@ -209,6 +209,8 @@ When using the API, call [`await mcr.loadConfig()`](/pages/configuration#api) be
 | <span id="custom-both"></span>`both` | V8 or Istanbul input, identified by `reportData.type` | `generate(reportData)` |
 | <span id="custom-istanbul"></span>`istanbul` | Traverse the Istanbul report tree | [Istanbul reporting API](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-lib-report) |
 
+MCR bundles Istanbul for its built-in reports. If your custom reporter imports an Istanbul package such as `istanbul-lib-report`, declare it as a dependency of the reporter or install it in the project that contains the local reporter.
+
 ### Reporter lifecycle {#reporter-lifecycle}
 
 For `v8` and `both`, MCR calls the reporter in this order:
