@@ -2,6 +2,7 @@ import { it } from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert';
+import { Locator } from 'monocart-locator';
 import { Util } from '../../lib/utils/util.js';
 
 it('Util.cmpVersion', () => {
@@ -48,4 +49,42 @@ it('Util.findUpConfig resolves explicit paths and prefers the nearest default co
     assert.equal(Util.findUpConfig(), parentConfig);
     fs.writeFileSync(childConfig, '');
     assert.equal(Util.findUpConfig(), childConfig);
+});
+
+it('Util.fixSourceRange skips spaces and comments around a range', () => {
+    const fix = (source, start = 0, end = source.length) => {
+        const { fixedStart, fixedEnd } = Util.fixSourceRange(new Locator(source), start, end);
+        return source.slice(fixedStart, fixedEnd);
+    };
+
+    assert.equal(fix('  a();  \n'), 'a();');
+    assert.equal(fix(' /* 1 */ /* 2 */\n// 3\n a(); '), 'a();');
+    // starts in the middle of a comment, also when it is not the first one
+    assert.equal(fix('/* 1 */ /* 2 */ a();', 10), 'a();');
+    // a comment without indent before it is kept
+    assert.equal(fix('/* 1 */ a();'), '/* 1 */ a();');
+    assert.equal(fix('{ a(); } b();', 7), ' b();');
+    // the end can be out of the source
+    assert.equal(fix(' a();', 0, 100), 'a();');
+    assert.equal(fix('   '), '');
+});
+
+it('Util.fixSourceRange looks up comments without scanning all of them', () => {
+    const count = 4096;
+    const line = '/* c */ a();\n';
+    const locator = new Locator(line.repeat(count));
+    let reads = 0;
+    const { commentParser } = locator.lineParser;
+    commentParser.comments = commentParser.comments.map(({ start, end }) => ({
+        get start() {
+            reads += 1;
+            return start;
+        },
+        end
+    }));
+
+    const start = line.length * (count - 1) - 1;
+    const { fixedStart } = Util.fixSourceRange(locator, start, start + line.length);
+    assert.equal(locator.source.slice(fixedStart, fixedStart + 4), 'a();');
+    assert.ok(reads < 100, `${reads} comment reads`);
 });

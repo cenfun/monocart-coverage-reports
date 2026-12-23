@@ -1,6 +1,7 @@
 ## Changelog
 
 - Unreleased
+    - speed up report generation for sources with many comments
     - replace `execa` with `tinyexec`
     - bundle `istanbul` 
     - bundle `acorn`
