@@ -68,6 +68,56 @@ describe('CLI native ESM preloads', {
         });
     });
 
+    it('applies CLI and env logging before preloads, then respects config precedence', () => {
+        write('.env', 'MCR_LOGGING=off\n');
+        write('check.mjs', `
+            import { Util } from ${JSON.stringify(import.meta.resolve('../../lib/utils/util.js'))};
+            if (!process.env.NODE_V8_COVERAGE) Util.logInfo('preload');
+        `);
+        const env = {
+            ... process.env
+        };
+        delete env.MCR_LOGGING;
+        delete env.NODE_V8_COVERAGE;
+        const runCommand = (logging, ... options) => {
+            const config = {
+                reports: ['v8-json'], logging
+            };
+            write('mcr.config.cjs', `module.exports = ${JSON.stringify(config)};`);
+            const args = [cli, '--env', '.env', '--import', './check.mjs', ... options, process.execPath, 'subject.cjs'];
+            const result = spawnSync(process.execPath, args, {
+                cwd: root, env, encoding: 'utf8', timeout: 10000
+            });
+            assert.ifError(result.error);
+            assert.equal(result.status, 0, result.stdout + result.stderr);
+            return result.stdout + result.stderr;
+        };
+        assert.doesNotMatch(runCommand(), /\[MCR\]/);
+        const configured = runCommand('info');
+        assert.doesNotMatch(configured, /\[MCR\] preload/);
+        assert.match(configured, /\[MCR\] Execute:/);
+        assert.match(runCommand('off', '-l', 'info'), /\[MCR\] preload/);
+    });
+
+    ['--import', '--require', '--env'].forEach((option) => {
+        it(`respects the CLI logging level when ${option} fails before config loading`, () => {
+            for (const level of ['off', 'error']) {
+                const args = [cli, '-l', level, option, './missing.mjs', 'test'];
+                const result = spawnSync(process.execPath, args, {
+                    cwd: root, encoding: 'utf8', timeout: 10000
+                });
+                assert.ifError(result.error);
+                const output = result.stdout + result.stderr;
+                assert.equal(result.status, 1, output);
+                if (level === 'off') {
+                    assert.doesNotMatch(output, /\[MCR\]/);
+                } else {
+                    assert.match(output, /\[MCR\].*missing\.mjs/);
+                }
+            }
+        });
+    });
+
     it('supports native ESM URL specifiers', () => {
         run('--import', 'data:text/javascript,await%20Promise.resolve();globalThis.mcrPreloaded=true;');
     });

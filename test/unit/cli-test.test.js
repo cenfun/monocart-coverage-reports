@@ -17,6 +17,7 @@ const runCLI = (args, cwd, env) => {
         ... env
     };
     delete childEnv.NODE_TEST_CONTEXT;
+    delete childEnv.MCR_LOGGING;
     const result = spawnSync(process.execPath, [cliPath, ... args], {
         cwd, env: childEnv, encoding: 'utf8', timeout: 20000
     });
@@ -37,6 +38,64 @@ const installLocalRunner = (root) => {
         });
     }
 };
+
+for (const [name, args, expectedCode] of [
+    ['merge without input', ['merge', '-i', 'missing-dir'], 1],
+    ['a successful command', [process.execPath, 'unmatched.cjs', '0'], 1],
+    ['a failing command', [process.execPath, 'unmatched.cjs', '7'], 7]
+]) {
+    it(`returns a nonzero status for ${name} without a coverage report`, (t) => {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mcr-no-report-'));
+        t.after(() => fs.rmSync(root, {
+            recursive: true, force: true
+        }));
+        fs.writeFileSync(path.join(root, 'unmatched.cjs'), 'process.exitCode = Number(process.argv[2]);');
+        const options = ['-l', 'error', '-o', 'reports', '-r', 'v8-json', '--entryFilter', '**/never.cjs'];
+        const result = runCLI([... options, ... args], root, process.env);
+        assert.equal(result.status, expectedCode, result.stdout + result.stderr);
+        assert.match(result.stdout + result.stderr, /No coverage report was generated/);
+        assert.equal(fs.existsSync(path.join(root, 'reports', 'coverage-report.json')), false);
+        assert.equal(fs.existsSync(path.join(root, 'reports', '.v8-coverage')), false);
+    });
+}
+
+it('applies the configured logging level before logging the config and command', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mcr-logging-'));
+    t.after(() => fs.rmSync(root, {
+        recursive: true, force: true
+    }));
+    fs.writeFileSync(path.join(root, 'mcr.config.cjs'), "module.exports = { logging: 'off', reports: ['v8-json'] };");
+    fs.writeFileSync(path.join(root, 'subject.cjs'), "console.log('child output');");
+    const args = [process.execPath, 'subject.cjs'];
+    const quiet = runCLI(args, root, process.env);
+    assert.equal(quiet.status, 0, quiet.stdout + quiet.stderr);
+    assert.match(quiet.stdout, /child output/);
+    assert.doesNotMatch(quiet.stdout + quiet.stderr, /\[MCR\]/);
+
+    const verbose = runCLI(['-l', 'info', ... args], root, process.env);
+    assert.equal(verbose.status, 0, verbose.stdout + verbose.stderr);
+    assert.match(verbose.stdout, /\[MCR\] Loaded:/);
+    assert.match(verbose.stdout, /\[MCR\] Execute:/);
+});
+
+it('logs missing merge inputs and succeeds with the remaining coverage', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mcr-partial-merge-'));
+    t.after(() => fs.rmSync(root, {
+        recursive: true, force: true
+    }));
+    fs.writeFileSync(path.join(root, 'subject.cjs'), 'module.exports = 42;');
+    const options = ['-o', 'input', '-r', 'raw', '--entryFilter', '**/subject.cjs'];
+    const input = runCLI([... options, process.execPath, 'subject.cjs'], root, process.env);
+    assert.equal(input.status, 0, input.stdout + input.stderr);
+    const args = ['merge', '-i', 'input/raw,missing-dir', '-o', 'merged', '-r', 'v8-json', '-l', 'error'];
+    const result = runCLI(args, root, process.env);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout + result.stderr, /Skipping missing coverage input: missing-dir/);
+    assert.doesNotMatch(result.stdout + result.stderr, /\[MCR\] Execute:/);
+    const report = JSON.parse(fs.readFileSync(path.join(root, 'merged', 'coverage-report.json'), 'utf8'));
+    assert.equal(report.files.length, 1);
+    assert.ok(report.files[0].sourcePath.endsWith('subject.cjs'));
+});
 
 describe('mcr test', {
     // node:test applies this deadline to the whole suite, not each test.

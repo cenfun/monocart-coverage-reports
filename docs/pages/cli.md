@@ -26,6 +26,8 @@ mcr node demo.js
 
 Pass the executable and its arguments separately: `node` is the executable and `demo.js` is its argument. MCR runs the command without enabling shell mode, then generates a coverage report after it exits. Use [`--`](#separate-child-arguments) to keep child options separate from MCR options.
 
+MCR exits nonzero if no report is generated and preserves nonzero child exit codes. A report with no files after `outputFilter` still counts as generated.
+
 ## CLI options {#cli-options}
 
 The table lists the flags accepted by `mcr` itself. Where applicable, defaults can be overridden in a configuration file.
@@ -79,6 +81,8 @@ mcr --import tsx node ./test.ts
 mcr --env .env.test node ./test.js
 ```
 
+Logging priority: `--logging` > config `logging` > `MCR_LOGGING` > `info`. Config settings do not apply during preload.
+
 ## Built-in commands {#built-in-commands}
 
 | Command | Description |
@@ -89,6 +93,8 @@ mcr --env .env.test node ./test.js
 ### `mcr merge` {#merge-coverage}
 
 Merge raw coverage data from the `--inputDir` paths and generate reports without starting a child process.
+
+MCR logs and skips missing paths. The merge can succeed if the remaining inputs produce a report.
 
 ```sh
 mcr merge -r v8,console-details --inputDir ./coverage-reports/unit/raw,./coverage-reports/e2e/raw --outputDir ./coverage-reports/merged

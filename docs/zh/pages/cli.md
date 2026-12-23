@@ -26,6 +26,8 @@ mcr node demo.js
 
 请分开传入可执行文件和参数：`node` 是可执行文件，`demo.js` 是它的参数。MCR 不主动开启 shell 模式，并在命令退出后生成覆盖率报告。可用 [`--`](#separate-child-arguments) 隔离子程序选项与 MCR 选项。
 
+未生成报告时，MCR 返回非零退出码，并保留子进程的非零退出码。`outputFilter` 过滤后文件列表为空仍算生成了报告。
+
 ## CLI 选项 {#cli-options}
 
 下表列出 `mcr` 自身接受的命令行参数，默认值可由配置文件覆盖。
@@ -79,6 +81,8 @@ mcr --import tsx node ./test.ts
 mcr --env .env.test node ./test.js
 ```
 
+日志优先级：`--logging` > 配置文件中的 `logging` > `MCR_LOGGING` > `info`。预加载时配置文件尚未生效。
+
 ## 内置命令 {#built-in-commands}
 
 | 命令 | 说明 |
@@ -89,6 +93,8 @@ mcr --env .env.test node ./test.js
 ### `mcr merge` {#merge-coverage}
 
 合并 `--inputDir` 指定的原始覆盖率数据并生成报告，无需启动子进程。
+
+MCR 会记录并跳过缺失的路径。其余输入能生成报告即可合并成功。
 
 ```sh
 mcr merge -r v8,console-details --inputDir ./coverage-reports/unit/raw,./coverage-reports/e2e/raw --outputDir ./coverage-reports/merged

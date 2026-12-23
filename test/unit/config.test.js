@@ -23,8 +23,12 @@ describe('config loading errors', {
         return file;
     };
     const spawn = (args) => {
+        const env = {
+            ... process.env
+        };
+        delete env.MCR_LOGGING;
         const result = spawnSync(process.execPath, args, {
-            cwd: root, encoding: 'utf8', timeout: 10000
+            cwd: root, env, encoding: 'utf8', timeout: 10000
         });
         assert.ifError(result.error);
         return result;
@@ -51,6 +55,16 @@ describe('config loading errors', {
             await coverage.loadConfig(write(name, content));
             assert.equal(coverage.options.name, title);
         });
+    });
+
+    it('exposes the effective logging level before and after loading config', async () => {
+        const coverage = MCR();
+        assert.equal(coverage.options.logging, coverage.logging);
+        await coverage.loadConfig(write('default.cjs', 'module.exports = {};'));
+        assert.equal(coverage.options.logging, coverage.logging);
+        await coverage.loadConfig(write('quiet.cjs', "module.exports = { logging: 'off' };"));
+        assert.equal(coverage.options.logging, 'off');
+        assert.equal(coverage.logging, 'off');
     });
 
     it('rejects a missing explicit config without additional options', async () => {

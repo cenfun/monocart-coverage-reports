@@ -4,6 +4,9 @@
     - replace `execa` with `tinyexec`
     - bundle `istanbul` 
     - bundle `acorn`
+    - respect the logging level for CLI commands, config loading and errors from `--env`, `--import` and `--require`
+    - fix the CLI returning exit code `0` when no coverage report is generated, while preserving nonzero child process exit codes
+    - log missing merge inputs at the `error` level and continue with the available coverage data
 
 - 3.3.2
     - fix MCR loading on Bun without `stripTypeScriptTypes` ([#145](https://github.com/cenfun/monocart-coverage-reports/pull/145), [@darbymanning](https://github.com/darbymanning))
