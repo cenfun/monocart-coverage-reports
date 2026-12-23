@@ -87,8 +87,12 @@
         "type": "git",
         "url": "git+https://github.com/cenfun/monocart-coverage-reports.git"
     },
+    "bundledDependencies": [
+        "@mattbusel/throng-review"
+    ],
     "dependencies": {
         "@jridgewell/sourcemap-codec": "^1.6.0",
+        "@mattbusel/throng-review": "git+https://github.com/Mattbusel/throng.git#fd6da3d9f99a845a6fd16a3b29255f2c13b6d314",
         "acorn": "^8.19.2",
         "acorn-loose": "^8.5.2",
         "acorn-walk": "^8.3.5",
