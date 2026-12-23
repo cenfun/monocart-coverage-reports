@@ -11,10 +11,10 @@ const entry = import.meta.resolve('../../lib/index.js');
 const register = import.meta.resolve('../../lib/register/register.js');
 
 const run = (blocked, code, allowIstanbul = false) => {
-    // Reports must never resolve the development-only Istanbul packages.
-    blocked = [... blocked, '/node_modules/istanbul-'];
+    // Reports must use the bundled parsers and Istanbul packages.
+    blocked = [... blocked, '/node_modules/istanbul-', '/node_modules/acorn'];
     if (!allowIstanbul) {
-        blocked.push('monocart-coverage-istanbul.js');
+        blocked.push('mcr-istanbul.js');
     }
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
         import { registerHooks } from 'node:module';
@@ -51,8 +51,9 @@ describe('lazy runtime dependencies', {
     it('imports the API without conversion, HTML, Istanbul, WebSocket or ZIP dependencies', () => {
         run([
             '/converter/converter.js',
-            'monocart-coverage-converter.js',
-            'monocart-coverage-assets.js',
+            'mcr-acorn.js',
+            'mcr-converter.js',
+            'mcr-assets.js',
             '/istanbul/istanbul.js',
             '/node_modules/ws/',
             '/node_modules/yazl/',
@@ -65,8 +66,9 @@ describe('lazy runtime dependencies', {
 
     it('preloads coverage hooks without the general vendor bundle', () => {
         run([
-            'monocart-coverage-vendor.js',
-            'monocart-coverage-converter.js',
+            'mcr-vendor.js',
+            'mcr-acorn.js',
+            'mcr-converter.js',
             '/node_modules/ws/',
             '/node_modules/yazl/',
             '/node_modules/node-stream-zip/'
@@ -75,7 +77,7 @@ describe('lazy runtime dependencies', {
 
     it('generates V8 JSON without HTML, Istanbul, WebSocket or ZIP dependencies', () => {
         run([
-            'monocart-coverage-assets.js',
+            'mcr-assets.js',
             '/istanbul/istanbul.js',
             '/node_modules/ws/',
             '/node_modules/yazl/',
@@ -190,6 +192,7 @@ describe('lazy runtime dependencies', {
                 assert.ok(html.includes('window.reportData'));
             } else {
                 assert.ok(fs.statSync(path.join(outputDir, 'coverage-data.js')).size > 0);
+                assert.ok(html.includes('assets/monocart-coverage-app.js'));
                 assert.ok(fs.statSync(path.join(outputDir, 'assets/monocart-coverage-app.js')).size > 0);
             }
         });

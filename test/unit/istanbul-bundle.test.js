@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allBuiltInReports } from '../../lib/generate.js';
-import { istanbulReports } from '../../lib/packages/monocart-coverage-istanbul.js';
+import { istanbulReports } from '../../lib/packages/mcr-istanbul.js';
 
 const packages = path.resolve(import.meta.dirname, '../../lib/packages');
 
@@ -33,10 +33,23 @@ it('copies all Istanbul assets without changing their contents', () => {
     }
 });
 
-it('includes the Istanbul package licenses and asset notice in the separate license file', () => {
-    const license = fs.readFileSync(path.join(packages, 'monocart-coverage-istanbul.js.LICENSE'), 'utf8');
-    for (const name of ['istanbul-lib-coverage', 'istanbul-lib-report', 'istanbul-reports']) {
-        assert.ok(license.includes(`%% ${name}@`), name);
+it('combines Node and browser licenses by package version and preserves the Istanbul asset notice', () => {
+    const license = fs.readFileSync(path.join(packages, 'THIRD-PARTY.LICENSES'), 'utf8');
+    const ids = [... license.matchAll(/^%% (\S+) NOTICES AND INFORMATION BEGIN HERE$/gm)].map((match) => match[1]);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const name of [
+        'istanbul-lib-coverage',
+        'istanbul-lib-report',
+        'istanbul-reports',
+        'minimatch',
+        'postcss',
+        'acorn',
+        'acorn-loose',
+        'acorn-walk',
+        '@vue/runtime-dom',
+        'vine-ui'
+    ]) {
+        assert.ok(ids.some((id) => id.startsWith(`${name}@`)), name);
     }
     assert.match(license, /istanbul-assets\/.*istanbul-reports/);
 });

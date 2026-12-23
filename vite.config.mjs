@@ -86,7 +86,19 @@ const istanbulAssets = (packagesDir) => ({
 function buildEndPlugin() {
     return {
         name: 'build-end',
-        async closeBundle() {
+        async writeBundle(_, bundle) {
+            const bundledInputs = new Set();
+            for (const chunk of Object.values(bundle)) {
+                if (chunk.type !== 'chunk') {
+                    continue;
+                }
+                for (const [id, module] of Object.entries(chunk.modules)) {
+                    if (module.renderedLength > 0 && path.isAbsolute(id)) {
+                        bundledInputs.add(id);
+                    }
+                }
+            }
+
             const packagesDir = path.resolve(import.meta.dirname, 'lib/packages');
             fs.rmSync(packagesDir, {
                 force: true,
@@ -102,10 +114,10 @@ function buildEndPlugin() {
                 console.log(`built ${path.relative(import.meta.dirname, filePath)} ${EC.yellow(`${size} kB`)}`);
             };
 
-            const buildVendor = async (licenseName, entries, options = {}) => {
+            const buildVendor = async (entries, options = {}) => {
                 const { metafile } = await esbuild({
                     entryPoints: Object.fromEntries(Object.entries(entries).map(([name, entry]) => [
-                        `monocart-coverage-${name}`, path.resolve(import.meta.dirname, `src/vendor/${entry}.js`)
+                        `mcr-${name}`, path.resolve(import.meta.dirname, `src/vendor/${entry}.js`)
                     ])),
                     outdir: packagesDir,
                     splitting: false,
@@ -122,35 +134,43 @@ function buildEndPlugin() {
                     sourcemap: false,
                     metafile: true
                 });
-                for (const output of Object.keys(metafile.outputs)) {
+                // Count only inputs that survived tree shaking in at least one output.
+                for (const [output, { inputs }] of Object.entries(metafile.outputs)) {
                     logBuilt(path.resolve(output));
+                    for (const [input, { bytesInOutput }] of Object.entries(inputs)) {
+                        if (bytesInOutput > 0) {
+                            bundledInputs.add(input);
+                        }
+                    }
                 }
-                const licensePath = path.join(packagesDir, `monocart-coverage-${licenseName}.js.LICENSE`);
-                vendorLicense.generateVendorLicense(metafile, import.meta.dirname, licensePath, options.notice);
-                logBuilt(licensePath);
             };
 
-            await buildVendor('vendor', {
+            await buildVendor({
                 vendor: 'index',
-                converter: 'converter'
+                converter: 'converter',
+                acorn: 'acorn'
             });
-            await buildVendor('istanbul', {
+            await buildVendor({
                 istanbul: 'istanbul'
             }, {
                 banner: ' const istanbulBase = import.meta.dirname;',
-                plugins: [istanbulAssets(packagesDir)],
-                notice: 'The files in istanbul-assets/ are copied from istanbul-reports. For licensing information, see the istanbul-reports notice below and the notices in the original assets.'
+                plugins: [istanbulAssets(packagesDir)]
             });
+
+            const licensePath = path.join(packagesDir, 'THIRD-PARTY.LICENSES');
+            const notice = 'The files in istanbul-assets/ are copied from istanbul-reports. For licensing information, see the istanbul-reports notice below and the notices in the original assets.';
+            vendorLicense.generateVendorLicense(bundledInputs, import.meta.dirname, licensePath, notice);
+            logBuilt(licensePath);
 
             // Package the report template and the browser application so the
             // runtime can generate both inline and external HTML reports.
             const templatePath = path.resolve(import.meta.dirname, 'lib/default/template.html');
             const appPath = path.resolve(import.meta.dirname, `dist/${ID}.js`);
-            const assetsPath = path.resolve(packagesDir, 'monocart-coverage-assets.js');
+            const assetsPath = path.resolve(packagesDir, 'mcr-assets.js');
 
             const assetsMap = {
                 template: fs.readFileSync(templatePath, 'utf8'),
-                'monocart-coverage-app': createScriptLoader(fs.readFileSync(appPath, 'utf8'))
+                [ID]: createScriptLoader(fs.readFileSync(appPath, 'utf8'))
             };
             fs.writeFileSync(assetsPath, `const assetsMap = ${JSON.stringify(assetsMap, null, 4)};\nexport { assetsMap };\n`);
             logBuilt(assetsPath);

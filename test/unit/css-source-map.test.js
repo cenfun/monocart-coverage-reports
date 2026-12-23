@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { encode } from '@jridgewell/sourcemap-codec';
 import { compileString } from 'sass';
-import { parseCss } from '../../lib/packages/monocart-coverage-converter.js';
+import { parseCss } from '../../lib/packages/mcr-converter.js';
 import { MCR } from '../../lib/index.js';
 import { convertV8List } from '../../lib/converter/converter.js';
 import { defaultOptions } from '../../lib/default/options.js';

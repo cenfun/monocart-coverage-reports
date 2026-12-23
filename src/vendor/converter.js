@@ -1,4 +1,3 @@
-// Keep Acorn external: bundling it can hurt conversion performance (issue #47).
 import parseCss from 'postcss/lib/parse';
 import diffSequenceModule from 'diff-sequences';
 
