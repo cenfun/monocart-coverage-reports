@@ -8,6 +8,8 @@
     - respect the logging level for CLI commands, config loading and errors from `--env`, `--import` and `--require`
     - fix the CLI returning exit code `0` when no coverage report is generated, while preserving nonzero child process exit codes
     - log missing merge inputs at the `error` level and continue with the available coverage data
+    - reduce peak memory of the report generation by releasing the mappings and AST info of each dist file once its sourcemap is unpacked
+    - parse the lines and comments of an original file once, not once per dist file that bundles it
 
 - 3.3.2
     - fix MCR loading on Bun without `stripTypeScriptTypes` ([#145](https://github.com/cenfun/monocart-coverage-reports/pull/145), [@darbymanning](https://github.com/darbymanning))
