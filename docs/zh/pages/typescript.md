@@ -239,7 +239,11 @@ MCR 使用 Node 内置的 `module.stripTypeScriptTypes()`，并采用 strip 模�
 
 ## 外部加载器 {#external-loaders}
 
-如果项目使用了 Node.js 无法仅靠类型擦除执行的 TypeScript 语法，可以使用外部加载器，或先编译再运行。外部加载器和预编译 JavaScript 沿用原有的覆盖率处理流程。
+::: tip
+如果项目使用的语法允许，建议优先使用 [Node.js 原生 TypeScript 支持](#run-a-ts-program)。`tsx`、`ts-node` 等加载器可能影响源码捕获或 sourcemap 解析，导致覆盖率不准确或报告生成失败。
+:::
+
+如果代码需要转译，可以使用外部加载器，或先编译为带 sourcemap 的 JavaScript 再运行。
 
 ### [tsx](https://github.com/privatenumber/tsx) {#tsx}
 

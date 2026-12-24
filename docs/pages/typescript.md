@@ -239,7 +239,11 @@ See the [Node.js TypeScript documentation](https://nodejs.org/api/typescript.htm
 
 ## External loaders {#external-loaders}
 
-If your project needs TypeScript syntax that Node.js cannot run with type stripping, use an external loader or compile TypeScript before running it. External loaders and precompiled JavaScript keep their existing coverage paths.
+::: tip
+Prefer [native TypeScript support in Node.js](#run-a-ts-program) when your syntax allows it. Loaders such as `tsx` and `ts-node` can interfere with source capture or sourcemap resolution, resulting in inaccurate coverage or failed report generation.
+:::
+
+If your code requires a transform, use an external loader or compile it to JavaScript with sourcemaps before running it.
 
 ### [tsx](https://github.com/privatenumber/tsx) {#tsx}
 
