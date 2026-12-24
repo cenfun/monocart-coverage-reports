@@ -64,9 +64,28 @@ it('Util.fixSourceRange skips spaces and comments around a range', () => {
     // a comment without indent before it is kept
     assert.equal(fix('/* 1 */ a();'), '/* 1 */ a();');
     assert.equal(fix('{ a(); } b();', 7), ' b();');
-    // the end can be out of the source
     assert.equal(fix(' a();', 0, 100), 'a();');
+    // A slice alone would hide an out-of-bounds end.
+    assert.deepEqual(Util.fixSourceRange(new Locator(' a();  '), 0, 100), {
+        fixedStart: 1, fixedEnd: 5
+    });
     assert.equal(fix('   '), '');
+});
+
+it('Util.fixSourceRange preserves exact offsets without comments', () => {
+    const locator = new Locator('x\t } a();  ');
+    assert.deepEqual(Util.fixSourceRange(locator, 1, 100), {
+        fixedStart: 4, fixedEnd: 9
+    });
+    assert.deepEqual(Util.fixSourceRange(locator, 1, 3), {
+        fixedStart: 1, fixedEnd: 1
+    });
+    assert.deepEqual(Util.fixSourceRange(locator, 3, 3), {
+        fixedStart: 3, fixedEnd: 3
+    });
+    assert.deepEqual(Util.fixSourceRange(locator, 12, 100), {
+        fixedStart: 12, fixedEnd: 11
+    });
 });
 
 it('Util.fixSourceRange looks up comments without scanning all of them', () => {

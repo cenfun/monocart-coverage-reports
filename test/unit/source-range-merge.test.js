@@ -3,20 +3,29 @@ import assert from 'node:assert/strict';
 import { encode } from '@jridgewell/sourcemap-codec';
 import { isUncoveredRange } from '../../lib/converter/source-range-merge.js';
 import { convertV8List } from '../../lib/converter/converter.js';
+import { Util } from '../../lib/utils/util.js';
 import { defaultOptions } from '../../lib/default/options.js';
 
 const createGroup = (ranges = [], offsets = []) => ({
     groupMap: new Map(ranges.map((range) => [`${range.start}_${range.end}`, range])),
-    state: {
-        decodedMappings: offsets.map((originalOffset) => ({
-            originalOffset
-        }))
+    originalOffsets: offsets
+});
+
+// Expose indexed reads without allocating an object for each mapping.
+const trackedOffsets = (length, read) => new Proxy({
+    length
+}, {
+    get(target, key) {
+        if (typeof key === 'symbol' || key === 'length') {
+            return target[key];
+        }
+        return read(Number(key));
     }
 });
 
 const reference = (range, key, groups) => {
     let uncovered = true;
-    groups.forEach(({ groupMap, state }) => {
+    groups.forEach(({ groupMap, originalOffsets }) => {
         if (groupMap.has(key)) {
             return;
         }
@@ -25,8 +34,8 @@ const reference = (range, key, groups) => {
                 return;
             }
         }
-        const mapping = state.decodedMappings.find((item) => {
-            return item.originalOffset >= range.start && item.originalOffset <= range.end;
+        const mapping = originalOffsets.some((offset) => {
+            return offset >= range.start && offset <= range.end;
         });
         if (mapping) {
             uncovered = false;
@@ -75,7 +84,7 @@ describe('indexed source-range merge', () => {
             }
         ], [80, 3, 30, 30, 10]);
         const ranges = [... group.groupMap.values()];
-        const mappings = [... group.state.decodedMappings];
+        const mappings = [... group.originalOffsets];
         assert.equal(isUncoveredRange({
             start: 20, end: 90
         }, '20_90', [group]), true);
@@ -83,7 +92,7 @@ describe('indexed source-range merge', () => {
             start: 80, end: 110
         }, '80_110', [group]), false);
         assert.deepEqual([... group.groupMap.values()], ranges);
-        assert.deepEqual(group.state.decodedMappings, mappings);
+        assert.deepEqual(group.originalOffsets, mappings);
     });
 
     it('stops as soon as another group proves the range covered', () => {
@@ -141,16 +150,10 @@ describe('indexed source-range merge', () => {
         let reads = 0;
         const group = {
             groupMap: new Map(),
-            state: {
-                decodedMappings: Array.from({
-                    length: 100000
-                }, (_, i) => ({
-                    get originalOffset() {
-                        reads++;
-                        return i;
-                    }
-                }))
-            }
+            originalOffsets: trackedOffsets(100000, (index) => {
+                reads++;
+                return index;
+            })
         };
         for (const offset of [0, 17, 31]) {
             reads = 0;
@@ -165,16 +168,10 @@ describe('indexed source-range merge', () => {
         let reads = 0;
         const group = {
             groupMap: new Map(),
-            state: {
-                decodedMappings: Array.from({
-                    length: 32
-                }, (_, i) => ({
-                    get originalOffset() {
-                        reads++;
-                        return i;
-                    }
-                }))
-            }
+            originalOffsets: trackedOffsets(32, (index) => {
+                reads++;
+                return index;
+            })
         };
         for (let i = 0; i < 3; i++) {
             reads = 0;
@@ -192,14 +189,10 @@ describe('indexed source-range merge', () => {
         }, (_, i) => 1000 + i), 5];
         const group = {
             groupMap: new Map(),
-            state: {
-                decodedMappings: offsets.map((offset) => ({
-                    get originalOffset() {
-                        reads++;
-                        return offset;
-                    }
-                }))
-            }
+            originalOffsets: trackedOffsets(offsets.length, (index) => {
+                reads++;
+                return offsets[index];
+            })
         };
         assert.equal(isUncoveredRange({
             start: 0, end: 5
@@ -213,7 +206,7 @@ describe('indexed source-range merge', () => {
             start: 6, end: 999
         }, 'query', [group]), true);
         assert.equal(reads, 0);
-        assert.deepEqual(group.state.decodedMappings.map((item) => item.originalOffset), offsets);
+        assert.deepEqual(Array.from(group.originalOffsets), offsets);
     });
 
     it('builds indices only once instead of rereading every range and mapping per query', () => {
@@ -232,16 +225,10 @@ describe('indexed source-range merge', () => {
         }));
         const group = {
             groupMap: new Map(ranges.map((range, i) => [String(i), range])),
-            state: {
-                decodedMappings: Array.from({
-                    length: 16384
-                }, (_, i) => ({
-                    get originalOffset() {
-                        reads++;
-                        return i * 4;
-                    }
-                }))
-            }
+            originalOffsets: trackedOffsets(16384, (index) => {
+                reads++;
+                return index * 4;
+            })
         };
         // A late hit exhausts the short probe and builds the mapping index.
         const lastOffset = (16384 - 1) * 4;
@@ -263,10 +250,10 @@ describe('indexed source-range merge', () => {
 });
 
 const sharedSource = 'const value = flag ? 1 : 2;\n';
-const createBundle = (name, uncoveredValue) => {
+const createBundle = (name, uncoveredValue, original = sharedSource) => {
     const banner = `// ${name}\n`;
-    const source = banner + sharedSource;
-    const uncoveredStart = banner.length + sharedSource.indexOf(uncoveredValue);
+    const source = banner + original;
+    const uncoveredStart = banner.length + original.indexOf(uncoveredValue);
     return {
         id: name,
         type: 'js',
@@ -276,10 +263,10 @@ const createBundle = (name, uncoveredValue) => {
         sourceMap: {
             version: 3,
             sources: ['shared.js'],
-            sourcesContent: [sharedSource],
+            sourcesContent: [original],
             names: [],
             mappings: encode([[], Array.from({
-                length: sharedSource.length
+                length: original.length
             }, (_, column) => [column, 0, 0, column])])
         },
         functions: [{
@@ -313,6 +300,91 @@ it('merges complementary coverage from two bundles mapped to the same source', a
         'shared.js': sharedSource
     });
     assert.ok(Object.keys(result.coverageData['shared.js'].statementMap).length > 0);
+});
+
+it('merges duplicate original entries within a single bundle', async () => {
+    const original = 'flag ? 1 : 2;\n';
+    const bundle = createBundle('twice', '1', original);
+    const secondStart = bundle.source.length;
+    bundle.source += original;
+    const { sourceMap, functions } = bundle;
+    sourceMap.sources.push('shared.js');
+    sourceMap.sourcesContent.push(original);
+    sourceMap.mappings = encode([[], ... [0, 1].map((index) => Array.from({
+        length: original.length
+    }, (_, column) => [column, index, 0, column]))]);
+    const startOffset = secondStart + original.indexOf('2');
+    functions[0].ranges[0].endOffset = bundle.source.length;
+    functions[0].ranges.splice(1, 0, {
+        startOffset: secondStart - original.length, endOffset: secondStart - 1, count: 2
+    });
+    functions[0].ranges.push({
+        startOffset: secondStart, endOffset: bundle.source.length - 1, count: 2
+    }, {
+        startOffset, endOffset: startOffset + 1, count: 0
+    });
+
+    const { v8DataList } = await convertV8List([bundle], {
+        ... defaultOptions
+    });
+    assert.equal(v8DataList.length, 1);
+    const [file] = v8DataList;
+    assert.equal(file.sourcePath, 'shared.js');
+    assert.ok(file.data.bytes.length > 0);
+    assert.ok(file.data.bytes.every((range) => range.count > 0));
+});
+
+it('trims uncovered bytes after clipping a range to the available source', async () => {
+    const plain = createBundle('plain', '1');
+    delete plain.sourceMap;
+    plain.source = ' a();  ';
+    plain.functions[0].ranges = [{
+        startOffset: 0, endOffset: 100, count: 0
+    }];
+    const { v8DataList } = await convertV8List([plain], {
+        ... defaultOptions
+    });
+    assert.deepEqual(v8DataList[0].data.bytes, [{
+        start: 1, end: 5, count: 0
+    }]);
+});
+
+it('keeps different source versions separate when bundles alternate at the same path', async () => {
+    const other = '/* longer version */ const other = flag ? 3 : 4;\n';
+    const first = () => createBundle('first', '1');
+    const second = () => createBundle('second', '3', other);
+    const third = () => createBundle('third', '2');
+    const convert = async (... entries) => {
+        const { v8DataList } = await convertV8List(entries, {
+            ... defaultOptions
+        });
+        return v8DataList;
+    };
+    const files = await convert(first(), second(), third());
+    assert.equal(files.length, 2);
+    assert.deepEqual(files.find((file) => file.source === sharedSource), (await convert(first(), third()))[0]);
+    assert.deepEqual(files.find((file) => file.source === other), (await convert(second()))[0]);
+});
+
+it('retains plain files and only includes mapped bundles in debug mode', async (t) => {
+    const convert = () => {
+        const plain = createBundle('plain', '1');
+        delete plain.sourceMap;
+        return convertV8List([createBundle('first', '1'), plain, createBundle('second', '2')], {
+            ... defaultOptions
+        });
+    };
+    t.mock.method(Util, 'isDebug', () => false);
+    const normal = await convert();
+    Util.isDebug.mock.mockImplementation(() => true);
+    const debug = await convert();
+    assert.deepEqual(normal.v8DataList.map((file) => file.sourcePath).sort(), ['plain.js', 'shared.js']);
+    assert.deepEqual(debug.v8DataList.filter((file) => file.debug).map((file) => file.sourcePath).sort(), ['first.js', 'second.js']);
+    for (const file of normal.v8DataList) {
+        const path = file.sourcePath;
+        assert.deepEqual(debug.v8DataList.find((item) => item.sourcePath === path).summary, file.summary);
+        assert.deepEqual(debug.coverageData[path], normal.coverageData[path]);
+    }
 });
 
 // The same source file bundled twice: the first copy ran and left the `1`

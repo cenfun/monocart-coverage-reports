@@ -1,15 +1,13 @@
 ## Changelog
 
 - Unreleased
-    - speed up report generation for sources with many comments
-    - replace `execa` with `tinyexec`
-    - bundle `istanbul` 
-    - bundle `acorn`
-    - respect the logging level for CLI commands, config loading and errors from `--env`, `--import` and `--require`
-    - fix the CLI returning exit code `0` when no coverage report is generated, while preserving nonzero child process exit codes
-    - log missing merge inputs at the `error` level and continue with the available coverage data
-    - reduce peak memory of the report generation by releasing the mappings and AST info of each dist file once its sourcemap is unpacked
-    - parse the lines and comments of an original file once, not once per dist file that bundles it
+    - speed up report generation for sources with many comments ([#147](https://github.com/cenfun/monocart-coverage-reports/pull/147))
+    - reduce peak memory when processing multiple bundles with sourcemaps ([#148](https://github.com/cenfun/monocart-coverage-reports/pull/148))
+    - fix the CLI exiting successfully when no coverage report is generated
+    - respect the configured log level in the CLI and config loader
+    - log missing merge inputs as errors and continue with available data
+    - replace `execa` with `tinyexec` in the CLI
+    - bundle Acorn and Istanbul separately and load Istanbul on demand
 
 - 3.3.2
     - fix MCR loading on Bun without `stripTypeScriptTypes` ([#145](https://github.com/cenfun/monocart-coverage-reports/pull/145), [@darbymanning](https://github.com/darbymanning))
