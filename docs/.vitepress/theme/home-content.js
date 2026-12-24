@@ -8,7 +8,6 @@ const en = {
         license: 'Project license',
         build: 'CI build status',
         npmGraph: 'npm dependency graph',
-        dependencies: 'Dependency status',
         downloads: 'Monthly npm downloads for Monocart Coverage Reports'
     },
     skill: 'Let your coding agent set up coverage, troubleshoot collection, and explain the results.',
@@ -71,7 +70,6 @@ const zh = {
         license: '项目许可证',
         build: 'CI 构建状态',
         npmGraph: 'npm 依赖关系图',
-        dependencies: '依赖状态',
         downloads: 'Monocart Coverage Reports 的 npm 月下载量'
     },
     skill: '让编程 Agent 帮你接入覆盖率、排查采集问题并解读报告。',

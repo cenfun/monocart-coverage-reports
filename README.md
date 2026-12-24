@@ -8,7 +8,6 @@
 [![socket](https://badge.socket.dev/npm/package/monocart-coverage-reports)](https://socket.dev/npm/package/monocart-coverage-reports)
 ![build](https://img.shields.io/github/actions/workflow/status/cenfun/monocart-coverage-reports/ci.yml)
 [![npm graph](https://img.shields.io/badge/npm-graph-blue)](https://npmgraph.js.org/?q=monocart-coverage-reports)
-![dependencies](https://img.shields.io/librariesio/github/cenfun/monocart-coverage-reports)
 [![downloads](https://devimg.vercel.app/npm/downloads/monocart-coverage-reports?label={total}%20downloads/month)](https://www.npmjs.com/package/monocart-coverage-reports)
 
 > **See unit & E2E code coverage down to the byte**

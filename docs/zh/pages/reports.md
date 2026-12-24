@@ -4,6 +4,7 @@ outline: [2, 4]
 
 <script setup>
 import { withBase } from 'vitepress';
+import ReportFlow from '../../.vitepress/theme/ReportFlow.vue';
 </script>
 
 # 报告 {#reports}
@@ -11,6 +12,12 @@ import { withBase } from 'vitepress';
 将本页的报告名称填入 [API 的 `reports` 选项](/zh/pages/get-started#api)或[配置文件](/zh/pages/configuration#minimal-config)，CLI 对应参数为 [`-r, --reports`](/zh/pages/options#configuration-options)。各报告支持的输入格式见下面的分类；覆盖率服务的格式选择参见[覆盖率服务](/zh/pages/coverage-services)。
 
 下文中的配置片段只展示报告选项，完整的添加数据和生成流程请复用 [API 示例](/zh/pages/get-started#api)。
+
+## 从覆盖率数据到报告 {#report-flow}
+
+<ReportFlow />
+
+例如，配置 `reports: ['v8', 'console-summary', 'lcovonly']`，一次 V8 采集就能同时生成[原生 V8 报告](#v8-reports)、[通用控制台摘要](#shared-reports)和 [Istanbul 的 LCOV 文件](#istanbul-reports)。只有 LCOV 需要转换为 Istanbul 格式。反过来，Istanbul 输入无法生成 `v8` 或 `v8-json`。
 
 ## 配置模板 {#configuration-templates}
 
@@ -209,8 +216,6 @@ npx mcr node demo.js
 | <span id="custom-both"></span>`both` | 处理 V8 或 Istanbul 输入，通过 `reportData.type` 区分 | `generate(reportData)` |
 | <span id="custom-istanbul"></span>`istanbul` | 遍历 Istanbul 报告树 | [Istanbul 官方报告接口](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-lib-report) |
 
-MCR 已为内置报告打包 Istanbul。如果自定义报告直接导入 `istanbul-lib-report` 等 Istanbul 包，请在自定义报告包中声明相应依赖；如果报告是本地脚本，请在脚本所在项目中安装这些依赖。
-
 ### 报告生命周期 {#reporter-lifecycle}
 
 对于 `v8` 和 `both`，MCR 按以下顺序调用报告类：
@@ -310,11 +315,7 @@ const coverageOptions = {
 
         // custom reports
         // Specify reporter name with the NPM package
-        ['custom-reporter-1'],
-        ['custom-reporter-2', {
-            type: 'istanbul',
-            key: 'value'
-        }],
+        ['custom-reporter'],
         // Specify reporter name with local path
         ['/absolute/path/to/custom-reporter.js']
     ]

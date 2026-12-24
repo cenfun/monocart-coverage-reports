@@ -4,6 +4,7 @@ outline: [2, 4]
 
 <script setup>
 import { withBase } from 'vitepress';
+import ReportFlow from '../.vitepress/theme/ReportFlow.vue';
 </script>
 
 # Reports {#reports}
@@ -11,6 +12,12 @@ import { withBase } from 'vitepress';
 Use the report names below in the [API `reports` option](/pages/get-started#api) or a [config file](/pages/configuration#minimal-config); the CLI option is [`-r, --reports`](/pages/options#configuration-options). Supported input formats are listed by category below; for service-specific choices, see [Coverage services](/pages/coverage-services).
 
 The configuration snippets below show report options only; use the [API example](/pages/get-started#api) for the complete add-and-generate flow.
+
+## From coverage data to reports {#report-flow}
+
+<ReportFlow />
+
+For example, with `reports: ['v8', 'console-summary', 'lcovonly']`, one V8 collection produces a [native V8 report](#v8-reports), a [shared console summary](#shared-reports) and an [Istanbul LCOV file](#istanbul-reports). Only LCOV requires conversion to Istanbul format. Istanbul input cannot produce `v8` or `v8-json`.
 
 ## Configuration templates {#configuration-templates}
 
@@ -209,8 +216,6 @@ When using the API, call [`await mcr.loadConfig()`](/pages/configuration#api) be
 | <span id="custom-both"></span>`both` | V8 or Istanbul input, identified by `reportData.type` | `generate(reportData)` |
 | <span id="custom-istanbul"></span>`istanbul` | Traverse the Istanbul report tree | [Istanbul reporting API](https://github.com/istanbuljs/istanbuljs/tree/master/packages/istanbul-lib-report) |
 
-MCR bundles Istanbul for its built-in reports. If your custom reporter imports an Istanbul package such as `istanbul-lib-report`, declare it as a dependency of the reporter or install it in the project that contains the local reporter.
-
 ### Reporter lifecycle {#reporter-lifecycle}
 
 For `v8` and `both`, MCR calls the reporter in this order:
@@ -310,11 +315,7 @@ const coverageOptions = {
 
         // custom reports
         // Specify reporter name with the NPM package
-        ['custom-reporter-1'],
-        ['custom-reporter-2', {
-            type: 'istanbul',
-            key: 'value'
-        }],
+        ['custom-reporter'],
         // Specify reporter name with local path
         ['/absolute/path/to/custom-reporter.js']
     ]

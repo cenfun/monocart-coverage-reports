@@ -43,9 +43,6 @@ const badges = [{
     src: 'https://img.shields.io/badge/npm-graph-blue',
     href: 'https://npmgraph.js.org/?q=monocart-coverage-reports'
 }, {
-    id: 'dependencies',
-    src: 'https://img.shields.io/librariesio/github/cenfun/monocart-coverage-reports'
-}, {
     id: 'downloads',
     src: 'https://img.shields.io/npm/dm/monocart-coverage-reports?style=flat&logo=npm',
     href: npmPackage
