@@ -1,6 +1,6 @@
 ## Changelog
 
-- Unreleased
+- 3.3.3
     - speed up report generation for sources with many comments ([#147](https://github.com/cenfun/monocart-coverage-reports/pull/147))
     - reduce peak memory when processing multiple bundles with sourcemaps ([#148](https://github.com/cenfun/monocart-coverage-reports/pull/148))
     - fix the CLI exiting successfully when no coverage report is generated
