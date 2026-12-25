@@ -4,7 +4,6 @@ import vue from '@vitejs/plugin-vue';
 import EC from 'eight-colors';
 
 import cssInjectedByJs from 'vite-plugin-css-injected-by-js';
-import { visualizer } from 'rollup-plugin-visualizer';
 import { build as esbuild } from 'esbuild';
 import { createScriptLoader } from 'lz-utils';
 
@@ -204,9 +203,6 @@ export default defineConfig(({ command, mode }) => {
         plugins: [
             vue(),
             cssInjectedByJs(),
-            visualizer({
-                filename: '.temp/build-stats.html'
-            }),
             buildEndPlugin()
         ],
         publicDir: false,
