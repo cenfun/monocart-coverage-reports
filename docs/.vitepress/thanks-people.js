@@ -9,6 +9,7 @@ export const contributors = [
     ['cenfun', 'u/334577'],
     ['netconomy-stephan-dum', 'u/61015558'],
     ['mrazauskas', 'u/72159681'],
+    ['rodion-m', 'u/36400912'],
     ['nphmuller', 'u/3781551'],
     ['papandreou', 'u/373545'],
     ['darbymanning', 'u/8170676']
