@@ -3,8 +3,8 @@ import {
     dirname, normalize, resolve
 } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as ts from 'typescript/unstable/ast';
-import { API } from 'typescript/unstable/sync';
+import * as ts from 'typescript/ast';
+import { API } from 'typescript/sync';
 
 const declarationFile = fileURLToPath(new URL('../../lib/index.d.ts', import.meta.url));
 const placeholder = '<!--@type-declarations-->';
@@ -72,7 +72,7 @@ const loadDeclarationSections = (fileName) => {
         cwd: dirname(fileName)
     });
     try {
-        const snapshot = api.updateSnapshot({
+        const snapshot = api.createSnapshot({
             openFiles: [fileName]
         });
         try {
