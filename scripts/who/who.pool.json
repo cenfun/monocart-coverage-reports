@@ -1,49 +1,53 @@
 {
-    "updatedAt": "2026-12-16T07:26:18.057Z",
+    "updatedAt": "2026-12-27T04:00:56.040Z",
     "repositories": [
         {
             "repo": "n8n-io/n8n",
-            "stars": 214287
+            "stars": 215686
         },
         {
             "repo": "Significant-Gravitas/AutoGPT",
-            "stars": 188536
+            "stars": 188747
         },
         {
             "repo": "microsoft/TypeScript",
-            "stars": 112061
+            "stars": 112212
         },
         {
             "repo": "louislam/uptime-kuma",
-            "stars": 95618
+            "stars": 95959
         },
         {
             "repo": "mermaid-js/mermaid",
-            "stars": 91486
+            "stars": 91652
         },
         {
             "repo": "grafana/grafana",
-            "stars": 78566
+            "stars": 78600
         },
         {
             "repo": "Kong/insomnia",
-            "stars": 40227
+            "stars": 40233
         },
         {
             "repo": "jhipster/generator-jhipster",
-            "stars": 22472
+            "stars": 22475
         },
         {
             "repo": "maplibre/maplibre-gl-js",
-            "stars": 12332
+            "stars": 12421
+        },
+        {
+            "repo": "vega/vega",
+            "stars": 12086
         },
         {
             "repo": "OpenCTI-Platform/opencti",
-            "stars": 10636
+            "stars": 10692
         },
         {
             "repo": "jely2002/youtube-dl-gui",
-            "stars": 9874
+            "stars": 9959
         },
         {
             "repo": "phoenixframework/phoenix_live_view",
@@ -51,11 +55,11 @@
         },
         {
             "repo": "agent-of-empires/agent-of-empires",
-            "stars": 5502
+            "stars": 5515
         },
         {
             "repo": "wikimedia/mediawiki",
-            "stars": 5261
+            "stars": 5273
         },
         {
             "repo": "bitpay/bitcore",
@@ -63,11 +67,11 @@
         },
         {
             "repo": "json-editor/json-editor",
-            "stars": 4905
+            "stars": 4900
         },
         {
             "repo": "microsoft/fluentui-blazor",
-            "stars": 4870
+            "stars": 4872
         },
         {
             "repo": "codeceptjs/CodeceptJS",
@@ -75,19 +79,23 @@
         },
         {
             "repo": "pipeshub-ai/pipeshub-ai",
-            "stars": 4209
+            "stars": 4227
+        },
+        {
+            "repo": "divkit/divkit",
+            "stars": 2735
         },
         {
             "repo": "rustrak/rustrak",
-            "stars": 2201
+            "stars": 2239
         },
         {
             "repo": "Zoo-Code-Org/Zoo-Code",
-            "stars": 2192
+            "stars": 2217
         },
         {
             "repo": "Comfy-Org/ComfyUI_frontend",
-            "stars": 2160
+            "stars": 2177
         },
         {
             "repo": "bcoe/c8",
@@ -95,31 +103,31 @@
         },
         {
             "repo": "OpenAEV-Platform/openaev",
-            "stars": 1892
+            "stars": 1910
         },
         {
             "repo": "woutdp/live_svelte",
-            "stars": 1658
+            "stars": 1660
         },
         {
             "repo": "thkruz/keeptrack.space",
-            "stars": 1648
+            "stars": 1653
         },
         {
             "repo": "guardian/grid",
-            "stars": 1460
-        },
-        {
-            "repo": "mantoni/eslint_d.js",
-            "stars": 1226
+            "stars": 1461
         },
         {
             "repo": "desplega-ai/agent-swarm",
-            "stars": 1222
+            "stars": 1280
+        },
+        {
+            "repo": "mantoni/eslint_d.js",
+            "stars": 1225
         },
         {
             "repo": "wellwelwel/poku",
-            "stars": 1181
+            "stars": 1183
         },
         {
             "repo": "mutoe/vue3-realworld-example-app",

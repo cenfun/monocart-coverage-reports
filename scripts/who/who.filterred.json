@@ -49,6 +49,13 @@
         "avatar": "https://avatars.githubusercontent.com/u/75709127?s=96&v=4"
     },
     {
+        "repo": "vega/vega",
+        "name": "vega",
+        "link": "https://github.com/vega/vega",
+        "evidenceLink": "https://github.com/vega/vega/blob/HEAD/package.json",
+        "avatar": "https://avatars.githubusercontent.com/u/11796929?s=96&v=4"
+    },
+    {
         "repo": "OpenCTI-Platform/opencti",
         "name": "OpenCTI",
         "link": "https://github.com/OpenCTI-Platform/opencti",
@@ -105,6 +112,13 @@
         "avatar": "https://avatars.githubusercontent.com/u/201571456?s=96&v=4"
     },
     {
+        "repo": "divkit/divkit",
+        "name": "divkit",
+        "link": "https://github.com/divkit/divkit",
+        "evidenceLink": "https://github.com/divkit/divkit/blob/HEAD/visual-editor/package.json",
+        "avatar": "https://avatars.githubusercontent.com/u/111018801?s=96&v=4"
+    },
+    {
         "repo": "rustrak/rustrak",
         "name": "rustrak",
         "link": "https://github.com/rustrak/rustrak",
@@ -147,18 +161,18 @@
         "avatar": "https://avatars.githubusercontent.com/u/164318?s=96&v=4"
     },
     {
-        "repo": "mantoni/eslint_d.js",
-        "name": "eslint_d",
-        "link": "https://github.com/mantoni/eslint_d.js",
-        "evidenceLink": "https://github.com/mantoni/eslint_d.js/blob/HEAD/package.json",
-        "avatar": "https://avatars.githubusercontent.com/u/332271?s=96&v=4"
-    },
-    {
         "repo": "desplega-ai/agent-swarm",
         "name": "agent-swarm",
         "link": "https://github.com/desplega-ai/agent-swarm",
         "evidenceLink": "https://github.com/desplega-ai/agent-swarm/blob/HEAD/packages/ui-e2e/package.json",
         "avatar": "https://avatars.githubusercontent.com/u/224128078?s=96&v=4"
+    },
+    {
+        "repo": "mantoni/eslint_d.js",
+        "name": "eslint_d",
+        "link": "https://github.com/mantoni/eslint_d.js",
+        "evidenceLink": "https://github.com/mantoni/eslint_d.js/blob/HEAD/package.json",
+        "avatar": "https://avatars.githubusercontent.com/u/332271?s=96&v=4"
     },
     {
         "repo": "wellwelwel/poku",
