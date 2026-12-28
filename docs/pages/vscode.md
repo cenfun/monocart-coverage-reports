@@ -6,8 +6,15 @@ Open a source file in VS Code to see its native V8 coverage right alongside the 
 
 ## Install the extension {#install}
 
-1. In VS Code, open the **Extensions** view.
-2. Search for **Monocart Coverage** to find [Monocart Coverage in the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Cenfun.monocart-coverage-vscode).
+**Monocart Coverage** is available from two extension marketplaces:
+
+- [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Cenfun.monocart-coverage-vscode) for Visual Studio Code.
+- [Open VSX Registry](https://open-vsx.org/extension/Cenfun/monocart-coverage-vscode) for editors that support Open VSX, such as VSCodium, Kiro, code-server, OpenVSCode Server, and Eclipse Theia IDE.
+
+The installation steps are the same for both registries:
+
+1. Open the **Extensions** view in your editor.
+2. Search for **Monocart Coverage** and select the extension published by **Cenfun**.
 3. Select **Install**.
 
 ## Generate the report {#generate-report}
@@ -35,3 +42,4 @@ If you see no coverage, check that the report’s `sourcePath` for the file matc
 
 - [Monocart Coverage for VSCode repository](https://github.com/cenfun/monocart-coverage-vscode)
 - [Monocart Coverage in the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Cenfun.monocart-coverage-vscode)
+- [Monocart Coverage on the Open VSX Registry](https://open-vsx.org/extension/Cenfun/monocart-coverage-vscode)

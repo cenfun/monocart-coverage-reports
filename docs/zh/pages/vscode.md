@@ -6,8 +6,15 @@
 
 ## 安装扩展 {#install}
 
-1. 在 VS Code 中打开**扩展**视图。
-2. 搜索 **Monocart Coverage**，找到 [Visual Studio Marketplace 上的 Monocart Coverage](https://marketplace.visualstudio.com/items?itemName=Cenfun.monocart-coverage-vscode)。
+**Monocart Coverage** 已发布到以下两个扩展市场：
+
+- [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Cenfun.monocart-coverage-vscode)：适用于 Visual Studio Code。
+- [Open VSX Registry](https://open-vsx.org/extension/Cenfun/monocart-coverage-vscode)：适用于 VSCodium、Kiro、code-server、OpenVSCode Server、Eclipse Theia IDE 等支持 Open VSX 的编辑器。
+
+两个扩展市场的安装步骤相同：
+
+1. 在编辑器中打开**扩展**视图。
+2. 搜索 **Monocart Coverage**，选择由 **Cenfun** 发布的扩展。
 3. 点击**安装**。
 
 ## 生成报告 {#generate-report}
@@ -35,3 +42,4 @@ npx mcr test "./test/**/*.test.js" -r v8-json -o ./coverage-reports/vscode
 
 - [Monocart Coverage for VSCode 的 GitHub 仓库](https://github.com/cenfun/monocart-coverage-vscode)
 - [Visual Studio Marketplace 上的 Monocart Coverage](https://marketplace.visualstudio.com/items?itemName=Cenfun.monocart-coverage-vscode)
+- [Open VSX Registry 上的 Monocart Coverage](https://open-vsx.org/extension/Cenfun/monocart-coverage-vscode)
