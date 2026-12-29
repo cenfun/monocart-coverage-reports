@@ -1,7 +1,23 @@
 {
     "name": "monocart-coverage-reports",
     "version": "3.3.3",
-    "description": "A code coverage tool to generate native V8 reports or Istanbul reports.",
+    "description": "Code coverage for JavaScript, TypeScript and CSS in Node.js and browsers. Run node:test with mcr test and generate interactive V8 HTML or Istanbul reports.",
+    "keywords": [
+        "code-coverage",
+        "node-test-runner",
+        "node-test-coverage",
+        "node:test",
+        "mcr",
+        "v8-coverage",
+        "istanbul",
+        "lcov",
+        "codecov",
+        "javascript",
+        "typescript",
+        "css-coverage",
+        "playwright",
+        "puppeteer"
+    ],
     "type": "module",
     "main": "./lib/index.js",
     "bin": {

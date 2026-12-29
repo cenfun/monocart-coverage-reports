@@ -1,6 +1,11 @@
+---
+title: Node.js test runner coverage with mcr test
+description: Generate interactive HTML coverage reports for JavaScript and TypeScript with the Node.js test runner. Publish a GitHub Actions summary or export LCOV for CI.
+---
+
 # Run tests with mcr test {#run-tests-with-mcr-test}
 
-**New in MCR 3.x:** Run tests with the built-in [Node.js test runner](https://nodejs.org/docs/latest/api/test.html) and automatically generate coverage reports with one command.
+Use `mcr test` to generate an interactive HTML coverage report for your existing `node:test` tests. MCR uses the built-in [Node.js test runner](https://nodejs.org/docs/latest/api/test.html) (`node --test`). MCR 3.x requires Node.js 22.18.0 or later.
 
 ## Quick start {#quick-start}
 
@@ -13,7 +18,19 @@ npx mcr test "./test/**/*.test.js" -r v8,console-summary -o ./coverage-reports
 
 This runs the matching tests, prints a coverage summary in the terminal, and writes the V8 HTML report to `./coverage-reports/index.html`. Quote glob patterns so Node.js, rather than your shell, handles matching.
 
-To review coverage alongside your source code instead, generate `v8-json` with `mcr test` and follow [Inline V8 coverage in VS Code](/pages/vscode).
+For [native TypeScript tests](/pages/typescript#run-ts-tests), use `npx mcr test "./test/**/*.test.ts"`.
+
+To review coverage alongside your source code, generate `v8-json` with `mcr test` and follow [Inline V8 coverage in VS Code](/pages/vscode).
+
+## Coverage in CI {#coverage-in-ci}
+
+Generate the HTML report, a Markdown summary and LCOV in one test run:
+
+```sh
+npx mcr test "./test/**/*.test.js" -r v8,markdown-summary --lcov
+```
+
+Append `coverage-reports/coverage-summary.md` to the [GitHub Actions job summary](/pages/coverage-services#job-summary) or send `coverage-reports/lcov.info` to a [coverage service](/pages/coverage-services). For [Codecov](/pages/coverage-services#codecov), add `codecov` to the `-r` list to generate `codecov.json`.
 
 ## Command-line usage {#command-line-usage}
 

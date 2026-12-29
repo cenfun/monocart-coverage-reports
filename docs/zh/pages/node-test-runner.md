@@ -1,6 +1,11 @@
+---
+title: 使用 mcr test 生成 Node.js 原生测试覆盖率报告
+description: 使用 Node.js 内置测试运行器为 JavaScript 和 TypeScript 测试生成交互式 HTML 覆盖率报告，在 GitHub Actions 中展示覆盖率摘要，或导出 LCOV 供 CI 使用。
+---
+
 # 使用 mcr test 运行测试 {#run-tests-with-mcr-test}
 
-**MCR 3.x 重要更新：** 使用内置的 [Node.js 测试 runner](https://nodejs.org/docs/latest/api/test.html)，一条命令即可运行测试并自动生成覆盖率报告。
+使用 `mcr test` 即可为现有的 `node:test` 测试生成交互式 HTML 覆盖率报告。MCR 使用 [Node.js 内置测试运行器](https://nodejs.org/docs/latest/api/test.html)（`node --test`）执行测试。MCR 3.x 要求 Node.js 22.18.0 或更高版本。
 
 ## 快速开始 {#quick-start}
 
@@ -13,7 +18,19 @@ npx mcr test "./test/**/*.test.js" -r v8,console-summary -o ./coverage-reports
 
 此命令会运行匹配的测试，在终端打印覆盖率摘要，并将 V8 HTML 报告写入 `./coverage-reports/index.html`。请为 glob 加引号，让 Node.js 而不是 shell 处理匹配。
 
+对于 [Node.js 原生支持的 TypeScript 测试](/zh/pages/typescript#run-ts-tests)，可运行 `npx mcr test "./test/**/*.test.ts"`。
+
 如果想直接在源码中查看覆盖率，可用 `mcr test` 生成 `v8-json`，参见 [VS Code：在源码中查看 V8 覆盖率](/zh/pages/vscode)。
+
+## CI 覆盖率报告 {#coverage-in-ci}
+
+只需运行一次测试，即可同时生成 HTML 报告、Markdown 摘要和 LCOV 文件：
+
+```sh
+npx mcr test "./test/**/*.test.js" -r v8,markdown-summary --lcov
+```
+
+将 `coverage-reports/coverage-summary.md` 追加到 [GitHub Actions 作业摘要](/zh/pages/coverage-services#job-summary)，或将 `coverage-reports/lcov.info` 上传到[覆盖率服务](/zh/pages/coverage-services)。如果使用 [Codecov](/zh/pages/coverage-services#codecov)，可在 `-r` 列表中加入 `codecov` 来生成 `codecov.json`。
 
 ## 命令行用法 {#command-line-usage}
 

@@ -16,15 +16,19 @@
 
 [Get started](https://cenfun.github.io/monocart-coverage-reports/pages/get-started.html) · [AI Agent Skill](https://cenfun.github.io/monocart-coverage-reports/pages/ai-agent-skill.html) · [Live demo](https://cenfun.github.io/monocart-coverage-reports/#live-demo) · [Examples](https://cenfun.github.io/monocart-coverage-reports/pages/examples.html) · [中文文档](https://cenfun.github.io/monocart-coverage-reports/zh/)
 
-## Try it with Node.js
+## HTML coverage for the Node.js test runner
 
-Run this from your project root and adjust the test file pattern as needed:
+Already using `node --test`? Run your existing `node:test` tests with coverage from the project root. Adjust the file pattern to match your tests:
 
 ```sh
 npx --package=monocart-coverage-reports mcr test "./test/**/*.test.js"
 ```
 
-MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a compatible MCR 2.x release. [`mcr test`](https://cenfun.github.io/monocart-coverage-reports/pages/node-test-runner.html#quick-start) uses the built-in Node.js test runner. For projects that already use another runner, see the [framework integrations](https://cenfun.github.io/monocart-coverage-reports/pages/integrate-with-your-framework.html).
+Open `coverage-reports/index.html` to explore the interactive V8 report. For [native TypeScript tests](https://cenfun.github.io/monocart-coverage-reports/pages/typescript.html#run-ts-tests), use `"./test/**/*.test.ts"` instead.
+
+[Configure `mcr test`](https://cenfun.github.io/monocart-coverage-reports/pages/node-test-runner.html#quick-start) · [Publish coverage in GitHub Actions](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-services.html#job-summary) · [Use another test runner](https://cenfun.github.io/monocart-coverage-reports/pages/integrate-with-your-framework.html)
+
+MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a compatible MCR 2.x release.
 
 ## From collection to CI
 
