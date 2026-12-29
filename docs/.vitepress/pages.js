@@ -203,18 +203,18 @@ export const pages = [
         'migration-to-3',
         'Migrating to 3.x',
         '迁移到 3.x',
-        'migrations'
+        'support'
     ],
     [
         'contributing',
         'Contributing',
         '贡献指南',
-        'community'
+        'support'
     ],
     [
         'thanks',
         'Thanks',
         '致谢',
-        'community'
+        'support'
     ]
 ];

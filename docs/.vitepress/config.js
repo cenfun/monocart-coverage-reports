@@ -28,8 +28,7 @@ const groups = [
     ]],
     ['integrations', 'Integrations', '集成'],
     ['troubleshooting', 'Troubleshooting', '排障'],
-    ['migrations', 'Migrations', '迁移升级'],
-    ['community', 'Community', '社区']
+    ['support', 'Support', '支持']
 ];
 
 const theme = (zh) => {
