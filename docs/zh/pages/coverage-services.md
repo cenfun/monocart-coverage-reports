@@ -1,3 +1,8 @@
+---
+title: 在 GitHub Actions、Codecov 和 Coveralls 中展示代码覆盖率
+description: 在 GitHub Actions 中运行 Node.js 测试，发布覆盖率摘要并保存 HTML 报告。为 Codecov、Coveralls、Codacy 和 SonarQube Cloud 导出覆盖率数据。
+---
+
 # 覆盖率服务 {#coverage-services}
 
 <span id="覆盖率服务"></span>
@@ -10,20 +15,11 @@
 
 使用 [`markdown-summary`](/zh/pages/reports#markdown-summary) 生成总体覆盖率，使用 [`markdown-details`](/zh/pages/reports#markdown-details) 生成逐文件覆盖率。将生成的文件追加到 `$GITHUB_STEP_SUMMARY`，即可在工作流运行的 **Summary（摘要）** 页面查看表格，无需 PR 写权限。
 
-如果 Node.js 项目使用 [`mcr test`](/zh/pages/node-test-runner#quick-start)，请在安装依赖（包括 MCR）后添加以下步骤：
+如果 npm 项目使用 [`mcr test`](/zh/pages/node-test-runner#quick-start)，请运行 `npm i -D monocart-coverage-reports` 并提交 `package.json` 和 `package-lock.json`。将以下工作流保存为 `.github/workflows/coverage.yml`，按项目实际情况调整测试文件的匹配模式。
 
-```yaml
-- name: Run tests and generate coverage
-  run: npx mcr test "./test/**/*.test.js" -r markdown-summary,markdown-details -o ./coverage-reports
+<!--@include: @/.vitepress/snippets/node-test-workflow.md-->
 
-- name: Add coverage to the job summary
-  run: |
-    {
-      cat ./coverage-reports/coverage-summary.md
-      printf '\n\n'
-      cat ./coverage-reports/coverage-details.md
-    } >> "$GITHUB_STEP_SUMMARY"
-```
+在工作流运行页面下载 `coverage-report` 产物，解压后打开 `index.html`。即使测试失败，工作流仍会尝试发布报告，并保留测试失败状态。报告可能包含源码和内部路径，启用上传前请确认哪些人有权下载产物。
 
 如果使用其他测试运行器，在现有覆盖率步骤中生成同样的报告，再用相同方式追加到作业摘要。
 

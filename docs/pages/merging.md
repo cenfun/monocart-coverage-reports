@@ -1,3 +1,8 @@
+---
+title: Merge code coverage across test runs and CI jobs
+description: Combine coverage from multiple test runs into one report. Learn when MCR merges results automatically and how to merge raw reports from separate CI jobs.
+---
+
 # Merging reports {#merging-reports}
 
 ## When to merge reports {#use-cases}

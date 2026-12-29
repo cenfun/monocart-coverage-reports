@@ -1,3 +1,8 @@
+---
+title: Node.js code coverage CLI commands and options
+description: Use the mcr CLI to run Node.js tests, collect coverage from a command or merge reports. Find examples for test targets, output formats and configuration files.
+---
+
 # Command line {#command-line}
 
 > The CLI will run the program as a [child process](https://nodejs.org/docs/latest/api/child_process.html) with `NODE_V8_COVERAGE=dir` until it exits gracefully, and generate the coverage report with the coverage data from the `dir`.

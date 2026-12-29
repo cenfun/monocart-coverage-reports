@@ -22,6 +22,14 @@ For [native TypeScript tests](/pages/typescript#run-ts-tests), use `npx mcr test
 
 To review coverage alongside your source code, generate `v8-json` with `mcr test` and follow [Inline V8 coverage in VS Code](/pages/vscode).
 
+## Minimal JavaScript example {#minimal-example}
+
+Starting from an empty directory? Create the two files below, then run the command from that directory. The `.mjs` extension lets Node.js load ES modules without a `package.json`.
+
+<!--@include: @/.vitepress/snippets/node-test-example.md-->
+
+Open `coverage-reports/index.html` and select `src/math.mjs`. The test passes, but `return -value;` is uncovered. Add `assert.equal(abs(-10), 10);` inside the test and rerun the command to see that branch covered.
+
 ## Coverage in CI {#coverage-in-ci}
 
 Generate the HTML report, a Markdown summary and LCOV in one test run:

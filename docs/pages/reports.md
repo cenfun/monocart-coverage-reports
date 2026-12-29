@@ -1,4 +1,6 @@
 ---
+title: V8 and Istanbul coverage reports in HTML, LCOV and Markdown
+description: Choose report formats for local development and CI. Explore interactive V8 HTML reports, export LCOV and generate Markdown coverage summaries.
 outline: [2, 4]
 ---
 

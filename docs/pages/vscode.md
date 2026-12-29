@@ -1,3 +1,8 @@
+---
+title: View V8 code coverage in VS Code
+description: Generate a v8-json report with MCR and open it in VS Code to see which parts of your source code ran during tests.
+---
+
 # Inline V8 coverage in VS Code {#vscode}
 
 Open a source file in VS Code to see its native V8 coverage right alongside the code. **Monocart Coverage for VSCode** marks line coverage in the gutter and highlights uncovered code ranges in the editor. Check the file’s byte coverage in the status bar without switching to an HTML report.

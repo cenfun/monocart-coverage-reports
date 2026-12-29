@@ -1,3 +1,8 @@
+---
+title: 在 VS Code 中查看 V8 代码覆盖率
+description: 使用 MCR 生成 v8-json 报告，在 VS Code 中直接查看测试执行了哪些源码，以及哪些代码仍未覆盖。
+---
+
 # VS Code：在源码中查看 V8 覆盖率 {#vscode}
 
 在 VS Code 中打开源码文件，就能直接在代码旁查看原生 V8 覆盖率。**Monocart Coverage for VSCode** 会在行号旁标记每行的覆盖状态，并在源码中高亮未覆盖的代码片段。当前文件的字节覆盖率也会显示在状态栏，无需切换到 HTML 报告。

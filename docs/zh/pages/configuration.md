@@ -1,3 +1,8 @@
+---
+title: 使用 mcr.config.js 配置代码覆盖率
+description: 创建可在 MCR 命令行和 JavaScript API 中复用的覆盖率配置，了解支持的模块格式、配置文件加载方式和优先级。
+---
+
 # 配置文件 {#configuration-files}
 
 ## 最小配置 {#minimal-config}

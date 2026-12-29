@@ -1,4 +1,6 @@
 ---
+title: TypeScript code coverage with Node.js and tsx
+description: Run TypeScript tests with mcr test and view coverage on the original source. Learn which syntax Node.js can strip and when to use a loader such as tsx.
 outline: [2, 4]
 ---
 

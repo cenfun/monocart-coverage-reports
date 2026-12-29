@@ -1,3 +1,8 @@
+---
+title: Configure code coverage with mcr.config.js
+description: Create a reusable coverage configuration for the MCR CLI and JavaScript API. Learn which module formats work and how MCR chooses a configuration file.
+---
+
 # Configuration files {#configuration-files}
 
 ## Minimal config {#minimal-config}

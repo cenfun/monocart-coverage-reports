@@ -22,6 +22,14 @@ npx mcr test "./test/**/*.test.js" -r v8,console-summary -o ./coverage-reports
 
 如果想直接在源码中查看覆盖率，可用 `mcr test` 生成 `v8-json`，参见 [VS Code：在源码中查看 V8 覆盖率](/zh/pages/vscode)。
 
+## 最小 JavaScript 示例 {#minimal-example}
+
+在空目录中创建以下两个文件，然后在该目录运行命令。使用 `.mjs` 扩展名后，Node.js 无需 `package.json` 即可加载 ES 模块。
+
+<!--@include: @/.vitepress/snippets/node-test-example.md-->
+
+打开 `coverage-reports/index.html`，选择 `src/math.mjs`。虽然测试通过了，但 `return -value;` 仍未执行。在测试中加入 `assert.equal(abs(-10), 10);`，重新运行命令，即可看到该分支已被覆盖。
+
 ## CI 覆盖率报告 {#coverage-in-ci}
 
 只需运行一次测试，即可同时生成 HTML 报告、Markdown 摘要和 LCOV 文件：

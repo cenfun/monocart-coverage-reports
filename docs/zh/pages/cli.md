@@ -1,3 +1,8 @@
+---
+title: Node.js 代码覆盖率命令行工具 mcr：命令与参数
+description: 使用 mcr 命令行运行 Node.js 测试、采集命令执行过程中的覆盖率或合并报告。通过示例了解如何指定测试文件、输出格式和配置文件。
+---
+
 # 命令行 {#command-line}
 
 > 使用`mcr`命令行将使用`NODE_V8_COVERAGE=dir`来启动一个[子进程](https://nodejs.org/docs/latest/api/child_process.html)运行程序，直到正常退出，然后自动从`dir`目录来读取覆盖率数据，并生成覆盖率报告

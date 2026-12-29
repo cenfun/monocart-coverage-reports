@@ -1,3 +1,8 @@
+---
+title: Get started with JavaScript and TypeScript code coverage
+description: Install Monocart Coverage Reports and generate your first HTML report. Run Node.js tests with mcr test or collect coverage through the JavaScript API.
+---
+
 # Get started {#get-started}
 
 Monocart Coverage Reports (MCR) turns JavaScript, TypeScript and CSS coverage data into HTML and other reports.

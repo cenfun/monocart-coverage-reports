@@ -1,3 +1,8 @@
+---
+title: JavaScript 和 TypeScript 代码覆盖率入门
+description: 安装 Monocart Coverage Reports，使用 mcr test 运行 Node.js 测试，或通过 JavaScript API 采集覆盖率，生成第一份 HTML 报告。
+---
+
 # 开始使用 {#get-started}
 
 Monocart Coverage Reports（MCR）将 JavaScript、TypeScript 和 CSS 覆盖率数据生成 HTML 等格式的报告。

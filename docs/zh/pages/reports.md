@@ -1,4 +1,6 @@
 ---
+title: V8 和 Istanbul 覆盖率报告格式：HTML、LCOV 和 Markdown
+description: 为本地开发和 CI 选择覆盖率报告格式。查看交互式 V8 HTML 报告，导出 LCOV 文件，生成 Markdown 覆盖率摘要。
 outline: [2, 4]
 ---
 

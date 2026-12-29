@@ -1,4 +1,6 @@
 ---
+title: 使用 Node.js 和 tsx 生成 TypeScript 覆盖率报告
+description: 使用 mcr test 运行 TypeScript 测试，在原始源码中查看覆盖率。了解 Node.js 能直接移除哪些类型语法，以及何时需要使用 tsx 等加载器。
 outline: [2, 4]
 ---
 
