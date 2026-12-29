@@ -28,4 +28,5 @@ See the reporter setup in [E2E code coverage with Playwright](/pages/playwright#
 
 ## Further reading {#further-reading}
 
-For detailed setup instructions and examples, see the [best-practices guide](https://github.com/cenfun/monocart-coverage-reports/blob/main/skills/monocart-coverage-reports/references/best-practices.md).
+- [Coverage-driven testing](/pages/coverage-driven-testing): turn an uncovered branch into a boundary test.
+- For detailed setup instructions and examples, see the [best-practices guide](https://github.com/cenfun/monocart-coverage-reports/blob/main/skills/monocart-coverage-reports/references/best-practices.md).

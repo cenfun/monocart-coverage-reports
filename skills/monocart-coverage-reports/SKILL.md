@@ -1,13 +1,13 @@
 ---
 name: monocart-coverage-reports
-description: Use monocart-coverage-reports (MCR) 3.x to add code coverage to node:test / node --test with mcr test, generate HTML or LCOV reports, or find untested branches in JavaScript and TypeScript. Covers native V8 and Istanbul, Playwright/Puppeteer Chromium JS and CSS coverage, CLI configuration, sourcemaps, filters, untested files, merging CI shards, GitHub Actions summaries, Codecov and thresholds. Also applies to Chinese requests about MCR 最佳实践、代码覆盖率、覆盖率报告、补测未覆盖分支、覆盖率合并、过滤和源码映射.
+description: Coverage-driven testing with monocart-coverage-reports (MCR) 3.x. Find untested JavaScript and TypeScript branches, write tests for observable behavior, and verify coverage improvements. Use mcr test for node:test / node --test and generate HTML or LCOV reports. Covers native V8 and Istanbul, Playwright/Puppeteer Chromium JS and CSS coverage, CLI configuration, sourcemaps, filters, untested files, merging CI shards, GitHub Actions summaries, Codecov and thresholds. Also applies to Chinese requests about MCR 最佳实践、覆盖率驱动测试、代码覆盖率、覆盖率报告、补测未覆盖分支、覆盖率合并、过滤和源码映射.
 ---
 
-# Coverage with Monocart Coverage Reports 3.x
+# Coverage-driven testing with Monocart Coverage Reports 3.x
 
-**See unit & E2E code coverage down to the byte**
+Use coverage to choose what to test next. When asked to improve tests, run the existing suite, inspect an uncovered branch against the intended behavior, and add a focused test that asserts an observable outcome. Rerun the same command with the same coverage scope. Report the test result and coverage change separately: executing a branch does not prove it behaves correctly.
 
-Collect native coverage for JavaScript, TypeScript, and CSS without instrumentation or switching test frameworks. Share results in 15+ report formats.
+See the [coverage-driven testing guide](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-driven-testing.html) for a worked example with before and after reports.
 
 ## Scope and environment — check first
 

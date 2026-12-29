@@ -31,7 +31,8 @@ const test = async (type) => {
             'test-node-vm',
             'test-node-koa',
             'test-node-ts',
-            'test-mcr-test-ts'
+            'test-mcr-test-ts',
+            'test-coverage-driven'
         ],
 
         '--browser': [

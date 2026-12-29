@@ -42,6 +42,7 @@ Prefer to inspect coverage alongside your own source code? See [Inline V8 covera
 | <a :href="withBase('/reports/node-vm/index.html')" target="_blank" rel="noopener noreferrer">VM</a> | Coverage for code executed in Node.js VM contexts. |
 | <a :href="withBase('/reports/node-koa/index.html')" target="_blank" rel="noopener noreferrer">Koa</a> | Server-side coverage for a Koa application. |
 | <a :href="withBase('/reports/node-ts/index.html')" target="_blank" rel="noopener noreferrer">Native TypeScript</a> | `npm run test-node-ts`: execute TS with Node and display original TS; see [TypeScript support](/pages/typescript#repository-examples). |
+| <a :href="withBase('/reports/coverage-driven-testing-before/index.html')" target="_blank" rel="noopener noreferrer">Before</a> / <a :href="withBase('/reports/coverage-driven-testing-after/index.html')" target="_blank" rel="noopener noreferrer">After</a> | `npm run test-coverage-driven`: compare branch coverage in [Coverage-driven testing](/pages/coverage-driven-testing). |
 | <a :href="withBase('/reports/mcr-test-ts/index.html')" target="_blank" rel="noopener noreferrer">TypeScript tests</a> | `npm run test-mcr-test-ts`: run native TS tests with `mcr test`. |
 
 ## Bundlers and source maps {#bundlers-and-source-maps}

@@ -53,6 +53,7 @@
         "test-node-fgc": "node ./test/test-node-fgc.js",
         "test-node-ts": "node ./lib/cli.js -c test/mcr.config.node-ts.ts node ./test/node-ts/run.ts",
         "test-mcr-test-ts": "node ./lib/cli.js -c test/mcr.config.mcr-test-ts.ts test \"./test/node-ts/*.test.ts\"",
+        "test-coverage-driven": "node ./test/coverage-driven-testing/run.js",
         "test-node": "node ./test/test.js --node",
         "test-istanbul": "node ./test/test-istanbul.js",
         "test-v8": "node ./test/test-v8.js",

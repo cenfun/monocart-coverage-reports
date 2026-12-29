@@ -30,6 +30,8 @@ npx mcr test "./test/**/*.test.js" -r v8,console-summary -o ./coverage-reports
 
 打开 `coverage-reports/index.html`，选择 `src/math.mjs`。虽然测试通过了，但 `return -value;` 仍未执行。在测试中加入 `assert.equal(abs(-10), 10);`，重新运行命令，即可看到该分支已被覆盖。
 
+接下来，试试[覆盖率驱动测试](/zh/pages/coverage-driven-testing)，了解如何选择边界用例并对照补测前后的交互式报告。
+
 ## CI 覆盖率报告 {#coverage-in-ci}
 
 只需运行一次测试，即可同时生成 HTML 报告、Markdown 摘要和 LCOV 文件：

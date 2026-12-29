@@ -20,6 +20,12 @@ export const pages = [
         'start'
     ],
     [
+        'coverage-driven-testing',
+        'Coverage-driven testing',
+        '覆盖率驱动测试',
+        'start'
+    ],
+    [
         'best-practices',
         'Best practices',
         '最佳实践',

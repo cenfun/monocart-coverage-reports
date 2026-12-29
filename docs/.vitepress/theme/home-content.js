@@ -10,7 +10,7 @@ const en = {
         npmGraph: 'npm dependency graph',
         downloads: 'Monthly npm downloads for Monocart Coverage Reports'
     },
-    skill: 'Let your coding agent set up coverage, troubleshoot collection, and explain the results.',
+    skill: 'Coverage-driven testing: find untested branches, add focused tests, and verify the results with your agent.',
     workflow: 'Try MCR',
     workflowNote: 'Choose an example or copy a prompt for your AI agent. MCR 3.x requires Node.js 22.18.0 or later; on older versions, use a compatible MCR 2.x release.',
     nodeGuide: 'Run tests with mcr test',
@@ -72,7 +72,7 @@ const zh = {
         npmGraph: 'npm 依赖关系图',
         downloads: 'Monocart Coverage Reports 的 npm 月下载量'
     },
-    skill: '让编程 Agent 帮你接入覆盖率、排查采集问题并解读报告。',
+    skill: '覆盖率驱动测试：让编程助手定位未覆盖的分支、补充针对性测试并验证结果。',
     workflow: '试用 MCR',
     workflowNote: '选择一个示例，或复制提示词交给 AI Agent。MCR 3.x 要求 Node.js 22.18.0 或更高版本；旧版 Node.js 请使用兼容的 MCR 2.x。',
     nodeGuide: '使用 mcr test 运行测试',

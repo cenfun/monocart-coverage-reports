@@ -46,6 +46,7 @@ import { withBase } from 'vitepress';
 | <a :href="withBase('/reports/node-vm/index.html')" target="_blank" rel="noopener noreferrer">VM</a> | Node.js VM 上下文中执行代码的覆盖率。 |
 | <a :href="withBase('/reports/node-koa/index.html')" target="_blank" rel="noopener noreferrer">Koa</a> | Koa 应用的服务端覆盖率。 |
 | <a :href="withBase('/reports/node-ts/index.html')" target="_blank" rel="noopener noreferrer">原生 TypeScript</a> | `npm run test-node-ts`：使用 Node 执行 TS，报告展示原始 TS；参见 [TypeScript 支持](/zh/pages/typescript#repository-examples)。 |
+| <a :href="withBase('/reports/coverage-driven-testing-before/index.html')" target="_blank" rel="noopener noreferrer">补测前</a> / <a :href="withBase('/reports/coverage-driven-testing-after/index.html')" target="_blank" rel="noopener noreferrer">补测后</a> | `npm run test-coverage-driven`：对比[覆盖率驱动测试](/zh/pages/coverage-driven-testing)示例中的分支覆盖率。 |
 | <a :href="withBase('/reports/mcr-test-ts/index.html')" target="_blank" rel="noopener noreferrer">TypeScript 测试</a> | `npm run test-mcr-test-ts`：使用 `mcr test` 运行原生 TS 测试。 |
 
 <span id="打包工具与源码映射"></span>

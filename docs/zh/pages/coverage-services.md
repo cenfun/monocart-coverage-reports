@@ -7,21 +7,23 @@ description: 在 GitHub Actions 中运行 Node.js 测试，发布覆盖率摘要
 
 <span id="覆盖率服务"></span>
 
-可以在 GitHub Actions 中展示覆盖率，也可以生成覆盖率服务支持的格式后上传。下面的步骤假设 `outputDir` 为 `./coverage-reports`；`lcov: true` 会额外输出 `lcov.info`。如果测试分片各自生成报告，请先决定是[在 MCR 中合并](/zh/pages/merging#manual-merging)，还是[交给覆盖率服务合并](/zh/pages/merging#coverage-services)。
+可以在 GitHub Actions 中展示覆盖率，也可以生成覆盖率服务支持的格式后上传。下方第三方服务的上传示例使用 `./coverage-reports` 作为输出目录；`lcov: true` 会额外输出 `lcov.info`。如果测试分片各自生成报告，请先决定是[在 MCR 中合并](/zh/pages/merging#manual-merging)，还是[交给覆盖率服务合并](/zh/pages/merging#coverage-services)。
 
 ## GitHub Actions {#github-actions}
 
 ### 作业摘要 {#job-summary}
 
-使用 [`markdown-summary`](/zh/pages/reports#markdown-summary) 生成总体覆盖率，使用 [`markdown-details`](/zh/pages/reports#markdown-details) 生成逐文件覆盖率。将生成的文件追加到 `$GITHUB_STEP_SUMMARY`，即可在工作流运行的 **Summary（摘要）** 页面查看表格，无需 PR 写权限。
+只将 [`markdown-summary`](/zh/pages/reports#markdown-summary) 生成的总体覆盖率追加到 `$GITHUB_STEP_SUMMARY`，无需 PR 写权限。GitHub 限制每个步骤的摘要大小为 1 MiB，因此工作流将 [`markdown-details`](/zh/pages/reports#markdown-details) 生成的逐文件详情保留在可下载的产物中。
 
 如果 npm 项目使用 [`mcr test`](/zh/pages/node-test-runner#quick-start)，请运行 `npm i -D monocart-coverage-reports` 并提交 `package.json` 和 `package-lock.json`。将以下工作流保存为 `.github/workflows/coverage.yml`，按项目实际情况调整测试文件的匹配模式。
 
 <!--@include: @/.vitepress/snippets/node-test-workflow.md-->
 
-在工作流运行页面下载 `coverage-report` 产物，解压后打开 `index.html`。即使测试失败，工作流仍会尝试发布报告，并保留测试失败状态。报告可能包含源码和内部路径，启用上传前请确认哪些人有权下载产物。
+每次运行都会新建临时目录。即使测试失败，工作流仍会检查独立 HTML 报告和两份 Markdown 文件，确认文件均存在且非空后才上传。测试失败时，作业仍会标记为失败。
 
-如果使用其他测试运行器，在现有覆盖率步骤中生成同样的报告，再用相同方式追加到作业摘要。
+在工作流运行页面下载并解压 `coverage-report`，打开 `index.html` 或查看 `coverage-details.md`。报告可能包含源码和内部路径，启用上传前请确认哪些人有权下载产物。
+
+如果使用其他测试运行器，在现有覆盖率步骤中生成同样的报告，只将 `coverage-summary.md` 追加到作业摘要。
 
 ### PR 评论 {#github-pr-comments}
 

@@ -30,6 +30,8 @@ Starting from an empty directory? Create the two files below, then run the comma
 
 Open `coverage-reports/index.html` and select `src/math.mjs`. The test passes, but `return -value;` is uncovered. Add `assert.equal(abs(-10), 10);` inside the test and rerun the command to see that branch covered.
 
+Next, try [coverage-driven testing](/pages/coverage-driven-testing) to choose a boundary case and compare two interactive reports.
+
 ## Coverage in CI {#coverage-in-ci}
 
 Generate the HTML report, a Markdown summary and LCOV in one test run:

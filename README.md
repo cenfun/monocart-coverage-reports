@@ -9,6 +9,7 @@
 ![build](https://img.shields.io/github/actions/workflow/status/cenfun/monocart-coverage-reports/ci.yml)
 [![npm graph](https://img.shields.io/badge/npm-graph-blue)](https://npmgraph.js.org/?q=monocart-coverage-reports)
 [![downloads](https://devimg.vercel.app/npm/downloads/monocart-coverage-reports?label={total}%20downloads/month)](https://www.npmjs.com/package/monocart-coverage-reports)
+[![MCR agent skill on skills.sh](https://img.shields.io/badge/Agent_Skill-skills.sh-black)](https://skills.sh/cenfun/monocart-coverage-reports/monocart-coverage-reports)
 
 > **See unit & E2E code coverage down to the byte**
 >
@@ -39,7 +40,9 @@ MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a com
 
 ## AI coding agents
 
-Install the [MCR skill](https://cenfun.github.io/monocart-coverage-reports/pages/ai-agent-skill.html#skills-cli) to help your agent collect coverage and identify untested branches. This installs agent instructions, not the MCR runtime.
+**[Coverage-driven testing](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-driven-testing.html)** helps you decide what to test next, with or without an agent. The MCR skill guides your agent to find an uncovered branch, write a test that checks the expected behavior, then rerun the suite to verify the result and compare coverage.
+
+[Install the skill](https://cenfun.github.io/monocart-coverage-reports/pages/ai-agent-skill.html#skills-cli) with the command below. It installs agent instructions, not the MCR runtime.
 
 ```sh
 npx skills add cenfun/monocart-coverage-reports --skill monocart-coverage-reports
@@ -54,6 +57,7 @@ npx skills add cenfun/monocart-coverage-reports --skill monocart-coverage-report
     - [Get started](https://cenfun.github.io/monocart-coverage-reports/pages/get-started.html)
     - [Run tests with mcr test](https://cenfun.github.io/monocart-coverage-reports/pages/node-test-runner.html)
     - [TypeScript support](https://cenfun.github.io/monocart-coverage-reports/pages/typescript.html)
+    - [Coverage-driven testing](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-driven-testing.html)
     - [Best practices](https://cenfun.github.io/monocart-coverage-reports/pages/best-practices.html)
     - [Examples](https://cenfun.github.io/monocart-coverage-reports/pages/examples.html)
     - [AI Agent Skill](https://cenfun.github.io/monocart-coverage-reports/pages/ai-agent-skill.html)
@@ -86,9 +90,8 @@ npx skills add cenfun/monocart-coverage-reports --skill monocart-coverage-report
     - [Common issues](https://cenfun.github.io/monocart-coverage-reports/pages/common-issues.html) · [`mcr test` FAQ](https://cenfun.github.io/monocart-coverage-reports/pages/common-issues.html#node-test-faq)
     - [Sourcemaps and debugging](https://cenfun.github.io/monocart-coverage-reports/pages/sourcemaps.html)
     - [CSS coverage issues](https://cenfun.github.io/monocart-coverage-reports/pages/css-coverage-issues.html)
-- Migrations
+- Support
     - [Migrating to 3.x](https://cenfun.github.io/monocart-coverage-reports/pages/migration-to-3.html)
-- Community
     - [Contributing](https://cenfun.github.io/monocart-coverage-reports/pages/contributing.html)
     - [Thanks](https://cenfun.github.io/monocart-coverage-reports/pages/thanks.html)
 

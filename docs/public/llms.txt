@@ -9,6 +9,7 @@ Use `mcr test` for Node's built-in test runner. For other runners, keep the exis
 - [Installation and API](https://cenfun.github.io/monocart-coverage-reports/pages/get-started.html)
 - [Node.js test runner](https://cenfun.github.io/monocart-coverage-reports/pages/node-test-runner.html): Test targets, argument forwarding and exit status.
 - [TypeScript](https://cenfun.github.io/monocart-coverage-reports/pages/typescript.html): Native type stripping, tsx and source maps.
+- [Coverage-driven testing](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-driven-testing.html): Choose a boundary case, assert behavior and compare reports before and after.
 - [Framework integrations](https://cenfun.github.io/monocart-coverage-reports/pages/integrate-with-your-framework.html)
 - [Playwright](https://cenfun.github.io/monocart-coverage-reports/pages/playwright.html)
 

@@ -19,20 +19,27 @@ jobs:
 
       - name: Run tests and generate coverage
         id: tests
-        run: npx mcr test "./test/**/*.test.js" -r v8,markdown-summary,markdown-details -o ./coverage-reports
-
-      - name: Add coverage to the job summary
-        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
         run: |
-          cat coverage-reports/coverage-summary.md >> "$GITHUB_STEP_SUMMARY"
-          printf '\n\n' >> "$GITHUB_STEP_SUMMARY"
-          cat coverage-reports/coverage-details.md >> "$GITHUB_STEP_SUMMARY"
+          report_dir=$(mktemp -d "$RUNNER_TEMP/mcr.XXXXXXXX")
+          echo "dir=$report_dir" >> "$GITHUB_OUTPUT"
+          npx mcr test "./test/**/*.test.js" -r v8,markdown-summary,markdown-details --inline -o "$report_dir"
 
-      - name: Upload HTML report
-        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+      - name: Verify reports and publish the summary
+        id: reports
+        if: ${{ !cancelled() && steps.tests.outputs.dir != '' }}
+        env:
+          REPORT_DIR: ${{ steps.tests.outputs.dir }}
+        run: |
+          test -s "$REPORT_DIR/index.html"
+          test -s "$REPORT_DIR/coverage-summary.md"
+          test -s "$REPORT_DIR/coverage-details.md"
+          cat "$REPORT_DIR/coverage-summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage reports
+        if: ${{ !cancelled() && steps.reports.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: coverage-report
-          path: coverage-reports/
+          path: ${{ steps.tests.outputs.dir }}/
           if-no-files-found: error
 ```

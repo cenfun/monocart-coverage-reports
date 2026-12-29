@@ -5,21 +5,23 @@ description: Run Node.js tests in GitHub Actions, publish a coverage summary and
 
 # Coverage services {#coverage-services}
 
-Publish coverage in GitHub Actions or generate a report in a format your coverage service accepts. These steps assume `outputDir` is `./coverage-reports`; `lcov: true` also writes `lcov.info`. For sharded tests, decide whether to [merge in MCR](/pages/merging#manual-merging) or [let your service merge the uploads](/pages/merging#coverage-services).
+Publish coverage in GitHub Actions or generate a report in a format your coverage service accepts. The service upload examples use `./coverage-reports`; `lcov: true` also writes `lcov.info`. For sharded tests, decide whether to [merge in MCR](/pages/merging#manual-merging) or [let your service merge the uploads](/pages/merging#coverage-services).
 
 ## GitHub Actions {#github-actions}
 
 ### Job summary {#job-summary}
 
-Add [`markdown-summary`](/pages/reports#markdown-summary) for overall coverage and [`markdown-details`](/pages/reports#markdown-details) for per-file coverage. Append the generated files to `$GITHUB_STEP_SUMMARY` to show the tables on the workflow run's **Summary** page. This does not require write access to pull requests.
+Append only [`markdown-summary`](/pages/reports#markdown-summary) to `$GITHUB_STEP_SUMMARY` to show overall coverage without PR write access. GitHub limits each step summary to 1 MiB, so the workflow keeps per-file [`markdown-details`](/pages/reports#markdown-details) in the downloadable artifact.
 
 For an npm project using [`mcr test`](/pages/node-test-runner#quick-start), install MCR with `npm i -D monocart-coverage-reports` and commit `package.json` and `package-lock.json`. Save this workflow as `.github/workflows/coverage.yml` and adjust the test glob to match your files.
 
 <!--@include: @/.vitepress/snippets/node-test-workflow.md-->
 
-Download the `coverage-report` artifact from the workflow run, extract it and open `index.html`. The workflow attempts to publish reports even when tests fail, without turning a failed test run into a success. Reports can contain source code and internal paths, so check who can download artifacts before enabling uploads.
+Each run uses a fresh temporary directory. Even if tests fail, the workflow checks that the standalone HTML report and both Markdown files exist and are nonempty before uploading them. A failed test run still fails the job.
 
-If you use another test runner, generate the same reports in your existing coverage step, then append them in the same way.
+Download and extract `coverage-report`, then open `index.html` or read `coverage-details.md`. Reports can contain source code and internal paths, so check who can download artifacts before enabling uploads.
+
+If you use another test runner, generate the same reports in your existing coverage step and append only `coverage-summary.md` to the job summary.
 
 ### Pull request comments {#github-pr-comments}
 

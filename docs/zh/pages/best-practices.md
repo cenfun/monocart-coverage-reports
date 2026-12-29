@@ -28,4 +28,5 @@ reporter 已集成 MCR；配置其 coverage 选项，并由 fixture 提交覆盖
 
 ## 延伸阅读 {#further-reading}
 
-详细配置步骤和示例见[最佳实践指南](https://github.com/cenfun/monocart-coverage-reports/blob/main/skills/monocart-coverage-reports/references/best-practices.md)。
+- [覆盖率驱动测试](/zh/pages/coverage-driven-testing)：从未覆盖的分支出发，补充边界测试。
+- 详细配置步骤和示例见[最佳实践指南](https://github.com/cenfun/monocart-coverage-reports/blob/main/skills/monocart-coverage-reports/references/best-practices.md)。
