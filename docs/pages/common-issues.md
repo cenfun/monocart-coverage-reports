@@ -1,4 +1,31 @@
+---
+title: Node.js test coverage FAQ and troubleshooting
+description: Diagnose skipped tests, missing files and unexpected coverage. Generate HTML and LCOV with mcr test, check source maps and troubleshoot CI failures.
+---
+
 # Common issues {#common-issues}
+
+## `mcr test` FAQ {#node-test-faq}
+
+### Why did no tests run? {#no-tests}
+
+Unlike `node --test`, `mcr test` skips the run if you supply neither a target nor a `test` value in the configuration. Try one known file with `npx mcr test ./test/math.test.mjs`, then expand to a quoted glob such as `"./test/**/*.test.mjs"`. Node matches [test targets](/pages/node-test-runner#test-targets) relative to the working directory, not the config file.
+
+### How do I get HTML and LCOV together? {#html-and-lcov}
+
+```sh
+npx mcr test "./test/**/*.test.js" -r v8 --lcov
+```
+
+With the default output directory, open `coverage-reports/index.html` and send `coverage-reports/lcov.info` to your [coverage service](/pages/coverage-services). For [native TypeScript tests](/pages/typescript#run-ts-tests), change the pattern to `"./test/**/*.test.ts"`.
+
+### Why are tests listed but untested modules missing? {#coverage-scope}
+
+The test glob selects **what runs**, not **what counts toward coverage**. V8 sees loaded test files but not modules that were never loaded. Use [`outputFilter`](/pages/filtering#outputfilter) to select the final source paths and [`all`](/pages/untested-files) to include untested source files.
+
+### Why did CI fail despite an HTML report? {#ci-failure}
+
+MCR attempts to write coverage even after a test failure. Check the test output and [exit status](/pages/node-test-runner#reports-and-exit-status), then check any [coverage thresholds](/pages/hooks#coverage-thresholds). A report alone does not mean the tests passed.
 
 ## Unexpected coverage {#unexpected-coverage}
 

@@ -37,6 +37,16 @@ MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a com
 - **Source maps and merging:** Map bundled code back to the original files and combine coverage across test runs, processes, and CI shards.
 - **Filtering and thresholds:** Focus on the source files you maintain and use hooks to fail CI when coverage falls below your thresholds.
 
+## AI coding agents
+
+Install the [MCR skill](https://cenfun.github.io/monocart-coverage-reports/pages/ai-agent-skill.html#skills-cli) to help your agent collect coverage and identify untested branches. This installs agent instructions, not the MCR runtime.
+
+```sh
+npx skills add cenfun/monocart-coverage-reports --skill monocart-coverage-reports
+```
+
+[Documentation index for agents](https://cenfun.github.io/monocart-coverage-reports/llms.txt)
+
 ## Documentation
 
 - [Full documentation](https://cenfun.github.io/monocart-coverage-reports/) / [中文文档](https://cenfun.github.io/monocart-coverage-reports/zh/)
@@ -73,7 +83,7 @@ MCR 3.x requires Node.js 22.18.0 or later. For older Node.js versions, use a com
     - [Inline V8 coverage in VS Code](https://cenfun.github.io/monocart-coverage-reports/pages/vscode.html)
     - [Coverage services](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-services.html)
 - Troubleshooting
-    - [Common issues](https://cenfun.github.io/monocart-coverage-reports/pages/common-issues.html)
+    - [Common issues](https://cenfun.github.io/monocart-coverage-reports/pages/common-issues.html) · [`mcr test` FAQ](https://cenfun.github.io/monocart-coverage-reports/pages/common-issues.html#node-test-faq)
     - [Sourcemaps and debugging](https://cenfun.github.io/monocart-coverage-reports/pages/sourcemaps.html)
     - [CSS coverage issues](https://cenfun.github.io/monocart-coverage-reports/pages/css-coverage-issues.html)
 - Migrations

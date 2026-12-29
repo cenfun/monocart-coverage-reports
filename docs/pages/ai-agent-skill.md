@@ -1,5 +1,6 @@
 ---
-description: Copy MCR rules for Claude Code, GitHub Copilot, Cursor, Codex, Gemini CLI, OpenCode, and Pi Agent. Follow a coverage-driven testing workflow.
+title: Install the MCR skill for AI coding agents
+description: Install the Monocart Coverage Reports skill or copy agent rules. Use node:test coverage to identify untested branches, add tests and verify CI thresholds.
 pageClass: ai-agent-skill-page
 ---
 
@@ -12,6 +13,21 @@ pageClass: ai-agent-skill-page
 The [Monocart Coverage Reports skill](https://github.com/cenfun/monocart-coverage-reports/blob/main/skills/monocart-coverage-reports/SKILL.md) guides agents through coverage collection, CLI configuration, sourcemap troubleshooting, report merging, and CI thresholds. It targets MCR 3.x and loads task-specific references on demand.
 
 ## Installation {#installation}
+
+### Skills CLI {#skills-cli}
+
+From your project root, preview the available skills with the [Skills CLI](https://github.com/vercel-labs/skills). The first command lists skills without installing them. The second installs the MCR skill from GitHub, not the [MCR npm package](/pages/get-started#installation).
+
+```sh
+npx skills add cenfun/monocart-coverage-reports --list
+npx skills add cenfun/monocart-coverage-reports --skill monocart-coverage-reports
+```
+
+Try this prompt in a project that already uses `node:test`:
+
+> Use the monocart-coverage-reports skill to run our existing Node.js tests with coverage. Show me one uncovered branch and propose a test for it. Ask before installing dependencies or changing files.
+
+### Bundled skill {#bundled-skill}
 
 The skill ships in the npm package. Copy the **entire `skills/monocart-coverage-reports/` directory**, including `references/`, into your agent's skills directory, or have the agent read `SKILL.md` directly. Installation does not automatically register the skill. The instructions are in English; you can use any language with your agent.
 

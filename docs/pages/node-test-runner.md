@@ -108,7 +108,7 @@ To inspect or modify structured test results after the test runner exits, config
 - Existing coverage options and CLI hooks are supported. Use coverage filters to exclude test files if needed.
 - **The `test` option has no effect on other CLI commands or API calls**, including `merge` and `generate()`.
 
-See [Command Line](/pages/cli#command-line) for other CLI options.
+See the [`mcr test` FAQ](/pages/common-issues#node-test-faq) for skipped tests, missing files and CI failures, or [Command Line](/pages/cli#command-line) for other CLI options.
 
 ## Modern testing workflow {#modern-testing-workflow}
 

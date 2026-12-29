@@ -1,6 +1,6 @@
 ---
 name: monocart-coverage-reports
-description: Collect, generate, merge, and debug JavaScript, TypeScript, and CSS code coverage with monocart-coverage-reports (MCR) 3.x. Use for Node.js tests and mcr test, native V8 or Istanbul coverage, unit and E2E code coverage, Playwright/Puppeteer Chromium coverage, CLI/configuration, sourcemaps, filters, untested files, CI reports and thresholds, shard merging, and testing best practices. Also applies to Chinese requests about Monocart、MCR 最佳实践、代码覆盖率、覆盖率报告、覆盖率合并、覆盖率过滤和源码映射.
+description: Use monocart-coverage-reports (MCR) 3.x to add code coverage to node:test / node --test with mcr test, generate HTML or LCOV reports, or find untested branches in JavaScript and TypeScript. Covers native V8 and Istanbul, Playwright/Puppeteer Chromium JS and CSS coverage, CLI configuration, sourcemaps, filters, untested files, merging CI shards, GitHub Actions summaries, Codecov and thresholds. Also applies to Chinese requests about MCR 最佳实践、代码覆盖率、覆盖率报告、补测未覆盖分支、覆盖率合并、过滤和源码映射.
 ---
 
 # Coverage with Monocart Coverage Reports 3.x

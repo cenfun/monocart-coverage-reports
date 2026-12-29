@@ -108,7 +108,7 @@ export default {
 - 支持现有覆盖率配置和 CLI hooks，可按需通过过滤器排除测试文件。
 - **`test` 配置在其他 CLI 命令和 API 调用中均不生效**，包括 `merge` 和 `generate()`。
 
-其他 CLI 选项参见[命令行](/zh/pages/cli#command-line)。
+如遇测试未运行、报告缺少文件或 CI 失败，请查看 [`mcr test` 常见问题](/zh/pages/common-issues#node-test-faq)。其他 CLI 选项参见[命令行](/zh/pages/cli#command-line)。
 
 ## 现代测试工作流 {#modern-testing-workflow}
 

@@ -1,4 +1,31 @@
+---
+title: Node.js 测试覆盖率常见问题与排查
+description: 排查测试未运行、报告缺少文件和覆盖率异常等问题。了解如何用 mcr test 同时生成 HTML 和 LCOV、检查源码映射并定位 CI 失败原因。
+---
+
 # 常见问题 {#common-issues}
+
+## `mcr test` 常见问题 {#node-test-faq}
+
+### 为什么没有运行测试？ {#no-tests}
+
+如果命令行未指定测试目标，配置文件中也没有设置 `test`，`mcr test` 会跳过测试，不会像 `node --test` 那样自动查找测试。先用 `npx mcr test ./test/math.test.mjs` 运行一个已知文件，再改用带引号的 glob，例如 `"./test/**/*.test.mjs"`。Node.js 相对于当前工作目录匹配[测试目标](/zh/pages/node-test-runner#test-targets)，而不是配置文件所在目录。
+
+### 如何同时生成 HTML 和 LCOV？ {#html-and-lcov}
+
+```sh
+npx mcr test "./test/**/*.test.js" -r v8 --lcov
+```
+
+使用默认输出目录时，打开 `coverage-reports/index.html` 查看报告，将 `coverage-reports/lcov.info` 上传到[覆盖率服务](/zh/pages/coverage-services)。对于[原生 TypeScript 测试](/zh/pages/typescript#run-ts-tests)，将匹配模式改为 `"./test/**/*.test.ts"`。
+
+### 为什么报告包含测试文件，却缺少未测试的模块？ {#coverage-scope}
+
+测试文件匹配模式决定**运行哪些测试**，并不决定**统计哪些源码**。V8 能看到已加载的测试文件，但看不到从未加载的模块。使用 [`outputFilter`](/zh/pages/filtering#outputfilter) 筛选最终源码路径，再通过 [`all`](/zh/pages/untested-files) 纳入未测试的源码文件。
+
+### 为什么有 HTML 报告，CI 却失败了？ {#ci-failure}
+
+即使测试失败，MCR 仍会尝试生成报告。先检查测试输出和[退出状态](/zh/pages/node-test-runner#reports-and-exit-status)，再检查是否设置了[覆盖率阈值](/zh/pages/hooks#coverage-thresholds)。生成报告不代表测试通过。
 
 ## 覆盖率与预期不符 {#unexpected-coverage}
 

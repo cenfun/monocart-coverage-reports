@@ -1,5 +1,6 @@
 ---
-description: 一键复制 Claude Code、GitHub Copilot、Cursor、Codex、Gemini CLI、OpenCode 和 Pi Agent 的 MCR 模板，用覆盖率报告引导补测。
+title: 为 AI 编程助手安装 MCR 技能
+description: 安装 Monocart Coverage Reports 技能或复制 AI 编程助手规则，利用 node:test 覆盖率报告定位未覆盖分支、补充测试并验证 CI 覆盖率阈值。
 pageClass: ai-agent-skill-page
 ---
 
@@ -12,6 +13,21 @@ pageClass: ai-agent-skill-page
 [Monocart Coverage Reports 技能](https://github.com/cenfun/monocart-coverage-reports/blob/main/skills/monocart-coverage-reports/SKILL.md) 指导 AI 配置覆盖率采集和 CLI、排查 sourcemap 问题、合并报告及设置 CI 阈值，适用于 MCR 3.x，专题参考文档按需加载。
 
 ## 安装技能 {#installation}
+
+### Skills CLI {#skills-cli}
+
+在项目根目录使用 [Skills CLI](https://github.com/vercel-labs/skills)。第一条命令只列出可用技能，不安装技能。第二条命令从 GitHub 安装 MCR 技能，不会安装 [MCR npm 包](/zh/pages/get-started#installation)。
+
+```sh
+npx skills add cenfun/monocart-coverage-reports --list
+npx skills add cenfun/monocart-coverage-reports --skill monocart-coverage-reports
+```
+
+如果项目已使用 `node:test`，可以试试这段提示词：
+
+> 使用 monocart-coverage-reports 技能运行现有的 Node.js 测试并生成覆盖率报告。找出一个未覆盖的分支，给出补测建议。安装依赖或修改文件前先征得我的同意。
+
+### npm 包内置技能 {#bundled-skill}
 
 技能随 npm 包发布。将**整个 `skills/monocart-coverage-reports/` 目录**（含 `references/`）复制到 AI 工具的技能目录，或让 AI 直接读取 `SKILL.md`。安装 MCR 不会自动注册技能。技能说明使用英文，与 AI 交流可使用任意语言。
 

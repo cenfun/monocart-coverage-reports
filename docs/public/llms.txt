@@ -1,0 +1,35 @@
+# Monocart Coverage Reports
+
+> MCR 3.x collects JavaScript, TypeScript and CSS coverage in Node.js and browsers. It generates native V8 and Istanbul reports. Requires Node.js 22.18.0 or later.
+
+Use `mcr test` for Node's built-in test runner. For other runners, keep the existing test command and choose the matching integration. Check both the exit status and the generated reports.
+
+## Getting started
+
+- [Installation and API](https://cenfun.github.io/monocart-coverage-reports/pages/get-started.html)
+- [Node.js test runner](https://cenfun.github.io/monocart-coverage-reports/pages/node-test-runner.html): Test targets, argument forwarding and exit status.
+- [TypeScript](https://cenfun.github.io/monocart-coverage-reports/pages/typescript.html): Native type stripping, tsx and source maps.
+- [Framework integrations](https://cenfun.github.io/monocart-coverage-reports/pages/integrate-with-your-framework.html)
+- [Playwright](https://cenfun.github.io/monocart-coverage-reports/pages/playwright.html)
+
+## Coverage and CI
+
+- [CLI](https://cenfun.github.io/monocart-coverage-reports/pages/cli.html)
+- [Configuration options](https://cenfun.github.io/monocart-coverage-reports/pages/options.html)
+- [Report formats](https://cenfun.github.io/monocart-coverage-reports/pages/reports.html): HTML, Markdown, LCOV and machine-readable reports.
+- [Coverage services](https://cenfun.github.io/monocart-coverage-reports/pages/coverage-services.html): GitHub Actions, Codecov, Codacy, Coveralls and SonarQube Cloud.
+- [Merging reports](https://cenfun.github.io/monocart-coverage-reports/pages/merging.html): Combine raw reports across runs or CI jobs.
+- [Coverage thresholds](https://cenfun.github.io/monocart-coverage-reports/pages/hooks.html#coverage-thresholds)
+
+## Troubleshooting
+
+- [FAQ and common issues](https://cenfun.github.io/monocart-coverage-reports/pages/common-issues.html)
+- [Filtering](https://cenfun.github.io/monocart-coverage-reports/pages/filtering.html)
+- [Untested files](https://cenfun.github.io/monocart-coverage-reports/pages/untested-files.html)
+- [Source maps](https://cenfun.github.io/monocart-coverage-reports/pages/sourcemaps.html)
+
+## Optional
+
+- [Agent skill installation](https://cenfun.github.io/monocart-coverage-reports/pages/ai-agent-skill.html)
+- [Agent skill source](https://raw.githubusercontent.com/cenfun/monocart-coverage-reports/main/skills/monocart-coverage-reports/SKILL.md): Resolve references relative to the skill directory.
+- [中文文档](https://cenfun.github.io/monocart-coverage-reports/zh/)
